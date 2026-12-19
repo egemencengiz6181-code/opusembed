@@ -2,44 +2,49 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { SITE } from '../data/site';
+import { getLang, useL } from '../i18n';
+import { ui } from '../i18n/ui';
+const lang = getLang(Astro.url);
+const t = ui(lang);
+const l = useL(lang);
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="container">
     <div class="site-footer__top">
       <div class="site-footer__brand">
-        <a href="/" aria-label="OPUS Embedded — home"><Logo /></a>
-        <p>Low-SWaP-C inertial sensing, navigation and indoor positioning — designed, built and individually calibrated in Teknopark Ankara.</p>
+        <a href={l("/")} aria-label={`OPUS Embedded — ${t.home}`}><Logo /></a>
+        <p>{t.footer.about}</p>
         <div class="site-footer__social">
           <a href={SITE.social.linkedin} target="_blank" rel="noopener" aria-label="OPUS Embedded on LinkedIn"><Icon name="linkedin" size={20} /></a>
-          <a href={`mailto:${SITE.email.sales}`} aria-label="Email sales"><Icon name="mail" size={20} /></a>
+          <a href={`mailto:${SITE.email.sales}`} aria-label={t.footer.emailSales}><Icon name="mail" size={20} /></a>
         </div>
       </div>
 
       <nav class="site-footer__cols" aria-label="Footer">
         <div>
-          <h2>Products</h2>
+          <h2>{t.footer.products}</h2>
           <ul>
-            <li><a href="/inertial-sensing/type-p">Type-P · SMD IMU / AHRS</a></li>
-            <li><a href="/inertial-sensing/type-r">Type-R · Rugged IMU / AHRS</a></li>
-            <li><a href="/inertial-sensing/type-r/opus-inertial-r-l">OPUS-Inertial-R-L</a></li>
-            <li><a href="/inertial-sensing/type-g">Type-G · GNSS-INS</a></li>
-            <li><a href="/inertial-sensing/type-n">Type-N · GNSS / INS</a></li>
-            <li><a href="/indoor-positioning">Indoor Positioning</a></li>
+            <li><a href={l("/inertial-sensing/type-p")}>Type-P · SMD IMU / AHRS</a></li>
+            <li><a href={l("/inertial-sensing/type-r")}>Type-R · IMU / AHRS</a></li>
+            <li><a href={l("/inertial-sensing/type-r/opus-inertial-r-l")}>OPUS-Inertial-R-L</a></li>
+            <li><a href={l("/inertial-sensing/type-g")}>Type-G · GNSS-INS</a></li>
+            <li><a href={l("/inertial-sensing/type-n")}>Type-N · GNSS / INS</a></li>
+            <li><a href={l("/indoor-positioning")}>{t.nav.indoor}</a></li>
           </ul>
         </div>
         <div>
-          <h2>Explore</h2>
+          <h2>{t.footer.explore}</h2>
           <ul>
-            <li><a href="/inertial-sensing">Inertial Sensing</a></li>
-            <li><a href="/inertial-sensing/product-selector">Product Selector</a></li>
-            <li><a href="/resources">Resources & Downloads</a></li>
-            <li><a href="/about">Company</a></li>
-            <li><a href="/online-meetings">Online Meetings</a></li>
+            <li><a href={l("/inertial-sensing")}>{t.nav.inertial}</a></li>
+            <li><a href={l("/inertial-sensing/product-selector")}>{t.nav.selector}</a></li>
+            <li><a href={l("/resources")}>{t.footer.resources}</a></li>
+            <li><a href={l("/about")}>{t.nav.company}</a></li>
+            <li><a href={l("/online-meetings")}>{t.footer.meetings}</a></li>
           </ul>
         </div>
         <div>
-          <h2>Contact</h2>
+          <h2>{t.footer.contact}</h2>
           <ul class="site-footer__contact">
             <li><Icon name="mail" size={16} /><a href={`mailto:${SITE.email.sales}`}>{SITE.email.sales}</a></li>
             <li><Icon name="mail" size={16} /><a href={`mailto:${SITE.email.technical}`}>{SITE.email.technical}</a></li>
@@ -50,8 +55,8 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="site-footer__bottom">
-      <p>© {year} {SITE.legalName} All rights reserved.</p>
-      <p>Specifications are subject to change without notice.</p>
+      <p>© {year} {SITE.legalName} {t.footer.rights}</p>
+      <p>{t.footer.disclaimer}</p>
     </div>
   </div>
   <div class="site-footer__word" aria-hidden="true">OPUS</div>

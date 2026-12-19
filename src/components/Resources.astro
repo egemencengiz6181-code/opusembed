@@ -1,5 +1,10 @@
 ---
 import Icon from './Icon.astro';
+import { getLang, useL } from '../i18n';
+import { ui } from '../i18n/ui';
+const lang = getLang(Astro.url);
+const t = ui(lang);
+const l = useL(lang);
 export interface Doc { title: string; kind: string; href?: string; size?: string; note?: string }
 interface Props { groups: { title: string; docs: Doc[] }[] }
 const { groups } = Astro.props;
@@ -15,10 +20,10 @@ const { groups } = Astro.props;
             <span class="res__name">{d.title}<small>{d.kind}{d.size ? ` · ${d.size}` : ''}{d.note ? ` · ${d.note}` : ''}</small></span>
             {d.href ? (
               <a class="btn btn--ghost btn--sm" href={d.href} download={d.href.endsWith('.pdf') ? '' : undefined} target="_blank" rel="noopener">
-                <Icon name="download" /> Download
+                <Icon name="download" /> {t.res.download}
               </a>
             ) : (
-              <a class="btn btn--ghost btn--sm" href={`/contact?topic=documents&doc=${encodeURIComponent(d.title)}#rfq`}>Request</a>
+              <a class="btn btn--ghost btn--sm" href={l(`/contact?topic=documents&doc=${encodeURIComponent(d.title)}#rfq`)}>{t.res.request}</a>
             )}
           </li>
         ))}

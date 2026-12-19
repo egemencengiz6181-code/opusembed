@@ -10,7 +10,7 @@ const menu = document.querySelector<HTMLElement>('[data-mobile-menu]');
 const setMenu = (open: boolean) => {
   if (!burger || !menu) return;
   burger.setAttribute('aria-expanded', String(open));
-  burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  burger.setAttribute('aria-label', (open ? burger.dataset.closeLabel : burger.dataset.openLabel) ?? '');
   menu.hidden = !open;
   header?.classList.toggle('is-open', open);
   document.body.style.overflow = open ? 'hidden' : '';

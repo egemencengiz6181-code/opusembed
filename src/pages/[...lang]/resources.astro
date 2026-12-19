@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Resources from '../../components/Resources.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getLang, langPaths } from '../../i18n';
+import { ui } from '../../i18n/ui';
+
+export function getStaticPaths() { return langPaths(); }
+const lang = getLang(Astro.url);
+const u = ui(lang);
+
+const T = {
+  en: {
+    title: 'Datasheets, Firmware & CAD Downloads',
+    desc: 'Download OPUS Embedded product specifications, firmware interface documents, solutions overview and request CAD files, development kit manuals and OPUS Device Manager software.',
+    h1: 'Documentation &amp; <em>downloads.</em>', lead: 'Product specifications, firmware interfaces and software. Items marked “Request” are sent by our technical team — usually the same day.',
+    company: 'Company', overview: 'Solutions Overview 2026 — Inertial Sensing', ps: 'Product Specification (PS)', fi: 'Firmware Interface (FI)', icd: 'Firmware Interface (ICD)', step: '3D STEP model',
+    devkit: "Developer's Kit User Manual", altium: 'Altium package library & reference schematics', manual: 'User Manual', sw: 'Software & firmware', winSw: 'Windows software',
+    upgrade: 'Firmware Upgrade Guide & Release Notes', ros: 'ROS driver', software: 'Software', libs: 'C / C++ embedded libraries', library: 'Library', appNotes: 'Application notes', cal: 'Sensors Calibration',
+    ctaT: 'Can’t find what you need?', ctaX: 'Our technical team shares CAD data, reference designs and firmware on request.',
+  },
+  tr: {
+    title: 'Veri Sayfaları, Firmware & CAD İndirmeleri',
+    desc: 'OPUS Embedded ürün spesifikasyonlarını, firmware arayüz dokümanlarını ve çözümlere genel bakışı indirin; CAD dosyaları, geliştirme kiti kılavuzları ve OPUS Device Manager yazılımını talep edin.',
+    h1: 'Dokümantasyon &amp; <em>indirmeler.</em>', lead: 'Ürün spesifikasyonları, firmware arayüzleri ve yazılımlar. “Talep et” ile işaretli dokümanlar teknik ekibimiz tarafından — genellikle aynı gün — gönderilir.',
+    company: 'Şirket', overview: 'Çözümlere Genel Bakış 2026 — Ataletsel Algılama', ps: 'Ürün Spesifikasyonu (PS)', fi: 'Firmware Arayüzü (FI)', icd: 'Firmware Arayüzü (ICD)', step: '3B STEP modeli',
+    devkit: 'Geliştirme Kiti Kullanım Kılavuzu', altium: 'Altium paket kütüphanesi & referans şemalar', manual: 'Kullanım Kılavuzu', sw: 'Yazılım & firmware', winSw: 'Windows yazılımı',
+    upgrade: 'Firmware Güncelleme Kılavuzu & Sürüm Notları', ros: 'ROS sürücüsü', software: 'Yazılım', libs: 'C / C++ gömülü kütüphaneler', library: 'Kütüphane', appNotes: 'Uygulama notları', cal: 'Sensör Kalibrasyonu',
+    ctaT: 'Aradığınızı bulamadınız mı?', ctaX: 'Teknik ekibimiz talep üzerine CAD verileri, referans tasarımlar ve firmware paylaşır.',
+  },
+  de: {
+    title: 'Datenblätter, Firmware & CAD-Downloads',
+    desc: 'Laden Sie Produktdatenblätter, Firmware-Schnittstellendokumente und die Lösungsübersicht von OPUS Embedded herunter und fordern Sie CAD-Dateien, Entwicklungskit-Handbücher und die Software OPUS Device Manager an.',
+    h1: 'Dokumentation &amp; <em>Downloads.</em>', lead: 'Produktdatenblätter, Firmware-Schnittstellen und Software. Mit „Anfordern“ markierte Dokumente sendet Ihnen unser technisches Team – meist noch am selben Tag.',
+    company: 'Unternehmen', overview: 'Lösungsübersicht 2026 — Inertialsensorik', ps: 'Produktdatenblatt (PS)', fi: 'Firmware-Schnittstelle (FI)', icd: 'Firmware-Schnittstelle (ICD)', step: '3D-STEP-Modell',
+    devkit: 'Benutzerhandbuch Entwicklungskit', altium: 'Altium-Bauteilbibliothek & Referenzschaltpläne', manual: 'Benutzerhandbuch', sw: 'Software & Firmware', winSw: 'Windows-Software',
+    upgrade: 'Firmware-Update-Anleitung & Release Notes', ros: 'ROS-Treiber', software: 'Software', libs: 'C / C++ Embedded-Bibliotheken', library: 'Bibliothek', appNotes: 'Application Notes', cal: 'Sensorkalibrierung',
+    ctaT: 'Nicht gefunden, was Sie suchen?', ctaX: 'Unser technisches Team stellt CAD-Daten, Referenzdesigns und Firmware auf Anfrage bereit.',
+  },
+};
+const t = T[lang];
+const crumbs = [{ name: u.nav.resources, href: '/resources' }];
+---
+<Base title={t.title} description={t.desc} breadcrumbs={crumbs}>
+  <PageHero compact eyebrow={u.nav.resources} title={t.h1} lead={t.lead} crumbs={crumbs} />
+  <section class="section section--tight">
+    <div class="container stack" style="--stack:1.5rem">
+      <Resources groups={[
+        { title: t.company, docs: [
+          { title: t.overview, kind: 'PDF', href: '/docs/OPUS-Embedded_Solutions-Overview_2026.pdf' },
+        ] },
+        { title: 'Type-R · OPUS-Inertial-R-L', docs: [
+          { title: t.ps, kind: 'PDF', size: 'REV 1.0.1', href: '/docs/EN_PS_OPUS-Inertial-R-L_REV1.0.1.pdf' },
+          { title: t.fi, kind: 'PDF', size: 'REV 1.0', href: '/docs/EN_FI_OPUS-Inertial-R-L_REV1.0.pdf' },
+          { title: t.step, kind: 'STEP' },
+        ] },
+        { title: 'Type-P · P20 / P28 / P28-EH', docs: [
+          { title: t.ps, kind: 'PDF' },
+          { title: t.icd, kind: 'PDF' },
+          { title: t.devkit, kind: 'PDF' },
+          { title: t.altium, kind: t.library },
+        ] },
+        { title: 'Type-R · R / R-EH', docs: [
+          { title: t.ps, kind: 'PDF' },
+          { title: t.icd, kind: 'PDF' },
+          { title: t.manual, kind: 'PDF' },
+        ] },
+        { title: t.sw, docs: [
+          { title: 'OPUS Device Manager', kind: t.winSw },
+          { title: t.upgrade, kind: 'PDF' },
+          { title: t.ros, kind: t.software, note: u.res.comingSoon },
+          { title: t.libs, kind: 'SDK', note: u.res.comingSoon },
+        ] },
+        { title: t.appNotes, docs: [
+          { title: t.cal, kind: 'PDF' },
+        ] },
+      ]} />
+    </div>
+  </section>
+  <CtaBand title={t.ctaT} text={t.ctaX} />
+</Base>

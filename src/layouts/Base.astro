@@ -7,6 +7,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../data/site';
 import { organizationSchema, websiteSchema } from '../data/schema';
+import { getLang, stripLang, localize, LOCALES, LANG_META } from '../i18n';
+import { ui } from '../i18n/ui';
 
 export interface Crumb { name: string; href: string }
 interface Props {
@@ -24,30 +26,36 @@ const {
   type = 'website', noindex = false, schema = [], breadcrumbs,
 } = Astro.props;
 
-const pathname = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/(.)\/$/, '$1');
-const canonical = new URL(pathname, SITE.url).href.replace(/\/$/, pathname === '/' ? '/' : '');
-const fullTitle = pathname === '/' ? title : `${title} | ${SITE.name}`;
+const lang = getLang(Astro.url);
+const t = ui(lang);
+const basePath = stripLang(Astro.url.pathname);           // language-neutral path, e.g. /contact
+const abs = (p: string) => { const u = new URL(p, SITE.url).href; return p === '/' ? u : u.replace(/\/$/, ''); };
+const canonical = abs(localize(basePath, lang));
+const alternates = LOCALES.map((code) => ({ hreflang: LANG_META[code].hreflang, href: abs(localize(basePath, code)) }));
+const fullTitle = basePath === '/' ? title : `${title} | ${SITE.name}`;
 const ogImage = new URL(image, SITE.url).href;
 
-const ld: Record<string, unknown>[] = [organizationSchema, ...(pathname === '/' ? [websiteSchema] : []), ...schema];
+const ld: Record<string, unknown>[] = [organizationSchema, ...(basePath === '/' ? [{ ...websiteSchema, inLanguage: ['en', 'tr', 'de'] }] : []), ...schema];
 if (breadcrumbs?.length) {
   ld.push({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: [{ name: 'Home', href: '/' }, ...breadcrumbs].map((c, i) => ({
-      '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.href, SITE.url).href,
+    itemListElement: [{ name: t.home, href: '/' }, ...breadcrumbs].map((c, i) => ({
+      '@type': 'ListItem', position: i + 1, name: c.name, item: abs(localize(c.href, lang)),
     })),
   });
 }
 ---
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang={LANG_META[lang].hreflang} dir="ltr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {!noindex && alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={alternates[0].href} />}
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
     <meta name="author" content={SITE.legalName} />
     <meta name="generator" content={Astro.generator} />
@@ -65,7 +73,8 @@ if (breadcrumbs?.length) {
     <!-- Open Graph -->
     <meta property="og:type" content={type === 'product' ? 'product' : type} />
     <meta property="og:site_name" content={SITE.name} />
-    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:locale" content={LANG_META[lang].og} />
+    {LOCALES.filter((c) => c !== lang).map((c) => <meta property="og:locale:alternate" content={LANG_META[c].og} />)}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -84,7 +93,7 @@ if (breadcrumbs?.length) {
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{t.skip}</a>
     <Header />
     <main id="main">
       <slot />

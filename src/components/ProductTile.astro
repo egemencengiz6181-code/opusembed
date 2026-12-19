@@ -1,27 +1,32 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import { STATUS_LABEL, type SelectorProduct } from '../data/products';
+import type { SelectorProduct } from '../data/products';
+import { getLang, useL } from '../i18n';
+import { ui } from '../i18n/ui';
+const lang = getLang(Astro.url);
+const t = ui(lang);
+const l = useL(lang);
 interface Props { p: SelectorProduct; headingLevel?: 'h2' | 'h3' }
 const { p, headingLevel: H = 'h3' } = Astro.props;
 const badge = p.status === 'new' ? 'badge--new' : p.status === 'coming-soon' ? 'badge--soon' : 'badge--available';
 ---
-<a href={p.href} class="card tile" data-product={p.id}>
+<a href={l(p.href)} class="card tile" data-product={p.id}>
   <div class="stage">
-    <Image src={p.image} alt={`${p.name} ${p.functions.join(' / ')} sensor`} widths={[240, 420]} sizes="(max-width: 640px) 80vw, 320px" />
-    <span class:list={['badge', badge, 'tile__badge']}><span class="dot"></span>{STATUS_LABEL[p.status]}</span>
+    <Image src={p.image} alt={`${p.name} ${p.functions.join(' / ')} ${t.tile.sensor}`} widths={[240, 420]} sizes="(max-width: 640px) 80vw, 320px" />
+    <span class:list={['badge', badge, 'tile__badge']}><span class="dot"></span>{t.status[p.status]}</span>
   </div>
   <div class="tile__body">
-    <p class="tile__family mono">{p.family} · {p.form}</p>
+    <p class="tile__family mono">{p.family} · {t.form[p.form]}</p>
     <H class="tile__name">{p.name}</H>
-    <p>{p.summary}</p>
+    <p>{p.summary[lang]}</p>
     <dl class="tile__specs">
-      <div><dt>Size</dt><dd>{p.size}</dd></div>
-      <div><dt>Output</dt><dd>{p.odrHz >= 1000 ? `${p.odrHz / 1000} kHz` : `${p.odrHz} Hz`}</dd></div>
-      <div><dt>Power</dt><dd>{p.powerMw ? `${p.powerMw} mW` : 'TBD'}</dd></div>
-      <div><dt>Interface</dt><dd>{p.interfaces.join(' / ')}</dd></div>
+      <div><dt>{t.tile.size}</dt><dd>{p.size}</dd></div>
+      <div><dt>{t.tile.output}</dt><dd>{p.odrHz >= 1000 ? `${p.odrHz / 1000} kHz` : `${p.odrHz} Hz`}</dd></div>
+      <div><dt>{t.tile.power}</dt><dd>{p.powerMw ? `${p.powerMw} mW` : 'TBD'}</dd></div>
+      <div><dt>{t.tile.iface}</dt><dd>{p.interfaces.join(' / ')}</dd></div>
     </dl>
-    <span class="link-arrow tile__more">View details <Icon name="arrow" /></span>
+    <span class="link-arrow tile__more">{t.tile.details} <Icon name="arrow" /></span>
   </div>
 </a>
 <style>

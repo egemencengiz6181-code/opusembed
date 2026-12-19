@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { getLang, useL, langPaths } from '../../i18n';
+import { ui } from '../../i18n/ui';
+
+export function getStaticPaths() { return langPaths(); }
+const lang = getLang(Astro.url);
+const l = useL(lang);
+const u = ui(lang);
+
+const T = {
+  en: {
+    title: 'Online Meetings — Talk to an OPUS Engineer',
+    desc: 'Book a free 30-minute online meeting with OPUS Embedded engineers for personalised technical information, volume pricing and custom options for inertial sensing or indoor positioning.',
+    crumb: 'Online Meetings', eyebrow: 'Online meetings', h1: '30 minutes with <em>an engineer.</em>',
+    lead: 'Request personalised technical information, mass-order pricing or custom options. Pick a topic and we’ll confirm a time that works for you.',
+    online: 'Online', book: 'Request to book',
+    m: [
+      ['Inertial Sensing — Meeting', 'IMU, AHRS and INS products. Low SWaP-C & reliable — surface mount, PCB mount or ruggedized. A good match for UAVs, UGVs, guidance systems and autonomous robots.'],
+      ['Indoor Positioning — Meeting', 'Innovative RTLS and indoor sensing. Affordable and accurate, with environmental sensing and warning options for people, asset and vehicle tracking.'],
+    ],
+  },
+  tr: {
+    title: 'Online Toplantılar — Bir OPUS Mühendisiyle Görüşün',
+    desc: 'Ataletsel algılama veya iç mekân konumlandırma için kişiye özel teknik bilgi, hacimli fiyatlandırma ve özel seçenekler hakkında OPUS Embedded mühendisleriyle ücretsiz 30 dakikalık online toplantı planlayın.',
+    crumb: 'Online Toplantılar', eyebrow: 'Online toplantılar', h1: 'Bir mühendisle <em>30 dakika.</em>',
+    lead: 'Kişiye özel teknik bilgi, toplu sipariş fiyatlandırması veya özel seçenekler talep edin. Bir konu seçin, size uygun bir saati onaylayalım.',
+    online: 'Online', book: 'Randevu talep et',
+    m: [
+      ['Ataletsel Algılama — Toplantı', 'IMU, AHRS ve INS ürünleri. Düşük SWaP-C ve güvenilir — yüzey montaj, PCB montaj veya dayanıklı gövde. İHA, İKA, güdüm sistemleri ve otonom robotlar için ideal.'],
+      ['İç Mekân Konumlandırma — Toplantı', 'Yenilikçi RTLS ve iç mekân algılama. Kişi, varlık ve araç takibi için çevresel algılama ve uyarı seçenekleriyle uygun maliyetli ve doğru.'],
+    ],
+  },
+  de: {
+    title: 'Online-Termine — sprechen Sie mit einem OPUS-Ingenieur',
+    desc: 'Buchen Sie einen kostenlosen 30-minütigen Online-Termin mit den Ingenieuren von OPUS Embedded für individuelle technische Informationen, Mengenpreise und kundenspezifische Optionen in Inertialsensorik oder Indoor-Ortung.',
+    crumb: 'Online-Termine', eyebrow: 'Online-Termine', h1: '30 Minuten mit <em>einem Ingenieur.</em>',
+    lead: 'Fordern Sie individuelle technische Informationen, Preise für Großaufträge oder kundenspezifische Optionen an. Wählen Sie ein Thema – wir bestätigen einen passenden Termin.',
+    online: 'Online', book: 'Termin anfragen',
+    m: [
+      ['Inertialsensorik — Termin', 'IMU-, AHRS- und INS-Produkte. Low SWaP-C & zuverlässig – SMD, PCB-Modul oder robustes Gehäuse. Ideal für UAVs, UGVs, Lenksysteme und autonome Roboter.'],
+      ['Indoor-Ortung — Termin', 'Innovatives RTLS und Indoor-Sensorik. Erschwinglich und präzise, mit Umweltsensorik und Warnoptionen für die Ortung von Personen, Assets und Fahrzeugen.'],
+    ],
+  },
+};
+const t = T[lang];
+const crumbs = [{ name: t.crumb, href: '/online-meetings' }];
+const products = ['Inertial Sensing', 'OPUS-Indoor'];
+---
+<Base title={t.title} description={t.desc} breadcrumbs={crumbs}>
+  <PageHero compact eyebrow={t.eyebrow} title={t.h1} lead={t.lead} crumbs={crumbs} />
+  <section class="section section--tight">
+    <div class="container grid grid-2">
+      {t.m.map(([h, d], i) => (
+        <article class="card meet" data-reveal>
+          <div class="chips"><span class="chip"><Icon name="clock" size={14} />&nbsp;30 min</span><span class="chip">{t.online}</span></div>
+          <h2 class="h2 mt-2">{h}</h2>
+          <p class="mt-1">{d}</p>
+          <a class="btn btn--accent mt-3" href={l(`/contact?topic=meeting&product=${encodeURIComponent(products[i])}#rfq`)}><Icon name="calendar" /> {t.book}</a>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>.meet { padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); } .meet .btn { align-self: flex-start; }</style>

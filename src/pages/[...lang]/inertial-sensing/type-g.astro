@@ -1,0 +1,129 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SpecTable from '../../../components/SpecTable.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import Icon from '../../../components/Icon.astro';
+import { productSchema } from '../../../data/schema';
+import { getLang, useL, langPaths } from '../../../i18n';
+import { ui } from '../../../i18n/ui';
+import g from '../../../assets/products/g-module.png';
+import drone from '../../../assets/misc/scenario-drone.png';
+
+export function getStaticPaths() { return langPaths(); }
+const lang = getLang(Astro.url);
+const l = useL(lang);
+const u = ui(lang);
+
+const T = {
+  en: {
+    title: 'Type-G Rugged GNSS-INS — OPUS-Inertial-G',
+    desc: 'OPUS-Inertial-G rugged GNSS-INS: on-board GNSS, IMU and barometer in 31 × 31 × 10 mm. 500 Hz attitude, up to 250 Hz integrated position, 250 mW, 4.5–30 V, MAVLink compatible.',
+    eyebrow: 'Type-G · Rugged GNSS-INS', h1: 'GNSS, IMU and barometer.<br /><em>One rugged navigator.</em>',
+    lead: 'OPUS-Inertial-G fuses an on-board GNSS receiver, inertial sensors and a barometer into an integrated position, velocity and attitude solution — ready for autopilots with native MAVLink support.',
+    alt: 'OPUS-Inertial-G rugged GNSS-INS module', info: 'Request information', overview: 'Solutions overview',
+    kpi: ['Integrated position', 'Measurement &amp; attitude', 'Typical consumption', 'Input voltage'],
+    fEyebrow: 'Features', fH: 'Navigation that keeps going.',
+    features: ['On-board GNSS, IMU and barometer', '500 Hz measurement &amp; attitude output', 'Up to 250 Hz integrated position', '250 mW typical power consumption', 'Wide 4.5 V – 30 V input', 'USB / UART interface (CAN upon request)', 'MAVLink compatible'],
+    specH: 'Preliminary specifications',
+    spec: [['Form factor', 'Rugged enclosure'], ['Dimensions', '31 × 31 × 10 mm'], ['Sensors', 'GNSS, 3D accel, 3D gyro, barometer'], ['Measurement & attitude', '500 Hz'], ['Integrated position', 'Up to 250 Hz'], ['Power (typ.)', '250 mW'], ['Input voltage', '4.5 – 30 V'], ['Interfaces', 'USB, UART (CAN on request)'], ['Protocols', 'OPUS, MAVLink']],
+    foot: 'Preliminary values from the 2026 Solutions Overview. Contact us for the latest product specification.',
+    sEyebrow: 'Example scenario', sH: 'From autopilot to <span class="text-metal">GPS-denied flight.</span>',
+    sLead: 'Use Type-G as the navigation core of a UAV autopilot, pair it with vision for visual-aided navigation, and rely on the INS to bridge GNSS outages.',
+    sList: ['UAV navigation / autopilot', 'Visual-aided navigation', 'GPS-denied navigation'],
+    sAlt: 'UAV and guided platform example scenario for OPUS navigation sensors',
+    schema: 'Rugged GNSS-INS with on-board GNSS, IMU and barometer. 500 Hz measurement & attitude, up to 250 Hz integrated position, 250 mW typical, MAVLink compatible.',
+  },
+  tr: {
+    title: 'Type-G Dayanıklı GNSS-INS — OPUS-Inertial-G',
+    desc: 'OPUS-Inertial-G dayanıklı GNSS-INS: 31 × 31 × 10 mm’de dahili GNSS, IMU ve barometre. 500 Hz yönelim, 250 Hz’e kadar entegre konum, 250 mW, 4,5–30 V, MAVLink uyumlu.',
+    eyebrow: 'Type-G · Dayanıklı GNSS-INS', h1: 'GNSS, IMU ve barometre.<br /><em>Tek bir dayanıklı navigatör.</em>',
+    lead: 'OPUS-Inertial-G; dahili GNSS alıcısını, ataletsel sensörleri ve barometreyi entegre bir konum, hız ve yönelim çözümünde birleştirir — yerleşik MAVLink desteğiyle otopilotlara hazır.',
+    alt: 'OPUS-Inertial-G dayanıklı GNSS-INS modülü', info: 'Bilgi isteyin', overview: 'Çözümlere genel bakış',
+    kpi: ['Entegre konum', 'Ölçüm &amp; yönelim', 'Tipik tüketim', 'Giriş gerilimi'],
+    fEyebrow: 'Özellikler', fH: 'Durmayan navigasyon.',
+    features: ['Dahili GNSS, IMU ve barometre', '500 Hz ölçüm &amp; yönelim çıkışı', '250 Hz’e kadar entegre konum', 'Tipik 250 mW güç tüketimi', 'Geniş 4,5 V – 30 V giriş', 'USB / UART arayüzü (CAN talep üzerine)', 'MAVLink uyumlu'],
+    specH: 'Ön teknik özellikler',
+    spec: [['Form faktörü', 'Dayanıklı gövde'], ['Boyutlar', '31 × 31 × 10 mm'], ['Sensörler', 'GNSS, 3B ivmeölçer, 3B jiroskop, barometre'], ['Ölçüm & yönelim', '500 Hz'], ['Entegre konum', '250 Hz’e kadar'], ['Güç (tipik)', '250 mW'], ['Giriş gerilimi', '4,5 – 30 V'], ['Arayüzler', 'USB, UART (CAN talep üzerine)'], ['Protokoller', 'OPUS, MAVLink']],
+    foot: '2026 Çözümlere Genel Bakış dokümanındaki ön değerlerdir. Güncel ürün spesifikasyonu için bizimle iletişime geçin.',
+    sEyebrow: 'Örnek senaryo', sH: 'Otopilottan <span class="text-metal">GPS’siz uçuşa.</span>',
+    sLead: 'Type-G’yi bir İHA otopilotunun navigasyon çekirdeği olarak kullanın, görsel destekli navigasyon için kamerayla eşleştirin ve GNSS kesintilerinde INS’e güvenin.',
+    sList: ['İHA navigasyonu / otopilot', 'Görsel destekli navigasyon', 'GPS’siz navigasyon'],
+    sAlt: 'OPUS navigasyon sensörleri için İHA ve güdümlü platform örnek senaryosu',
+    schema: 'Dahili GNSS, IMU ve barometreli dayanıklı GNSS-INS. 500 Hz ölçüm & yönelim, 250 Hz’e kadar entegre konum, tipik 250 mW, MAVLink uyumlu.',
+  },
+  de: {
+    title: 'Type-G Robustes GNSS-INS — OPUS-Inertial-G',
+    desc: 'OPUS-Inertial-G robustes GNSS-INS: integriertes GNSS, IMU und Barometer auf 31 × 31 × 10 mm. 500 Hz Lage, bis zu 250 Hz integrierte Position, 250 mW, 4,5–30 V, MAVLink-kompatibel.',
+    eyebrow: 'Type-G · Robustes GNSS-INS', h1: 'GNSS, IMU und Barometer.<br /><em>Ein robuster Navigator.</em>',
+    lead: 'OPUS-Inertial-G fusioniert einen integrierten GNSS-Empfänger, Inertialsensoren und ein Barometer zu einer Positions-, Geschwindigkeits- und Lagelösung – bereit für Autopiloten mit nativer MAVLink-Unterstützung.',
+    alt: 'Robustes GNSS-INS-Modul OPUS-Inertial-G', info: 'Informationen anfordern', overview: 'Lösungsübersicht',
+    kpi: ['Integrierte Position', 'Messung &amp; Lage', 'Typische Aufnahme', 'Eingangsspannung'],
+    fEyebrow: 'Merkmale', fH: 'Navigation, die weiterläuft.',
+    features: ['Integriertes GNSS, IMU und Barometer', '500 Hz Mess- &amp; Lageausgabe', 'Bis zu 250 Hz integrierte Position', 'Typisch 250 mW Leistungsaufnahme', 'Weiter Eingangsbereich 4,5 V – 30 V', 'USB- / UART-Schnittstelle (CAN auf Anfrage)', 'MAVLink-kompatibel'],
+    specH: 'Vorläufige technische Daten',
+    spec: [['Bauform', 'Robustes Gehäuse'], ['Abmessungen', '31 × 31 × 10 mm'], ['Sensoren', 'GNSS, 3D-Beschl., 3D-Gyro, Barometer'], ['Messung & Lage', '500 Hz'], ['Integrierte Position', 'Bis zu 250 Hz'], ['Leistung (typ.)', '250 mW'], ['Eingangsspannung', '4,5 – 30 V'], ['Schnittstellen', 'USB, UART (CAN auf Anfrage)'], ['Protokolle', 'OPUS, MAVLink']],
+    foot: 'Vorläufige Werte aus der Lösungsübersicht 2026. Kontaktieren Sie uns für das aktuelle Produktdatenblatt.',
+    sEyebrow: 'Beispielszenario', sH: 'Vom Autopiloten zum <span class="text-metal">Flug ohne GPS.</span>',
+    sLead: 'Nutzen Sie Type-G als Navigationskern eines UAV-Autopiloten, kombinieren Sie es mit Kameras für visuell gestützte Navigation und überbrücken Sie GNSS-Ausfälle mit dem INS.',
+    sList: ['UAV-Navigation / Autopilot', 'Visuell gestützte Navigation', 'Navigation ohne GPS'],
+    sAlt: 'Beispielszenario mit UAV und gelenkter Plattform für OPUS-Navigationssensoren',
+    schema: 'Robustes GNSS-INS mit integriertem GNSS, IMU und Barometer. 500 Hz Messung & Lage, bis zu 250 Hz integrierte Position, typisch 250 mW, MAVLink-kompatibel.',
+  },
+};
+const t = T[lang];
+const crumbs = [{ name: u.nav.inertial, href: '/inertial-sensing' }, { name: 'Type-G', href: '/inertial-sensing/type-g' }];
+---
+<Base
+  title={t.title}
+  description={t.desc}
+  type="product"
+  breadcrumbs={crumbs}
+  schema={[productSchema({ name: 'OPUS-Inertial-G Rugged GNSS-INS', sku: 'OPUS-Inertial-G', category: 'Inertial Navigation Systems', description: t.schema, image: '/og/og-default.jpg', path: l('/inertial-sensing/type-g'), properties: [['Dimensions', '31 × 31 × 10 mm'], ['Power consumption', '250 mW typ.'], ['Input voltage', '4.5 – 30 V'], ['Position output', 'Up to 250 Hz']] })]}
+>
+  <PageHero eyebrow={t.eyebrow} title={t.h1} lead={t.lead} crumbs={crumbs} image={g} imageAlt={t.alt}>
+    <div class="btn-row mt-1">
+      <a href={l('/contact?topic=rfq&product=Type-G#rfq')} class="btn btn--accent">{t.info} <Icon name="arrow" /></a>
+      <a href="/docs/OPUS-Embedded_Solutions-Overview_2026.pdf" class="btn btn--ghost-dark" target="_blank" rel="noopener"><Icon name="download" /> {t.overview}</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="kpis" data-reveal>
+        <div class="kpi"><div class="kpi__v">250<small>Hz</small></div><div class="kpi__l" set:html={t.kpi[0]} /></div>
+        <div class="kpi"><div class="kpi__v">500<small>Hz</small></div><div class="kpi__l" set:html={t.kpi[1]} /></div>
+        <div class="kpi"><div class="kpi__v">250<small>mW</small></div><div class="kpi__l" set:html={t.kpi[2]} /></div>
+        <div class="kpi"><div class="kpi__v">4.5–30<small>V</small></div><div class="kpi__l" set:html={t.kpi[3]} /></div>
+      </div>
+      <div class="split mt-6">
+        <div class="stack" style="--stack:1.25rem">
+          <p class="eyebrow">{t.fEyebrow}</p>
+          <h2 class="h1">{t.fH}</h2>
+          <ul class="check-list">{t.features.map((x) => <li set:html={x} />)}</ul>
+        </div>
+        <div>
+          <h3 class="h3 mb">{t.specH}</h3>
+          <SpecTable rows={t.spec} />
+          <p class="footnote">{t.foot}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container split">
+      <div class="stack" style="--stack:1.25rem">
+        <p class="eyebrow">{t.sEyebrow}</p>
+        <h2 class="h1" set:html={t.sH} />
+        <p class="lead">{t.sLead}</p>
+        <ul class="check-list">{t.sList.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div class="frame dark-frame"><Image src={drone} alt={t.sAlt} widths={[400, 760]} sizes="(max-width: 900px) 92vw, 520px" /></div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+<style>.dark-frame { background: radial-gradient(70% 70% at 50% 45%, #1c2230, #0a0c11); border-color: var(--line-dark); }</style>

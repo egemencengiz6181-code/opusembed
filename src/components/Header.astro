@@ -1,19 +1,42 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { NAV } from '../data/site';
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+import { getLang, stripLang, useL, LOCALES, LANG_META } from '../i18n';
+import { ui } from '../i18n/ui';
+const lang = getLang(Astro.url);
+const t = ui(lang);
+const l = useL(lang);
+const path = stripLang(Astro.url.pathname);
 const isActive = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'));
+type NavItem = { label: string; href: string; desc?: string; children?: NavItem[] };
+const NAV: NavItem[] = [
+  {
+    label: t.nav.inertial, href: '/inertial-sensing',
+    children: [
+      { label: 'Type-P', href: '/inertial-sensing/type-p', desc: t.nav.typeP },
+      { label: 'Type-R', href: '/inertial-sensing/type-r', desc: t.nav.typeR },
+      { label: 'Type-G', href: '/inertial-sensing/type-g', desc: t.nav.typeG },
+      { label: 'Type-N', href: '/inertial-sensing/type-n', desc: t.nav.typeN },
+      { label: t.nav.selector, href: '/inertial-sensing/product-selector', desc: t.nav.selectorDesc },
+    ],
+  },
+  { label: t.nav.indoor, href: '/indoor-positioning' },
+  { label: t.nav.resources, href: '/resources' },
+  { label: t.nav.company, href: '/about' },
+  { label: t.nav.contact, href: '/contact' },
+];
+const swPath = path === '/404' ? '/' : path;
+const switchTo = LOCALES.map((code) => ({ code, href: code === 'en' ? swPath : `/${code}${swPath === '/' ? '' : swPath}`, ...LANG_META[code] }));
 ---
 <header class="site-header" data-header>
   <div class="container site-header__inner">
-    <a href="/" class="site-header__brand" aria-label="OPUS Embedded — home"><Logo /></a>
+    <a href="/" class="site-header__brand" aria-label={`OPUS Embedded — ${t.home}`}><Logo /></a>
 
     <nav class="nav" aria-label="Main">
       <ul class="nav__list">
         {NAV.map((item) => (
           <li class:list={['nav__item', { 'has-menu': item.children }]}>
-            <a href={item.href} class:list={['nav__link', { 'is-active': isActive(item.href) }]} aria-current={path === item.href ? 'page' : undefined}>
+            <a href={l(item.href)} class:list={['nav__link', { 'is-active': isActive(item.href) }]} aria-current={path === item.href ? 'page' : undefined}>
               {item.label}
               {item.children && <Icon name="chevron" size={14} class="nav__chev" />}
             </a>
@@ -23,18 +46,18 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path === href 
                   <ul>
                     {item.children.map((c) => (
                       <li>
-                        <a href={c.href} class="mega__link" role="menuitem">
+                        <a href={l(c.href)} class="mega__link" role="menuitem">
                           <span class="mega__title">{c.label}</span>
                           <span class="mega__desc">{c.desc}</span>
                         </a>
                       </li>
                     ))}
                   </ul>
-                  <a href="/inertial-sensing/type-r/opus-inertial-r-l" class="mega__feature">
-                    <span class="badge badge--new"><span class="dot"></span>New</span>
+                  <a href={l("/inertial-sensing/type-r/opus-inertial-r-l")} class="mega__feature">
+                    <span class="badge badge--new"><span class="dot"></span>{t.megaNew}</span>
                     <span class="mega__ftitle">OPUS-Inertial-R-L</span>
-                    <span class="mega__desc">The smallest plug & play rugged IMU / VRU. ±4000 °/s, RS422, 13 g.</span>
-                    <span class="link-arrow">View product <Icon name="arrow" /></span>
+                    <span class="mega__desc">{t.megaText}</span>
+                    <span class="link-arrow">{t.viewProduct} <Icon name="arrow" /></span>
                   </a>
                 </div>
               </div>
@@ -45,8 +68,14 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path === href 
     </nav>
 
     <div class="site-header__actions">
-      <a href="/contact#rfq" class="btn btn--accent btn--sm hide-sm">Request a quote</a>
-      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-burger>
+      <div class="lang" data-lang>
+        <button type="button" class="lang__btn" aria-haspopup="true" aria-expanded="false" aria-label={t.language}><Icon name="globe" size={16} /><span>{LANG_META[lang].label}</span></button>
+        <ul class="lang__menu">
+          {switchTo.map((o) => <li><a href={o.href} hreflang={o.hreflang} lang={o.hreflang} aria-current={o.code === lang ? 'true' : undefined}><b>{o.label}</b> {o.native}</a></li>)}
+        </ul>
+      </div>
+      <a href={l('/contact#rfq')} class="btn btn--accent btn--sm hide-sm">{t.rfq}</a>
+      <button class="burger" type="button" aria-label={t.openMenu} data-open-label={t.openMenu} data-close-label={t.closeMenu} aria-expanded="false" aria-controls="mobile-menu" data-burger>
         <span></span><span></span>
       </button>
     </div>
@@ -55,21 +84,22 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path === href 
   <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
     <nav class="container" aria-label="Mobile">
       <ul>
-        <li><a href="/">Home</a></li>
+        <li><a href={l("/")}>{t.home}</a></li>
         {NAV.map((item) => (
           <li>
-            <a href={item.href}>{item.label}</a>
+            <a href={l(item.href)}>{item.label}</a>
             {item.children && (
               <ul class="mobile-menu__sub">
-                {item.children.map((c) => <li><a href={c.href}>{c.label}<small>{c.desc}</small></a></li>)}
+                {item.children.map((c) => <li><a href={l(c.href)}>{c.label}<small>{c.desc}</small></a></li>)}
               </ul>
             )}
           </li>
         ))}
       </ul>
+      <div class="mobile-lang">{switchTo.map((o) => <a href={o.href} hreflang={o.hreflang} aria-current={o.code === lang ? 'true' : undefined}>{o.native}</a>)}</div>
       <div class="btn-row mt-3">
-        <a href="/contact#rfq" class="btn btn--accent">Request a quote</a>
-        <a href="/online-meetings" class="btn btn--ghost-dark">Book a meeting</a>
+        <a href={l('/contact#rfq')} class="btn btn--accent">{t.rfq}</a>
+        <a href={l('/online-meetings')} class="btn btn--ghost-dark">{t.bookMeeting}</a>
       </div>
     </nav>
   </div>
@@ -143,7 +173,21 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path === href 
   .mobile-menu__sub a { display: grid; padding: 0.5rem 0 0.5rem 1rem; color: var(--on-dark-2); border-left: 1px solid var(--line-dark-2); }
   .mobile-menu__sub small { color: var(--on-dark-3); font-size: 0.8rem; }
 
+  .lang { position: relative; }
+  .lang__btn { display: inline-flex; align-items: center; gap: 0.35rem; height: 40px; padding: 0 0.75rem; border-radius: 999px; border: 1px solid var(--line-dark-2); color: var(--on-dark-2); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; transition: color .2s, border-color .2s; }
+  .lang__btn:hover, .lang.is-open .lang__btn { color: #fff; border-color: rgba(255,255,255,0.4); }
+  .lang__menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 170px; list-style: none; padding: 0.4rem; border-radius: 14px; background: rgba(16,19,26,0.97); border: 1px solid var(--line-dark-2); box-shadow: 0 30px 60px -20px rgba(0,0,0,0.8); opacity: 0; visibility: hidden; transform: translateY(6px); transition: all .2s var(--ease); }
+  .lang:hover .lang__menu, .lang:focus-within .lang__menu, .lang.is-open .lang__menu { opacity: 1; visibility: visible; transform: none; }
+  .lang__menu a { display: flex; gap: 0.6rem; padding: 0.55rem 0.75rem; border-radius: 9px; font-size: 0.88rem; color: var(--on-dark-2); }
+  .lang__menu a:hover { background: rgba(255,255,255,0.06); color: #fff; }
+  .lang__menu a[aria-current] { color: #fff; }
+  .lang__menu b { font-family: var(--font-mono); font-weight: 500; color: #8fb0ff; min-width: 1.6em; }
+  .mobile-lang { display: flex; gap: 0.5rem; margin-top: 1.5rem; }
+  .mobile-lang a { flex: 1; text-align: center; padding: 0.7rem; border-radius: 10px; border: 1px solid var(--line-dark-2); color: var(--on-dark-2); font-size: 0.9rem; }
+  .mobile-lang a[aria-current] { border-color: var(--accent); color: #fff; background: rgba(61,107,255,0.15); }
+
   @media (max-width: 1080px) {
+    .lang { display: none; }
     .nav { display: none; }
     .burger { display: block; }
   }

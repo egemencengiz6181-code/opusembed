@@ -1,6 +1,9 @@
 // Product catalogue. Values come from the OPUS product specifications (PS),
 // the 2026 Solutions Overview and the current opusembedded.com product pages.
 import type { ImageMetadata } from 'astro';
+import type { Lang } from '../i18n';
+
+type L = Record<Lang, string>;
 
 import rlBlack from '../assets/products/r-l-black.png';
 import rBlue from '../assets/products/r-blue.png';
@@ -28,7 +31,7 @@ export interface SelectorProduct {
   gyroRange: string;
   accelRange: string;
   voltage: string;
-  summary: string;
+  summary: L;
 }
 
 export const STATUS_LABEL: Record<Status, string> = {
@@ -54,7 +57,7 @@ export const PRODUCTS: SelectorProduct[] = [
     gyroRange: '±2000 °/s',
     accelRange: '±16 g',
     voltage: '1.8 V / 3.3 V',
-    summary: 'The tiniest IMU / AHRS of the family. 0.5° roll & pitch, 1° heading at 50 mW.',
+    summary: { en: 'The tiniest IMU / AHRS of the family. 0.5° roll & pitch, 1° heading at 50 mW.', tr: 'Ailenin en küçük IMU / AHRS’i. 50 mW’ta 0,5° roll & pitch, 1° heading.', de: 'Die kleinste IMU / AHRS der Familie. 0,5° Roll & Pitch, 1° Heading bei 50 mW.' },
   },
   {
     id: 'p28',
@@ -72,7 +75,7 @@ export const PRODUCTS: SelectorProduct[] = [
     gyroRange: '±2000 °/s',
     accelRange: '±16 g',
     voltage: '1.8 V / 3.3 V',
-    summary: 'Small SMD IMU / AHRS with up to 1 kHz compensated measurement and attitude output.',
+    summary: { en: 'Small SMD IMU / AHRS with up to 1 kHz compensated measurement and attitude output.', tr: '1 kHz’e kadar kompanze ölçüm ve yönelim çıkışı sunan küçük SMD IMU / AHRS.', de: 'Kompakte SMD-IMU / AHRS mit bis zu 1 kHz kompensierter Mess- und Lageausgabe.' },
   },
   {
     id: 'p28-eh',
@@ -90,7 +93,7 @@ export const PRODUCTS: SelectorProduct[] = [
     gyroRange: '±4000 °/s',
     accelRange: '±50 g',
     voltage: '1.8 V / 3.3 V',
-    summary: 'Extended range and lower noise / bias variant for highly dynamic platforms.',
+    summary: { en: 'Extended range and lower noise / bias variant for highly dynamic platforms.', tr: 'Yüksek dinamikli platformlar için genişletilmiş aralık ve düşük gürültü / bias versiyonu.', de: 'Variante mit erweitertem Messbereich und geringerem Rauschen / Bias für hochdynamische Plattformen.' },
   },
   {
     id: 'r-l',
@@ -108,7 +111,7 @@ export const PRODUCTS: SelectorProduct[] = [
     gyroRange: '±4000 °/s',
     accelRange: '±15 g',
     voltage: '4.5 – 5.5 V',
-    summary: 'The smallest plug & play rugged IMU / VRU. RS422, 13 g, 3 °/h gyro bias stability.',
+    summary: { en: 'The smallest plug & play rugged IMU / VRU. RS422, 13 g, 3 °/h gyro bias stability.', tr: 'En küçük tak-çalıştır dayanıklı IMU / VRU. RS422, 13 g, 3 °/h jiroskop bias kararlılığı.', de: 'Die kleinste robuste Plug-&-Play-IMU / VRU. RS422, 13 g, 3 °/h Gyro-Bias-Stabilität.' },
   },
   {
     id: 'r',
@@ -126,7 +129,7 @@ export const PRODUCTS: SelectorProduct[] = [
     gyroRange: '±2000 °/s',
     accelRange: '±16 g',
     voltage: '4.5 – 15 V',
-    summary: 'Rugged anodized-aluminium IMU / AHRS with on-board barometer and 1 kHz attitude.',
+    summary: { en: 'Rugged anodized-aluminium IMU / AHRS with on-board barometer and 1 kHz attitude.', tr: 'Dahili barometreli ve 1 kHz yönelim çıkışlı, eloksallı alüminyum gövdeli dayanıklı IMU / AHRS.', de: 'Robuste IMU / AHRS im eloxierten Aluminiumgehäuse mit integriertem Barometer und 1 kHz Lageausgabe.' },
   },
   {
     id: 'g',
@@ -144,7 +147,7 @@ export const PRODUCTS: SelectorProduct[] = [
     gyroRange: '—',
     accelRange: '—',
     voltage: '4.5 – 30 V',
-    summary: 'Rugged GNSS-INS with on-board GNSS, IMU and barometer. MAVLink compatible.',
+    summary: { en: 'Rugged GNSS-INS with on-board GNSS, IMU and barometer. MAVLink compatible.', tr: 'Dahili GNSS, IMU ve barometreli dayanıklı GNSS-INS. MAVLink uyumlu.', de: 'Robustes GNSS-INS mit integriertem GNSS, IMU und Barometer. MAVLink-kompatibel.' },
   },
   {
     id: 'n',
@@ -162,36 +165,51 @@ export const PRODUCTS: SelectorProduct[] = [
     gyroRange: '±2000 °/s',
     accelRange: '±16 g',
     voltage: '1.8 – 5 V',
-    summary: 'Tiny GNSS / INS module with built-in spoof detection and on-board MMCX connector.',
+    summary: { en: 'Tiny GNSS / INS module with built-in spoof detection and on-board MMCX connector.', tr: 'Dahili spoof tespiti ve kart üstü MMCX konnektörlü mini GNSS / INS modülü.', de: 'Winziges GNSS / INS-Modul mit integrierter Spoofing-Erkennung und MMCX-Anschluss.' },
   },
 ];
 
-export const FAMILIES = [
+export const FAMILIES: { id: string; name: string; href: string; image: ImageMetadata; kicker: L; blurb: L; points: Record<Lang, string[]> }[] = [
   {
-    id: 'type-p',
-    name: 'Type-P',
-    kicker: 'SMD IMU / AHRS / INS',
-    href: '/inertial-sensing/type-p',
-    image: p20Module,
-    blurb: 'Surface-mount modules from 10 × 10 mm. Solder them onto your board and get calibrated 1 kHz data from 50 mW.',
-    points: ['P20 · 10 × 10 mm · 50 mW', 'P28 · 12 × 12 mm · 80 mW', 'P28-EH · low noise, extended range'],
+    id: 'type-p', name: 'Type-P', href: '/inertial-sensing/type-p', image: p20Module,
+    kicker: { en: 'SMD IMU / AHRS / INS', tr: 'SMD IMU / AHRS / INS', de: 'SMD-IMU / AHRS / INS' },
+    blurb: {
+      en: 'Surface-mount modules from 10 × 10 mm. Solder them onto your board and get calibrated 1 kHz data from 50 mW.',
+      tr: '10 × 10 mm’den başlayan yüzey montaj modüller. Kartınıza lehimleyin, 50 mW ile kalibre edilmiş 1 kHz veri alın.',
+      de: 'SMD-Module ab 10 × 10 mm. Auf Ihre Platine löten und kalibrierte 1-kHz-Daten bei nur 50 mW erhalten.',
+    },
+    points: {
+      en: ['P20 · 10 × 10 mm · 50 mW', 'P28 · 12 × 12 mm · 80 mW', 'P28-EH · low noise, extended range'],
+      tr: ['P20 · 10 × 10 mm · 50 mW', 'P28 · 12 × 12 mm · 80 mW', 'P28-EH · düşük gürültü, geniş aralık'],
+      de: ['P20 · 10 × 10 mm · 50 mW', 'P28 · 12 × 12 mm · 80 mW', 'P28-EH · rauscharm, erweiterter Bereich'],
+    },
   },
   {
-    id: 'type-r',
-    name: 'Type-R',
-    kicker: 'Rugged IMU / AHRS',
-    href: '/inertial-sensing/type-r',
-    image: rlBlack,
-    blurb: '30 × 30 × 10 mm anodized-aluminium enclosures. Plug & play rugged sensing for UAVs, robots and gimbals.',
-    points: ['R-L · cost-optimised, ±4000 °/s', 'R-EH · lower noise / bias', 'Up to 1 kHz attitude'],
+    id: 'type-r', name: 'Type-R', href: '/inertial-sensing/type-r', image: rlBlack,
+    kicker: { en: 'Rugged IMU / AHRS', tr: 'Dayanıklı IMU / AHRS', de: 'Robuste IMU / AHRS' },
+    blurb: {
+      en: '30 × 30 × 10 mm anodized-aluminium enclosures. Plug & play rugged sensing for UAVs, robots and gimbals.',
+      tr: '30 × 30 × 10 mm eloksallı alüminyum gövde. İHA’lar, robotlar ve gimballer için tak-çalıştır dayanıklı algılama.',
+      de: 'Eloxierte Aluminiumgehäuse mit 30 × 30 × 10 mm. Robuste Plug-&-Play-Sensorik für UAVs, Roboter und Gimbals.',
+    },
+    points: {
+      en: ['R-L · cost-optimised, ±4000 °/s', 'R-EH · lower noise / bias', 'Up to 1 kHz attitude'],
+      tr: ['R-L · maliyet odaklı, ±4000 °/s', 'R-EH · düşük gürültü / bias', '1 kHz’e kadar yönelim'],
+      de: ['R-L · kostenoptimiert, ±4000 °/s', 'R-EH · geringeres Rauschen / Bias', 'Bis zu 1 kHz Lageausgabe'],
+    },
   },
   {
-    id: 'type-g',
-    name: 'Type-G',
-    kicker: 'Rugged GNSS-INS',
-    href: '/inertial-sensing/type-g',
-    image: gModule,
-    blurb: 'On-board GNSS, IMU and barometer fused into a 250 Hz position solution. Speaks MAVLink out of the box.',
-    points: ['31 × 31 × 10 mm', '500 Hz attitude · 250 Hz position', '4.5 – 30 V input'],
+    id: 'type-g', name: 'Type-G', href: '/inertial-sensing/type-g', image: gModule,
+    kicker: { en: 'Rugged GNSS-INS', tr: 'Dayanıklı GNSS-INS', de: 'Robustes GNSS-INS' },
+    blurb: {
+      en: 'On-board GNSS, IMU and barometer fused into a 250 Hz position solution. Speaks MAVLink out of the box.',
+      tr: 'Dahili GNSS, IMU ve barometre; 250 Hz konum çözümünde birleşir. Kutudan çıktığı gibi MAVLink konuşur.',
+      de: 'Integriertes GNSS, IMU und Barometer, fusioniert zu einer 250-Hz-Positionslösung. Spricht MAVLink ab Werk.',
+    },
+    points: {
+      en: ['31 × 31 × 10 mm', '500 Hz attitude · 250 Hz position', '4.5 – 30 V input'],
+      tr: ['31 × 31 × 10 mm', '500 Hz yönelim · 250 Hz konum', '4,5 – 30 V giriş'],
+      de: ['31 × 31 × 10 mm', '500 Hz Lage · 250 Hz Position', '4,5 – 30 V Eingang'],
+    },
   },
-] as const;
+];

@@ -1,0 +1,185 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE } from '../../data/site';
+import { getLang, useL, langPaths } from '../../i18n';
+import { ui } from '../../i18n/ui';
+
+export function getStaticPaths() { return langPaths(); }
+const lang = getLang(Astro.url);
+const l = useL(lang);
+const u = ui(lang);
+
+const T = {
+  en: {
+    title: 'Contact — Sales, RFQ & Technical Support',
+    desc: 'Contact OPUS Embedded in Teknopark Ankara for quotes, technical support and partnerships. sales@opusembedded.com · technical@opusembedded.com — 24-hour reply policy.',
+    h1: 'Let’s talk <em>sensing.</em>', lead: 'Customer success is our top priority — that’s why we have a 24-hour reply policy for every inquiry.',
+    salesH: 'Sales &amp; quotations', salesP: 'Pricing, volume orders, lead times and custom options.',
+    techH: 'Technical support', techP: 'Integration, firmware interface, calibration and documentation requests.',
+    visitH: 'Visit us', directions: 'Get directions',
+    formH: 'Send us a message', formP: 'Fields marked * are required. We reply within 24 hours.',
+    name: 'Full name *', company: 'Company', email: 'Work email *', country: 'Country', topic: 'Inquiry type *',
+    topics: { rfq: 'Request for quotation', technical: 'Technical question', meeting: 'Meeting request', documents: 'Documentation request', indoor: 'Indoor positioning (RTLS)', partnership: 'Distribution / partnership' },
+    product: 'Product of interest', productPh: 'e.g. OPUS-Inertial-R-L', qty: 'Estimated quantity', select: 'Select…', evalQ: '1 – 10 (evaluation)',
+    app: 'Application', appPh: 'e.g. UAV autopilot, gimbal, AGV', msg: 'Message *', msgPh: 'Tell us about your requirements: dynamics, interface, power budget, environment…',
+    consent: 'I agree that OPUS Embedded may store and use my details to respond to this inquiry. *', send: 'Send message',
+    sending: 'Sending…', ok: 'Thank you! We’ll get back to you within 24 hours.', err: 'Something went wrong. Please email us directly.', docPrefix: 'Please send me:',
+    mapAria: 'Map: OPUS Embedded, Teknopark Ankara', mapTitle: 'OPUS Embedded location — Teknopark Ankara', schemaName: 'Contact OPUS Embedded',
+  },
+  tr: {
+    title: 'İletişim — Satış, Teklif & Teknik Destek',
+    desc: 'Teklif, teknik destek ve iş ortaklıkları için Teknopark Ankara’daki OPUS Embedded ile iletişime geçin. sales@opusembedded.com · technical@opusembedded.com — 24 saatte yanıt politikası.',
+    h1: 'Gelin, <em>algılamayı konuşalım.</em>', lead: 'Müşteri başarısı önceliğimizdir — bu yüzden her talebe 24 saat içinde yanıt veriyoruz.',
+    salesH: 'Satış &amp; teklifler', salesP: 'Fiyatlandırma, hacimli siparişler, teslim süreleri ve özel seçenekler.',
+    techH: 'Teknik destek', techP: 'Entegrasyon, firmware arayüzü, kalibrasyon ve doküman talepleri.',
+    visitH: 'Bizi ziyaret edin', directions: 'Yol tarifi alın',
+    formH: 'Bize mesaj gönderin', formP: '* ile işaretli alanlar zorunludur. 24 saat içinde yanıt veriyoruz.',
+    name: 'Ad soyad *', company: 'Şirket', email: 'İş e-postası *', country: 'Ülke', topic: 'Talep türü *',
+    topics: { rfq: 'Fiyat teklifi talebi', technical: 'Teknik soru', meeting: 'Toplantı talebi', documents: 'Doküman talebi', indoor: 'İç mekân konumlandırma (RTLS)', partnership: 'Distribütörlük / iş ortaklığı' },
+    product: 'İlgilenilen ürün', productPh: 'örn. OPUS-Inertial-R-L', qty: 'Tahmini adet', select: 'Seçin…', evalQ: '1 – 10 (değerlendirme)',
+    app: 'Uygulama', appPh: 'örn. İHA otopilotu, gimbal, AGV', msg: 'Mesaj *', msgPh: 'İhtiyaçlarınızı anlatın: dinamikler, arayüz, güç bütçesi, ortam koşulları…',
+    consent: 'OPUS Embedded’in bu talebe yanıt vermek amacıyla bilgilerimi saklamasını ve kullanmasını kabul ediyorum. *', send: 'Mesajı gönder',
+    sending: 'Gönderiliyor…', ok: 'Teşekkürler! 24 saat içinde size dönüş yapacağız.', err: 'Bir hata oluştu. Lütfen bize doğrudan e-posta gönderin.', docPrefix: 'Lütfen bana şunu gönderin:',
+    mapAria: 'Harita: OPUS Embedded, Teknopark Ankara', mapTitle: 'OPUS Embedded konumu — Teknopark Ankara', schemaName: 'OPUS Embedded İletişim',
+  },
+  de: {
+    title: 'Kontakt — Vertrieb, Angebote & technischer Support',
+    desc: 'Kontaktieren Sie OPUS Embedded im Teknopark Ankara für Angebote, technischen Support und Partnerschaften. sales@opusembedded.com · technical@opusembedded.com — Antwort innerhalb von 24 Stunden.',
+    h1: 'Sprechen wir über <em>Sensorik.</em>', lead: 'Kundenerfolg hat für uns höchste Priorität – deshalb beantworten wir jede Anfrage innerhalb von 24 Stunden.',
+    salesH: 'Vertrieb &amp; Angebote', salesP: 'Preise, Serienaufträge, Lieferzeiten und kundenspezifische Optionen.',
+    techH: 'Technischer Support', techP: 'Integration, Firmware-Schnittstelle, Kalibrierung und Dokumentationsanfragen.',
+    visitH: 'Besuchen Sie uns', directions: 'Route planen',
+    formH: 'Schreiben Sie uns', formP: 'Mit * markierte Felder sind Pflichtfelder. Wir antworten innerhalb von 24 Stunden.',
+    name: 'Vollständiger Name *', company: 'Unternehmen', email: 'Geschäftliche E-Mail *', country: 'Land', topic: 'Art der Anfrage *',
+    topics: { rfq: 'Angebotsanfrage', technical: 'Technische Frage', meeting: 'Terminanfrage', documents: 'Dokumentationsanfrage', indoor: 'Indoor-Ortung (RTLS)', partnership: 'Vertrieb / Partnerschaft' },
+    product: 'Gewünschtes Produkt', productPh: 'z. B. OPUS-Inertial-R-L', qty: 'Geschätzte Stückzahl', select: 'Bitte wählen…', evalQ: '1 – 10 (Evaluierung)',
+    app: 'Anwendung', appPh: 'z. B. UAV-Autopilot, Gimbal, AGV', msg: 'Nachricht *', msgPh: 'Beschreiben Sie Ihre Anforderungen: Dynamik, Schnittstelle, Leistungsbudget, Umgebung…',
+    consent: 'Ich bin einverstanden, dass OPUS Embedded meine Angaben zur Bearbeitung dieser Anfrage speichert und verwendet. *', send: 'Nachricht senden',
+    sending: 'Wird gesendet…', ok: 'Vielen Dank! Wir melden uns innerhalb von 24 Stunden.', err: 'Etwas ist schiefgelaufen. Bitte schreiben Sie uns direkt eine E-Mail.', docPrefix: 'Bitte senden Sie mir:',
+    mapAria: 'Karte: OPUS Embedded, Teknopark Ankara', mapTitle: 'Standort OPUS Embedded — Teknopark Ankara', schemaName: 'Kontakt OPUS Embedded',
+  },
+};
+const t = T[lang];
+const crumbs = [{ name: u.nav.contact, href: '/contact' }];
+const topicKeys = ['rfq', 'technical', 'meeting', 'documents', 'indoor', 'partnership'] as const;
+---
+<Base
+  title={t.title}
+  description={t.desc}
+  breadcrumbs={crumbs}
+  schema={[{ '@context': 'https://schema.org', '@type': 'ContactPage', name: t.schemaName, url: new URL(l('/contact'), SITE.url).href, inLanguage: lang, about: { '@id': `${SITE.url}/#organization` } }]}
+>
+  <PageHero compact eyebrow={u.nav.contact} title={t.h1} lead={t.lead} crumbs={crumbs} />
+
+  <section class="section section--tight">
+    <div class="container contact">
+      <aside class="contact__info">
+        <div class="card">
+          <div class="icon-box"><Icon name="mail" /></div>
+          <h2 class="h3" set:html={t.salesH} />
+          <p>{t.salesP}</p>
+          <a class="link-arrow mt-1" href={`mailto:${SITE.email.sales}`}>{SITE.email.sales}</a>
+        </div>
+        <div class="card">
+          <div class="icon-box"><Icon name="code" /></div>
+          <h2 class="h3">{t.techH}</h2>
+          <p>{t.techP}</p>
+          <a class="link-arrow mt-1" href={`mailto:${SITE.email.technical}`}>{SITE.email.technical}</a>
+        </div>
+        <div class="card">
+          <div class="icon-box"><Icon name="pin" /></div>
+          <h2 class="h3">{t.visitH}</h2>
+          <address>{SITE.legalName}<br />{SITE.address.street}<br />{SITE.address.locality} / {SITE.address.region}, {SITE.address.country}</address>
+          <a class="link-arrow mt-1" href={SITE.mapsUrl} target="_blank" rel="noopener">{t.directions} <Icon name="arrow-up-right" /></a>
+        </div>
+      </aside>
+
+      <div class="card contact__form" id="rfq">
+        <h2 class="h2">{t.formH}</h2>
+        <p class="muted mt-1">{t.formP}</p>
+        <form class="form-grid mt-3" data-contact data-endpoint={SITE.formEndpoint} data-mailto={SITE.email.sales} data-msg-sending={t.sending} data-msg-ok={t.ok} data-msg-err={t.err} data-msg-doc={t.docPrefix} novalidate>
+          <div class="field"><label for="f-name">{t.name}</label><input id="f-name" name="name" autocomplete="name" required /></div>
+          <div class="field"><label for="f-company">{t.company}</label><input id="f-company" name="company" autocomplete="organization" /></div>
+          <div class="field"><label for="f-email">{t.email}</label><input id="f-email" name="email" type="email" autocomplete="email" required /></div>
+          <div class="field"><label for="f-country">{t.country}</label><input id="f-country" name="country" autocomplete="country-name" /></div>
+          <div class="field"><label for="f-topic">{t.topic}</label>
+            <select id="f-topic" name="topic" required>
+              {topicKeys.map((k) => <option value={k}>{t.topics[k]}</option>)}
+            </select></div>
+          <div class="field"><label for="f-product">{t.product}</label>
+            <input id="f-product" name="product" list="products" placeholder={t.productPh} />
+            <datalist id="products"><option value="OPUS-Inertial-P20" /><option value="OPUS-Inertial-P28" /><option value="OPUS-Inertial-P28-EH" /><option value="OPUS-Inertial-R-L" /><option value="OPUS-Inertial-R-EH" /><option value="OPUS-Inertial-G" /><option value="OPUS-Inertial-N" /><option value="OPUS-Indoor" /></datalist></div>
+          <div class="field"><label for="f-qty">{t.qty}</label>
+            <select id="f-qty" name="quantity"><option value="">{t.select}</option><option>{t.evalQ}</option><option>10 – 100</option><option>100 – 1,000</option><option>1,000+</option></select></div>
+          <div class="field"><label for="f-app">{t.app}</label><input id="f-app" name="application" placeholder={t.appPh} /></div>
+          <div class="field full"><label for="f-msg">{t.msg}</label><textarea id="f-msg" name="message" required placeholder={t.msgPh}></textarea></div>
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <label class="consent full"><input type="checkbox" name="consent" required /> <span>{t.consent}</span></label>
+          <div class="full form-foot">
+            <button class="btn btn--accent" type="submit">{t.send} <Icon name="arrow" /></button>
+            <p class="form-status" data-status role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="map" aria-label={t.mapAria}>
+    <iframe title={t.mapTitle} src={SITE.mapsEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  </section>
+</Base>
+
+<style>
+  .contact { display: grid; grid-template-columns: 0.9fr 1.6fr; gap: 1.5rem; align-items: start; }
+  .contact__info { display: grid; gap: 1rem; }
+  .contact__info .card { padding: 1.5rem; }
+  .contact__info p, .contact__info address { font-size: 0.92rem; color: var(--text-2); font-style: normal; margin-top: 0.3rem; }
+  .contact__info .link-arrow { word-break: break-all; }
+  .contact__form { padding: clamp(1.5rem, 1rem + 2vw, 2.75rem); }
+  .consent { display: flex; gap: 0.7rem; align-items: flex-start; font-size: 0.85rem; color: var(--text-2); }
+  .consent input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+  .form-foot { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+  .form-status { font-size: 0.9rem; }
+  .form-status.ok { color: #0b7a50; } .form-status.err { color: #c62828; }
+  .field :global(input:user-invalid), .field :global(textarea:user-invalid) { border-color: #e05252; }
+  .map { height: clamp(320px, 40vw, 460px); background: var(--paper-2); }
+  .map iframe { width: 100%; height: 100%; border: 0; filter: grayscale(1) contrast(1.05); }
+  @media (max-width: 960px) { .contact { grid-template-columns: 1fr; } .contact__form { order: -1; } }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact]');
+  if (form) {
+    // Pre-fill from query string (?topic=rfq&product=OP020-016-11-L-I&doc=...)
+    const q = new URLSearchParams(location.search);
+    const topic = q.get('topic'); const product = q.get('product'); const doc = q.get('doc');
+    if (topic) (form.elements.namedItem('topic') as HTMLSelectElement).value = topic;
+    if (product) (form.elements.namedItem('product') as HTMLInputElement).value = product;
+    if (doc) (form.elements.namedItem('message') as HTMLTextAreaElement).value = `${form.dataset.msgDoc} ${doc}\n\n`;
+
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      const data = new FormData(form);
+      if (data.get('website')) return; // honeypot
+      const endpoint = form.dataset.endpoint;
+      const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
+      if (!endpoint) {
+        const body = [...data.entries()].filter(([k]) => !['website', 'consent'].includes(k)).map(([k, v]) => `${k}: ${v}`).join('\n');
+        location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(`[Website ${document.documentElement.lang.toUpperCase()}] ${data.get('topic')} — ${data.get('name')}`)}&body=${encodeURIComponent(body)}`;
+        return;
+      }
+      btn.disabled = true; status.className = 'form-status'; status.textContent = form.dataset.msgSending!;
+      try {
+        const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset(); status.classList.add('ok'); status.textContent = form.dataset.msgOk!;
+      } catch {
+        status.classList.add('err'); status.textContent = form.dataset.msgErr!;
+      } finally { btn.disabled = false; }
+    });
+  }
+</script>

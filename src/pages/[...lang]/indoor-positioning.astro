@@ -1,0 +1,135 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE } from '../../data/site';
+import { getLang, useL, langPaths } from '../../i18n';
+import { ui } from '../../i18n/ui';
+import scene from '../../assets/misc/indoor-scene.jpg';
+import system from '../../assets/misc/indoor-system.png';
+
+export function getStaticPaths() { return langPaths(); }
+const lang = getLang(Astro.url);
+const l = useL(lang);
+const u = ui(lang);
+
+const hIcons = ['target', 'bolt', 'hand', 'layers', 'battery', 'thermo'];
+const uIcons = ['warehouse', 'factory', 'hospital', 'building'];
+
+const T = {
+  en: {
+    title: 'Indoor Positioning & RTLS — OPUS-Indoor',
+    desc: 'OPUS-Indoor real-time locating system (RTLS): accurate, affordable indoor tracking of people, assets and vehicles using remote + inertial sensor fusion, with environmental sensing and warnings.',
+    eyebrow: 'Indoor positioning & sensing', h1: 'Know where everything is.<br /><em>Indoors.</em>',
+    lead: 'OPUS-Indoor is a low-SWaP-C RTLS built on our proprietary remote + inertial sensing technology — good accuracy at an affordable cost, with environmental sensing and warning options on the fully featured OPUS-Indoor-F.',
+    info: 'Request information', meet: 'Request a meeting',
+    sceneAlt: 'OPUS-Indoor tags tracking workers in a warehouse, visualised in OPUS Locator Software',
+    sEyebrow: 'System', sH: 'Tags, anchors and software — working as one.',
+    sLead: 'Smart locating sensors (OPUS-Indoor-E / F) stream remote and inertial measurements to the OPUS Locator Software, which turns them into live positions, location-based metrics and alerts.',
+    sList: ['Significant location-based metrics', 'Highly adaptable to application needs', 'Environmental features and warning options', 'Increase facility productivity'],
+    hEyebrow: 'Highlights', hH: 'Accurate. Affordable. Simple. Scalable.',
+    highlights: [['Accurate', 'Proprietary remote + inertial sensor fusion delivers high-accuracy location.'], ['Affordable', 'Low-SWaP-C tags and infrastructure keep deployment costs down.'], ['Simple', 'User-friendly OPUS Locator Software — adaptable to your workflow.'], ['Scalable', 'Grows with your facility and tracking needs.'], ['Long battery life', 'Low-power tags designed for long battery life.'], ['Environmental sensing', 'OPUS-Indoor-F adds environmental metrics and warning options.']],
+    sysAlt: 'OPUS-Indoor system example: remote / inertial based smart locating sensors connected to the OPUS Locator Software',
+    wEyebrow: 'Where it fits', wH: 'Made for people, assets and vehicles.',
+    uses: [['Warehouses', 'Asset and vehicle tracking'], ['Facilities', 'Assets, personnel and equipment'], ['Hospitals & healthcare', 'Personnel, patients and equipment'], ['Commercial', 'Space density and environmental metrics']],
+    ctaT: 'Plan your RTLS deployment.', ctaX: 'Share your floor plan and tracking goals — we’ll propose an OPUS-Indoor configuration and pilot.',
+    schema: 'Low-SWaP-C real-time locating system based on remote and inertial sensing, with optional environmental sensing and warning (OPUS-Indoor-F).',
+  },
+  tr: {
+    title: 'İç Mekân Konumlandırma & RTLS — OPUS-Indoor',
+    desc: 'OPUS-Indoor gerçek zamanlı konum belirleme sistemi (RTLS): uzaktan + ataletsel sensör füzyonuyla kişi, varlık ve araçların doğru ve uygun maliyetli iç mekân takibi; çevresel algılama ve uyarılar.',
+    eyebrow: 'İç mekân konumlandırma & algılama', h1: 'Her şeyin nerede olduğunu bilin.<br /><em>İç mekânda.</em>',
+    lead: 'OPUS-Indoor, özel uzaktan + ataletsel algılama teknolojimize dayanan düşük SWaP-C’li bir RTLS’dir — uygun maliyetle yüksek doğruluk; tam donanımlı OPUS-Indoor-F’de çevresel algılama ve uyarı seçenekleri.',
+    info: 'Bilgi isteyin', meet: 'Toplantı talep edin',
+    sceneAlt: 'Depoda çalışanları takip eden ve OPUS Locator Software’de görselleştirilen OPUS-Indoor etiketleri',
+    sEyebrow: 'Sistem', sH: 'Etiketler, çapalar ve yazılım — tek bir bütün.',
+    sLead: 'Akıllı konum sensörleri (OPUS-Indoor-E / F) uzaktan ve ataletsel ölçümleri OPUS Locator Software’e aktarır; yazılım bunları canlı konumlara, konum tabanlı metriklere ve uyarılara dönüştürür.',
+    sList: ['Anlamlı konum tabanlı metrikler', 'Uygulama ihtiyaçlarına yüksek uyarlanabilirlik', 'Çevresel özellikler ve uyarı seçenekleri', 'Tesis verimliliğinde artış'],
+    hEyebrow: 'Öne çıkanlar', hH: 'Doğru. Uygun maliyetli. Basit. Ölçeklenebilir.',
+    highlights: [['Doğru', 'Özel uzaktan + ataletsel sensör füzyonu yüksek doğruluklu konum sağlar.'], ['Uygun maliyetli', 'Düşük SWaP-C’li etiketler ve altyapı kurulum maliyetini düşük tutar.'], ['Basit', 'Kullanıcı dostu OPUS Locator Software — iş akışınıza uyarlanabilir.'], ['Ölçeklenebilir', 'Tesisiniz ve takip ihtiyaçlarınızla birlikte büyür.'], ['Uzun pil ömrü', 'Uzun pil ömrü için tasarlanmış düşük güçlü etiketler.'], ['Çevresel algılama', 'OPUS-Indoor-F çevresel metrikler ve uyarı seçenekleri ekler.']],
+    sysAlt: 'OPUS-Indoor sistem örneği: OPUS Locator Software’e bağlı uzaktan / ataletsel tabanlı akıllı konum sensörleri',
+    wEyebrow: 'Kullanım alanları', wH: 'İnsanlar, varlıklar ve araçlar için.',
+    uses: [['Depolar', 'Varlık ve araç takibi'], ['Tesisler', 'Varlık, personel ve ekipman'], ['Hastaneler & sağlık', 'Personel, hasta ve ekipman'], ['Ticari alanlar', 'Alan yoğunluğu ve çevresel metrikler']],
+    ctaT: 'RTLS kurulumunuzu planlayın.', ctaX: 'Kat planınızı ve takip hedeflerinizi paylaşın — size bir OPUS-Indoor yapılandırması ve pilot uygulama önerelim.',
+    schema: 'Uzaktan ve ataletsel algılamaya dayalı, isteğe bağlı çevresel algılama ve uyarı (OPUS-Indoor-F) sunan düşük SWaP-C’li gerçek zamanlı konum belirleme sistemi.',
+  },
+  de: {
+    title: 'Indoor-Ortung & RTLS — OPUS-Indoor',
+    desc: 'OPUS-Indoor Echtzeit-Ortungssystem (RTLS): präzise, kostengünstige Indoor-Ortung von Personen, Assets und Fahrzeugen durch Fusion von Funk- und Inertialsensorik, mit Umweltsensorik und Warnungen.',
+    eyebrow: 'Indoor-Ortung & Sensorik', h1: 'Wissen, wo alles ist.<br /><em>Auch drinnen.</em>',
+    lead: 'OPUS-Indoor ist ein Low-SWaP-C-RTLS auf Basis unserer proprietären Funk- und Inertialsensorik – gute Genauigkeit zu erschwinglichen Kosten, mit Umweltsensorik und Warnfunktionen beim voll ausgestatteten OPUS-Indoor-F.',
+    info: 'Informationen anfordern', meet: 'Termin anfragen',
+    sceneAlt: 'OPUS-Indoor-Tags orten Mitarbeitende in einem Lager, visualisiert in der OPUS Locator Software',
+    sEyebrow: 'System', sH: 'Tags, Anker und Software – perfekt abgestimmt.',
+    sLead: 'Intelligente Ortungssensoren (OPUS-Indoor-E / F) übertragen Funk- und Inertialmessungen an die OPUS Locator Software, die daraus Live-Positionen, standortbezogene Kennzahlen und Alarme erzeugt.',
+    sList: ['Aussagekräftige standortbezogene Kennzahlen', 'Hohe Anpassbarkeit an Ihre Anwendung', 'Umweltfunktionen und Warnoptionen', 'Höhere Produktivität im Betrieb'],
+    hEyebrow: 'Highlights', hH: 'Präzise. Erschwinglich. Einfach. Skalierbar.',
+    highlights: [['Präzise', 'Proprietäre Fusion von Funk- und Inertialsensorik liefert hochgenaue Positionen.'], ['Erschwinglich', 'Low-SWaP-C-Tags und -Infrastruktur halten die Einführungskosten niedrig.'], ['Einfach', 'Benutzerfreundliche OPUS Locator Software – anpassbar an Ihre Abläufe.'], ['Skalierbar', 'Wächst mit Ihrem Standort und Ihren Ortungsanforderungen.'], ['Lange Akkulaufzeit', 'Stromsparende Tags für lange Batterielaufzeit.'], ['Umweltsensorik', 'OPUS-Indoor-F ergänzt Umweltkennzahlen und Warnoptionen.']],
+    sysAlt: 'OPUS-Indoor-Systembeispiel: funk- / inertialbasierte Ortungssensoren, verbunden mit der OPUS Locator Software',
+    wEyebrow: 'Einsatzbereiche', wH: 'Für Personen, Assets und Fahrzeuge.',
+    uses: [['Lager', 'Asset- und Fahrzeugortung'], ['Produktionsstätten', 'Assets, Personal und Ausrüstung'], ['Krankenhäuser & Gesundheitswesen', 'Personal, Patienten und Geräte'], ['Gewerbe', 'Flächenbelegung und Umweltkennzahlen']],
+    ctaT: 'Planen Sie Ihre RTLS-Einführung.', ctaX: 'Teilen Sie uns Grundriss und Ortungsziele mit – wir schlagen eine OPUS-Indoor-Konfiguration und ein Pilotprojekt vor.',
+    schema: 'Low-SWaP-C-Echtzeit-Ortungssystem auf Basis von Funk- und Inertialsensorik, optional mit Umweltsensorik und Warnfunktion (OPUS-Indoor-F).',
+  },
+};
+const t = T[lang];
+const crumbs = [{ name: u.nav.indoor, href: '/indoor-positioning' }];
+---
+<Base
+  title={t.title}
+  description={t.desc}
+  breadcrumbs={crumbs}
+  schema={[{ '@context': 'https://schema.org', '@type': 'Product', name: 'OPUS-Indoor RTLS', description: t.schema, brand: { '@type': 'Brand', name: 'OPUS Embedded' }, category: 'Real-time locating systems', image: `${SITE.url}/og/og-default.jpg`, url: new URL(l('/indoor-positioning'), SITE.url).href }]}
+>
+  <PageHero eyebrow={t.eyebrow} title={t.h1} lead={t.lead} crumbs={crumbs}>
+    <div class="btn-row mt-1">
+      <a href={l('/contact?topic=indoor#rfq')} class="btn btn--accent">{t.info} <Icon name="arrow" /></a>
+      <a href={l('/online-meetings')} class="btn btn--ghost-dark"><Icon name="calendar" /> {t.meet}</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container split">
+      <div class="indoor-img" data-reveal><Image src={scene} alt={t.sceneAlt} widths={[480, 760, 1082]} sizes="(max-width: 900px) 92vw, 600px" /></div>
+      <div class="stack" style="--stack:1.25rem">
+        <p class="eyebrow">{t.sEyebrow}</p>
+        <h2 class="h1">{t.sH}</h2>
+        <p class="lead">{t.sLead}</p>
+        <ul class="check-list">{t.sList.map((x) => <li>{x}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-head section-head--center"><p class="eyebrow">{t.hEyebrow}</p><h2 class="h1">{t.hH}</h2></div>
+      <div class="grid grid-3">
+        {t.highlights.map(([h, d], i) => <div class="card" data-reveal style={`--d:${(i % 3) * 0.06}s`}><div class="icon-box"><Icon name={hIcons[i]} /></div><h3>{h}</h3><p class="mt-1">{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container split split--rev">
+      <div class="frame" data-reveal><Image src={system} alt={t.sysAlt} widths={[480, 760, 1082]} sizes="(max-width: 900px) 92vw, 560px" /></div>
+      <div class="stack" style="--stack:1.25rem">
+        <p class="eyebrow">{t.wEyebrow}</p>
+        <h2 class="h1">{t.wH}</h2>
+        <div class="uses">
+          {t.uses.map(([h, d], i) => <div class="use"><div class="icon-box"><Icon name={uIcons[i]} /></div><div><h3 class="h3">{h}</h3><p>{d}</p></div></div>)}
+        </div>
+      </div>
+    </div>
+  </section>
+  <CtaBand title={t.ctaT} text={t.ctaX} />
+</Base>
+<style>
+  .indoor-img { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); }
+  .indoor-img :global(img) { width: 100%; }
+  .uses { display: grid; gap: 1.2rem; }
+  .use { display: grid; grid-template-columns: auto 1fr; gap: 1rem; }
+  .use .icon-box { margin: 0; }
+  .use p { font-size: 0.92rem; margin-top: 0.2rem; }
+</style>

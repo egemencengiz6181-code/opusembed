@@ -1,0 +1,188 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProductTile from '../../components/ProductTile.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { PRODUCTS } from '../../data/products';
+import { getLang, useL, langPaths, localize } from '../../i18n';
+import { ui } from '../../i18n/ui';
+import rBlue from '../../assets/products/r-blue-angle.png';
+
+export function getStaticPaths() { return langPaths(); }
+const lang = getLang(Astro.url);
+const l = useL(lang);
+const u = ui(lang);
+
+const T = {
+  en: {
+    title: 'Inertial Sensing — IMU, AHRS, VRU & GNSS-INS Products',
+    desc: 'Compare OPUS Embedded inertial sensors: SMD IMU/AHRS (P20, P28, P28-EH), rugged IMU/VRU (R-L, R-EH), GNSS-INS (Type-G) and Type-N. Up to 1 kHz, ±4000 °/s, from 50 mW.',
+    eyebrow: 'Inertial sensing', h1: 'IMU, AHRS &amp; INS<br /><em>tailored for challenging environments.</em>',
+    lead: 'A complete range of calibrated inertial sensors — from surface-mount parts you solder onto your PCB to rugged plug & play units and fully integrated GNSS-INS.',
+    imgAlt: 'OPUS-Inertial-R rugged IMU in blue anodized aluminium', selector: 'Open product selector', compareBtn: 'Compare specifications',
+    caps: [
+      ['High ODR', 'Compensated inertial measurements up to 1 kHz.'],
+      ['3D attitude (AHRS)', '0.5° roll / pitch and 1° heading from the OPUS EKF.'],
+      ['Δθ, ΔV outputs', 'Coning & sculling integrals for your own navigation filter.'],
+      ['Extended range', 'Up to ±4000 °/s and ±50 g on EH and R-L models.'],
+      ['Low noise / bias', 'EH variants with lower sensor noise and bias instability.'],
+      ['Rich interfaces', 'UART, SPI, I²C, USB, RS232, RS422 and CAN options.'],
+      ['Low power', 'From 50 mW typical — ideal for battery-powered systems.'],
+      ['Low SWaP-C', 'SMD, PCB-mount and rugged formats at an affordable cost.'],
+    ],
+    lineEyebrow: 'Line-up', lineH: 'Every OPUS inertial product.',
+    cmpEyebrow: 'Feature table', cmpH: 'Compare at a glance.', datasheets: 'Datasheets', spec: 'Specification',
+    caption: 'Specification comparison of OPUS Embedded inertial sensing products',
+    rows: ['Form factor', 'Function', 'Size (mm)', 'Gyro range (±)', 'Accel range (±)', 'Gyro noise density', 'Accel noise density', 'Roll / pitch, heading', 'Barometer', 'Measurement / attitude output', 'Navigation output', 'Input voltage', 'Interfaces', 'Power (typ.)'],
+    onReq: 'On request', yes: 'Yes', static: '(static)',
+    foot: '* Available on request. Some features may not be included in certain models depending on the part number — always check the related Product Specification (PS) document. Type-G and Type-N specifications are preliminary. Specifications are subject to change without notice.',
+    ctaT: 'Not sure which sensor fits your platform?', ctaX: 'Tell us about your dynamics, interface and power budget. Our engineers will recommend the right part number — or a custom option.',
+    listName: 'OPUS Embedded inertial sensing products',
+  },
+  tr: {
+    title: 'Ataletsel Algılama — IMU, AHRS, VRU ve GNSS-INS Ürünleri',
+    desc: 'OPUS Embedded ataletsel sensörlerini karşılaştırın: SMD IMU/AHRS (P20, P28, P28-EH), dayanıklı IMU/VRU (R-L, R-EH), GNSS-INS (Type-G) ve Type-N. 1 kHz’e kadar, ±4000 °/s, 50 mW’tan başlayan güç.',
+    eyebrow: 'Ataletsel algılama', h1: 'IMU, AHRS &amp; INS<br /><em>zorlu ortamlar için tasarlandı.</em>',
+    lead: 'Kalibre edilmiş ataletsel sensörlerin eksiksiz yelpazesi — kartınıza lehimlediğiniz yüzey montaj parçalardan tak-çalıştır dayanıklı ünitelere ve tam entegre GNSS-INS çözümlerine kadar.',
+    imgAlt: 'Mavi eloksallı alüminyum gövdeli OPUS-Inertial-R dayanıklı IMU', selector: 'Ürün seçiciyi açın', compareBtn: 'Özellikleri karşılaştırın',
+    caps: [
+      ['Yüksek ODR', '1 kHz’e kadar kompanze ataletsel ölçümler.'],
+      ['3B yönelim (AHRS)', 'OPUS EKF ile 0,5° roll / pitch ve 1° heading.'],
+      ['Δθ, ΔV çıkışları', 'Kendi navigasyon filtreniz için coning & sculling integralleri.'],
+      ['Geniş ölçüm aralığı', 'EH ve R-L modellerinde ±4000 °/s ve ±50 g’ye kadar.'],
+      ['Düşük gürültü / bias', 'Daha düşük sensör gürültüsü ve bias kararsızlığı sunan EH versiyonları.'],
+      ['Zengin arayüzler', 'UART, SPI, I²C, USB, RS232, RS422 ve CAN seçenekleri.'],
+      ['Düşük güç', 'Tipik 50 mW’tan başlayan tüketim — bataryalı sistemler için ideal.'],
+      ['Düşük SWaP-C', 'Uygun maliyetle SMD, PCB montaj ve dayanıklı formlar.'],
+    ],
+    lineEyebrow: 'Ürün yelpazesi', lineH: 'Tüm OPUS ataletsel ürünleri.',
+    cmpEyebrow: 'Özellik tablosu', cmpH: 'Tek bakışta karşılaştırın.', datasheets: 'Veri sayfaları', spec: 'Özellik',
+    caption: 'OPUS Embedded ataletsel algılama ürünlerinin teknik özellik karşılaştırması',
+    rows: ['Form faktörü', 'Fonksiyon', 'Boyut (mm)', 'Jiroskop aralığı (±)', 'İvmeölçer aralığı (±)', 'Jiroskop gürültü yoğunluğu', 'İvmeölçer gürültü yoğunluğu', 'Roll / pitch, heading', 'Barometre', 'Ölçüm / yönelim çıkışı', 'Navigasyon çıkışı', 'Giriş gerilimi', 'Arayüzler', 'Güç (tipik)'],
+    onReq: 'Talep üzerine', yes: 'Var', static: '(statik)',
+    foot: '* Talep üzerine sunulur. Bazı özellikler parça numarasına bağlı olarak belirli modellerde bulunmayabilir — her zaman ilgili Ürün Spesifikasyonu (PS) belgesini kontrol edin. Type-G ve Type-N özellikleri ön bilgidir. Teknik özellikler önceden haber verilmeksizin değiştirilebilir.',
+    ctaT: 'Platformunuza hangi sensörün uygun olduğundan emin değil misiniz?', ctaX: 'Dinamik koşullarınızı, arayüz ihtiyacınızı ve güç bütçenizi paylaşın. Mühendislerimiz doğru parça numarasını — ya da özel bir seçeneği — önersin.',
+    listName: 'OPUS Embedded ataletsel algılama ürünleri',
+  },
+  de: {
+    title: 'Inertialsensorik — IMU-, AHRS-, VRU- & GNSS-INS-Produkte',
+    desc: 'OPUS-Embedded-Inertialsensoren im Vergleich: SMD-IMU/AHRS (P20, P28, P28-EH), robuste IMU/VRU (R-L, R-EH), GNSS-INS (Type-G) und Type-N. Bis zu 1 kHz, ±4000 °/s, ab 50 mW.',
+    eyebrow: 'Inertialsensorik', h1: 'IMU, AHRS &amp; INS<br /><em>für anspruchsvolle Umgebungen.</em>',
+    lead: 'Ein vollständiges Portfolio kalibrierter Inertialsensoren – vom SMD-Bauteil, das Sie auf Ihre Platine löten, über robuste Plug-&-Play-Geräte bis zum voll integrierten GNSS-INS.',
+    imgAlt: 'Robuste IMU OPUS-Inertial-R in blau eloxiertem Aluminium', selector: 'Produktfinder öffnen', compareBtn: 'Technische Daten vergleichen',
+    caps: [
+      ['Hohe Ausgaberate', 'Kompensierte Inertialmessungen mit bis zu 1 kHz.'],
+      ['3D-Lage (AHRS)', '0,5° Roll / Pitch und 1° Heading aus dem OPUS-EKF.'],
+      ['Δθ-, ΔV-Ausgaben', 'Coning- & Sculling-Integrale für Ihren eigenen Navigationsfilter.'],
+      ['Erweiterter Messbereich', 'Bis zu ±4000 °/s und ±50 g bei EH- und R-L-Modellen.'],
+      ['Geringes Rauschen / Bias', 'EH-Varianten mit geringerem Sensorrauschen und Bias-Instabilität.'],
+      ['Vielfältige Schnittstellen', 'UART, SPI, I²C, USB, RS232, RS422 und CAN.'],
+      ['Geringe Leistungsaufnahme', 'Ab typisch 50 mW – ideal für batteriebetriebene Systeme.'],
+      ['Minimaler SWaP-C', 'SMD-, PCB- und robuste Bauformen zu attraktiven Kosten.'],
+    ],
+    lineEyebrow: 'Produktübersicht', lineH: 'Alle OPUS-Inertialprodukte.',
+    cmpEyebrow: 'Vergleichstabelle', cmpH: 'Alles auf einen Blick.', datasheets: 'Datenblätter', spec: 'Merkmal',
+    caption: 'Vergleich der technischen Daten der OPUS-Embedded-Inertialsensoren',
+    rows: ['Bauform', 'Funktion', 'Größe (mm)', 'Gyro-Messbereich (±)', 'Accel-Messbereich (±)', 'Gyro-Rauschdichte', 'Accel-Rauschdichte', 'Roll / Pitch, Heading', 'Barometer', 'Mess- / Lageausgabe', 'Navigationsausgabe', 'Eingangsspannung', 'Schnittstellen', 'Leistung (typ.)'],
+    onReq: 'Auf Anfrage', yes: 'Ja', static: '(statisch)',
+    foot: '* Auf Anfrage erhältlich. Je nach Teilenummer sind einige Funktionen nicht in allen Modellen enthalten – bitte stets das zugehörige Produktdatenblatt (PS) prüfen. Die Angaben zu Type-G und Type-N sind vorläufig. Technische Änderungen vorbehalten.',
+    ctaT: 'Unsicher, welcher Sensor zu Ihrer Plattform passt?', ctaX: 'Beschreiben Sie uns Dynamik, Schnittstelle und Leistungsbudget. Unsere Ingenieure empfehlen die passende Teilenummer – oder eine kundenspezifische Lösung.',
+    listName: 'OPUS-Embedded-Inertialsensorik-Produkte',
+  },
+};
+const t = T[lang];
+const capIcons = ['wave', 'gimbal', 'layers', 'gauge', 'spark', 'code', 'bolt', 'cube'];
+const F = u.form;
+
+const cols = ['P20', 'P28', 'P28-EH', 'R-L', 'R / R-EH', 'G', 'N'];
+const vals: string[][] = [
+  [F.SMD, F.SMD, F.SMD, F.Rugged, F.Rugged, F.Rugged, F['PCB module']],
+  ['IMU / AHRS', 'IMU / AHRS', 'IMU / AHRS', 'IMU / VRU', 'IMU / AHRS', 'GNSS-INS', 'GNSS / INS'],
+  ['10 × 10 × 1.6', '12 × 12', '12 × 12', '30 × 30 × 10', '30 × 30 × 10', '31 × 31 × 10', '14 × 20'],
+  ['2000 °/s', '2000 °/s', '4000 °/s', '4000 °/s', '2000 °/s', '—', '2000 °/s'],
+  ['16 g', '16 g', '50 g', '15 g', '16 g', '—', '16 g'],
+  ['0.005 °/s/√Hz', '0.005 °/s/√Hz', '0.005 °/s/√Hz', '0.005 °/s/√Hz', '0.005 °/s/√Hz', '—', '0.005 °/s/√Hz'],
+  ['140 µg/√Hz', '140 µg/√Hz', '90 µg/√Hz', '< 150 µg/√Hz', '140 µg/√Hz', '—', '140 µg/√Hz'],
+  ['0.5°, 1°', '0.5°, 1°', 'TBD', `0.5° ${t.static}`, '0.5°, 1°', '—', 'TBD'],
+  ['—', '—', '—', t.onReq, t.yes, t.yes, t.yes],
+  ['800 Hz', '1 kHz', '1 kHz', '1 kHz', '1 kHz', '500 Hz', '800 Hz'],
+  ['—', '—', '—', '—', '—', '250 Hz', '200 Hz'],
+  ['1.8 V / 3.3 V', '1.8 V / 3.3 V', '1.8 V / 3.3 V', '4.5 – 5.5 V', '4.5 – 15 V', '4.5 – 30 V', '1.8 – 5 V'],
+  ['UART / SPI / I²C', 'UART / SPI / I²C', 'UART / SPI / I²C', 'RS422 (USB, UART*)', 'USB / UART (CAN*)', 'USB / UART (CAN*)', 'UART / SPI'],
+  ['50 mW', '80 mW', '90 mW', '220 mW', '220 mW', '250 mW', '< 250 mW'],
+];
+const crumbs = [{ name: u.nav.inertial, href: '/inertial-sensing' }];
+---
+<Base
+  title={t.title}
+  description={t.desc}
+  breadcrumbs={crumbs}
+  schema={[{
+    '@context': 'https://schema.org', '@type': 'ItemList', name: t.listName,
+    itemListElement: PRODUCTS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: `https://www.opusembedded.com${localize(p.href, lang)}` })),
+  }]}
+>
+  <PageHero eyebrow={t.eyebrow} title={t.h1} lead={t.lead} crumbs={crumbs} image={rBlue} imageAlt={t.imgAlt}>
+    <div class="btn-row mt-1">
+      <a href={l('/inertial-sensing/product-selector')} class="btn btn--accent">{t.selector} <Icon name="arrow" /></a>
+      <a href="#compare" class="btn btn--ghost-dark">{t.compareBtn}</a>
+    </div>
+  </PageHero>
+
+  <section class="section section--tight section--alt">
+    <div class="container">
+      <div class="grid grid-4">
+        {t.caps.map(([ct, cd], i) => (
+          <div class="cap" data-reveal style={`--d:${(i % 4) * 0.05}s`}>
+            <div class="icon-box"><Icon name={capIcons[i]} /></div>
+            <h2 class="cap__t">{ct}</h2>
+            <p>{cd}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="lineup-h">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">{t.lineEyebrow}</p>
+        <h2 id="lineup-h" class="h1">{t.lineH}</h2>
+      </div>
+      <div class="grid grid-3">
+        {PRODUCTS.map((p) => <ProductTile p={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="compare" aria-labelledby="compare-h">
+    <div class="container">
+      <div class="section-head section-head--row">
+        <div class="stack">
+          <p class="eyebrow">{t.cmpEyebrow}</p>
+          <h2 id="compare-h" class="h1">{t.cmpH}</h2>
+        </div>
+        <a href={l('/resources')} class="btn btn--ghost"><Icon name="download" /> {t.datasheets}</a>
+      </div>
+      <div class="table-wrap">
+        <table class="spec-table compare-table">
+          <caption class="sr-only">{t.caption}</caption>
+          <thead><tr><th scope="col">{t.spec}</th>{cols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+          <tbody>
+            {t.rows.map((k, i) => <tr><th scope="row">{k}</th>{vals[i].map((c) => <td>{c}</td>)}</tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p class="footnote">{t.foot}</p>
+    </div>
+  </section>
+
+  <CtaBand title={t.ctaT} text={t.ctaX} />
+</Base>
+
+<style>
+  .cap { display: grid; align-content: start; }
+  .cap__t { font-size: 1.05rem; letter-spacing: -0.015em; }
+  .cap p { color: var(--text-2); font-size: 0.9rem; margin-top: 0.35rem; }
+</style>

@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE } from '../../data/site';
+import { getLang, useL, langPaths } from '../../i18n';
+import { ui } from '../../i18n/ui';
+import panel from '../../assets/products/p20-panel.png';
+
+export function getStaticPaths() { return langPaths(); }
+const lang = getLang(Astro.url);
+const l = useL(lang);
+const u = ui(lang);
+const icons = ['spark', 'cube', 'gauge', 'users'];
+
+const T = {
+  en: {
+    title: 'Company — About OPUS Embedded, Teknopark Ankara',
+    desc: 'OPUS Embedded Donanım ve Yazılım Ltd. Şti. is a Teknopark Ankara-based engineering company designing IMU, AHRS, GNSS-INS and indoor positioning products with 100+ devices in the field.',
+    h1: 'Engineering motion sensing <em>from Ankara.</em>', lead: 'OPUS Embedded designs and manufactures inertial sensing, navigation and indoor positioning products for platforms where every gram and milliwatt counts.',
+    wEyebrow: 'Who we are', wH: 'A focused team building pioneering navigation products.',
+    wLead: 'Based in Teknopark Ankara, OPUS Embedded develops the full stack behind each product — hardware, calibration, proprietary sensor-fusion firmware and desktop software. The result is a family of IMU, AHRS and GNSS-INS solutions, from surface-mount modules to rugged units, trusted on UAVs, UGVs, robots and guidance systems.',
+    alt: 'OPUS-Inertial-P20 production panel', vEyebrow: 'What drives us', vH: 'Our principles.',
+    values: [['Embedded piece of art', 'We treat every board, enclosure and line of firmware as a crafted object — compact, precise and elegant to integrate.'], ['Low SWaP-C', 'Our products are engineered for the smallest size, weight, power and cost without trading away measurement quality.'], ['Individually calibrated', 'Each device is calibrated separately by OPUS and temperature-compensated over its full working range.'], ['Customer success first', 'A 24-hour reply policy and direct access to the engineers who design the products.']],
+    schemaName: 'About OPUS Embedded',
+  },
+  tr: {
+    title: 'Şirket — OPUS Embedded Hakkında, Teknopark Ankara',
+    desc: 'OPUS Embedded Donanım ve Yazılım Ltd. Şti., sahada 100’den fazla cihazıyla IMU, AHRS, GNSS-INS ve iç mekân konumlandırma ürünleri tasarlayan, Teknopark Ankara merkezli bir mühendislik şirketidir.',
+    h1: 'Ankara’dan <em>hareket algılama mühendisliği.</em>', lead: 'OPUS Embedded, her gramın ve her miliwattın önemli olduğu platformlar için ataletsel algılama, navigasyon ve iç mekân konumlandırma ürünleri tasarlar ve üretir.',
+    wEyebrow: 'Biz kimiz', wH: 'Öncü navigasyon ürünleri geliştiren odaklı bir ekip.',
+    wLead: 'Teknopark Ankara’da yerleşik OPUS Embedded, her ürünün arkasındaki tüm katmanları kendisi geliştirir — donanım, kalibrasyon, özel sensör füzyonu firmware’i ve masaüstü yazılım. Sonuç; yüzey montaj modüllerden dayanıklı ünitelere uzanan, İHA, İKA, robot ve güdüm sistemlerinde güvenilen IMU, AHRS ve GNSS-INS çözümleri ailesidir.',
+    alt: 'OPUS-Inertial-P20 üretim paneli', vEyebrow: 'Bizi harekete geçiren', vH: 'İlkelerimiz.',
+    values: [['Gömülü bir sanat eseri', 'Her kartı, her gövdeyi ve her firmware satırını özenle işlenmiş bir eser olarak görüyoruz — kompakt, hassas ve entegrasyonu zarif.'], ['Düşük SWaP-C', 'Ürünlerimiz ölçüm kalitesinden ödün vermeden en küçük boyut, ağırlık, güç ve maliyet için tasarlanır.'], ['Tek tek kalibre', 'Her cihaz OPUS tarafından ayrı ayrı kalibre edilir ve tüm çalışma aralığında sıcaklık kompanzasyonu yapılır.'], ['Önce müşteri başarısı', '24 saatte yanıt politikası ve ürünleri tasarlayan mühendislere doğrudan erişim.']],
+    schemaName: 'OPUS Embedded Hakkında',
+  },
+  de: {
+    title: 'Unternehmen — über OPUS Embedded, Teknopark Ankara',
+    desc: 'OPUS Embedded Donanım ve Yazılım Ltd. Şti. ist ein Ingenieurunternehmen im Teknopark Ankara, das IMU-, AHRS-, GNSS-INS- und Indoor-Ortungsprodukte entwickelt – mit über 100 Geräten im Feldeinsatz.',
+    h1: 'Bewegungssensorik <em>aus Ankara.</em>', lead: 'OPUS Embedded entwickelt und fertigt Produkte für Inertialsensorik, Navigation und Indoor-Ortung – für Plattformen, bei denen jedes Gramm und jedes Milliwatt zählt.',
+    wEyebrow: 'Wer wir sind', wH: 'Ein fokussiertes Team für wegweisende Navigationsprodukte.',
+    wLead: 'OPUS Embedded mit Sitz im Teknopark Ankara entwickelt den gesamten Stack jedes Produkts selbst – Hardware, Kalibrierung, proprietäre Sensorfusions-Firmware und Desktop-Software. Das Ergebnis ist eine Familie von IMU-, AHRS- und GNSS-INS-Lösungen, vom SMD-Modul bis zur robusten Einheit, im Einsatz auf UAVs, UGVs, Robotern und Lenksystemen.',
+    alt: 'Fertigungsnutzen der OPUS-Inertial-P20', vEyebrow: 'Was uns antreibt', vH: 'Unsere Prinzipien.',
+    values: [['Embedded-Kunstwerk', 'Jede Platine, jedes Gehäuse und jede Zeile Firmware behandeln wir als handwerkliches Objekt – kompakt, präzise und elegant zu integrieren.'], ['Low SWaP-C', 'Unsere Produkte sind auf minimale Größe, Gewicht, Leistung und Kosten ausgelegt – ohne Abstriche bei der Messqualität.'], ['Einzeln kalibriert', 'Jedes Gerät wird von OPUS einzeln kalibriert und über den gesamten Arbeitsbereich temperaturkompensiert.'], ['Kundenerfolg zuerst', 'Antwort innerhalb von 24 Stunden und direkter Zugang zu den Ingenieuren, die die Produkte entwickeln.']],
+    schemaName: 'Über OPUS Embedded',
+  },
+};
+const t = T[lang];
+const crumbs = [{ name: u.nav.company, href: '/about' }];
+---
+<Base
+  title={t.title}
+  description={t.desc}
+  breadcrumbs={crumbs}
+  schema={[{ '@context': 'https://schema.org', '@type': 'AboutPage', name: t.schemaName, url: new URL(l('/about'), SITE.url).href, inLanguage: lang, about: { '@id': `${SITE.url}/#organization` } }]}
+>
+  <PageHero eyebrow={u.nav.company} title={t.h1} lead={t.lead} crumbs={crumbs} />
+  <section class="section">
+    <div class="container">
+      <div class="kpis" data-reveal>
+        {SITE.stats.map((s) => <div class="kpi"><div class="kpi__v">{s.value}</div><div class="kpi__l">{s.label[lang]}</div></div>)}
+      </div>
+      <div class="split mt-6">
+        <div class="stack" style="--stack:1.25rem">
+          <p class="eyebrow">{t.wEyebrow}</p>
+          <h2 class="h1">{t.wH}</h2>
+          <p class="lead">{t.wLead}</p>
+        </div>
+        <div class="frame"><Image src={panel} alt={t.alt} widths={[360, 600]} sizes="(max-width: 900px) 90vw, 520px" /></div>
+      </div>
+    </div>
+  </section>
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">{t.vEyebrow}</p><h2 class="h1">{t.vH}</h2></div>
+      <div class="grid grid-4">
+        {t.values.map(([h, d], i) => <div class="card"><div class="icon-box"><Icon name={icons[i]} /></div><h3>{h}</h3><p class="mt-1">{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

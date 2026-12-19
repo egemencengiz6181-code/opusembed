@@ -30,29 +30,9 @@ export const SITE = {
   // Contact form endpoint (Formspree / Web3Forms / own API). Leave empty to fall back to a mailto: link.
   formEndpoint: '',
   stats: [
-    { value: '100+', label: 'Devices in the field' },
-    { value: '5+', label: 'Years of engineering' },
-    { value: '4', label: 'Navigation product families' },
-    { value: '24h', label: 'Reply policy on every inquiry' },
+    { value: '100+', label: { en: 'Devices in the field', tr: 'Sahada çalışan cihaz', de: 'Geräte im Feldeinsatz' } },
+    { value: '5+', label: { en: 'Years of engineering', tr: 'Yıllık mühendislik deneyimi', de: 'Jahre Engineering-Erfahrung' } },
+    { value: '4', label: { en: 'Navigation product families', tr: 'Navigasyon ürün ailesi', de: 'Navigations-Produktfamilien' } },
+    { value: '24h', label: { en: 'Reply policy on every inquiry', tr: 'Her talebe yanıt garantisi', de: 'Antwortzeit auf jede Anfrage' } },
   ],
 } as const;
-
-export type NavItem = { label: string; href: string; desc?: string; children?: NavItem[] };
-
-export const NAV: NavItem[] = [
-  {
-    label: 'Inertial Sensing',
-    href: '/inertial-sensing',
-    children: [
-      { label: 'Type-P', href: '/inertial-sensing/type-p', desc: 'SMD IMU / AHRS — from 10 × 10 mm' },
-      { label: 'Type-R', href: '/inertial-sensing/type-r', desc: 'Rugged IMU / AHRS — 30 × 30 mm' },
-      { label: 'Type-G', href: '/inertial-sensing/type-g', desc: 'Rugged GNSS-INS, MAVLink ready' },
-      { label: 'Type-N', href: '/inertial-sensing/type-n', desc: 'Tiny GNSS / INS with spoof detection' },
-      { label: 'Product Selector', href: '/inertial-sensing/product-selector', desc: 'Find the right sensor in seconds' },
-    ],
-  },
-  { label: 'Indoor Positioning', href: '/indoor-positioning' },
-  { label: 'Resources', href: '/resources' },
-  { label: 'Company', href: '/about' },
-  { label: 'Contact', href: '/contact' },
-];

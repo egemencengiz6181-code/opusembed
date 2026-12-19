@@ -1,0 +1,235 @@
+---
+// One route for both blog posts and category archives, so every language can use its own URL slug.
+import { Image, getImage } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import Icon from '../../../components/Icon.astro';
+import PostCard from '../../../components/blog/PostCard.astro';
+import CatNav from '../../../components/blog/CatNav.astro';
+import { SITE } from '../../../data/site';
+import { faqSchema } from '../../../data/schema';
+import { LOCALES, LANG_META, useL, type Lang } from '../../../i18n';
+import { ui } from '../../../i18n/ui';
+import { BLOG_UI, CATEGORIES, CAT_KEYS, postsFor, postAlternates, catAlternates, readingTime, fmtDate, type Post, type CatKey } from '../../../data/blog';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', (p) => !p.data.draft);
+  const lp = (lang: Lang) => (lang === 'en' ? undefined : lang);
+  return [
+    ...posts.map((post) => ({ params: { lang: lp(post.data.lang), slug: post.data.seoSlug }, props: { kind: 'post' as const, lang: post.data.lang, post } })),
+    ...LOCALES.flatMap((lang) => CAT_KEYS.map((cat) => ({ params: { lang: lp(lang), slug: CATEGORIES[cat][lang].slug }, props: { kind: 'cat' as const, lang, cat } }))),
+  ];
+}
+
+type Props = { kind: 'post'; lang: Lang; post: Post } | { kind: 'cat'; lang: Lang; cat: CatKey };
+const props = Astro.props as Props;
+const lang = props.lang;
+const l = useL(lang);
+const u = ui(lang);
+const b = BLOG_UI[lang];
+const abs = (p: string) => new URL(l(p), SITE.url).href;
+const all = await postsFor(lang);
+const counts = Object.fromEntries(CAT_KEYS.map((k) => [k, all.filter((p) => p.data.category === k).length])) as Record<CatKey, number>;
+
+// ----- post -----
+let post: Post | undefined, Content: any, headings: { depth: number; slug: string; text: string }[] = [];
+let alternates: Partial<Record<Lang, string>> = {}, ogImage = '/og/og-default.jpg', schema: Record<string, unknown>[] = [], related: Post[] = [];
+let crumbs: { name: string; href: string }[] = [];
+let cat: CatKey;
+if (props.kind === 'post') {
+  post = props.post;
+  cat = post.data.category;
+  ({ Content, headings } = await render(post));
+  alternates = await postAlternates(post.data.key);
+  const og = await getImage({ src: post.data.cover, width: 1200, height: 630, fit: 'cover', format: 'jpeg', quality: 80 });
+  ogImage = og.src;
+  const url = abs(`/blog/${post.data.seoSlug}`);
+  const words = (post.body ?? '').split(/\s+/).filter(Boolean).length;
+  crumbs = [{ name: u.nav.blog, href: '/blog' }, { name: CATEGORIES[cat][lang].name, href: `/blog/${CATEGORIES[cat][lang].slug}` }, { name: post.data.title, href: `/blog/${post.data.seoSlug}` }];
+  schema = [{
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    '@id': `${url}#article`,
+    headline: post.data.title,
+    description: post.data.description,
+    image: [new URL(ogImage, SITE.url).href],
+    datePublished: post.data.date.toISOString(),
+    dateModified: (post.data.updated ?? post.data.date).toISOString(),
+    inLanguage: LANG_META[lang].hreflang,
+    articleSection: CATEGORIES[cat][lang].name,
+    keywords: post.data.tags.join(', '),
+    wordCount: words,
+    timeRequired: `PT${readingTime(post.body)}M`,
+    author: { '@type': 'Organization', name: b.author, url: abs('/about') },
+    publisher: { '@id': `${SITE.url}/#organization` },
+    isPartOf: { '@id': `${abs('/blog')}#blog` },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+  }];
+  if (post.data.faq.length) schema.push(faqSchema(post.data.faq));
+  related = all.filter((p) => p.id !== post!.id).sort((a, z) => Number(z.data.category === cat) - Number(a.data.category === cat)).slice(0, 2);
+} else {
+  cat = props.cat;
+  alternates = catAlternates(cat);
+  crumbs = [{ name: u.nav.blog, href: '/blog' }, { name: CATEGORIES[cat][lang].name, href: `/blog/${CATEGORIES[cat][lang].slug}` }];
+  const list = all.filter((p) => p.data.category === cat);
+  schema = [{
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `${CATEGORIES[cat][lang].name} | ${SITE.name} Blog`,
+    description: CATEGORIES[cat][lang].desc,
+    url: abs(`/blog/${CATEGORIES[cat][lang].slug}`),
+    inLanguage: LANG_META[lang].hreflang,
+    isPartOf: { '@id': `${abs('/blog')}#blog` },
+    mainEntity: { '@type': 'ItemList', itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/blog/${p.data.seoSlug}`), name: p.data.title })) },
+  }];
+}
+const catInfo = CATEGORIES[cat][lang];
+const catPosts = all.filter((p) => p.data.category === cat);
+---
+{post ? (
+  <Base
+    title={post.data.seoTitle ?? post.data.title}
+    description={post.data.description}
+    type="article"
+    image={ogImage}
+    imageAlt={post.data.coverAlt}
+    breadcrumbs={crumbs}
+    alternates={alternates}
+    article={{ published: post.data.date, modified: post.data.updated, section: catInfo.name, tags: post.data.tags }}
+    schema={schema}
+  >
+    <header class="post-hero">
+      <div class="bg-grid"></div><div class="bg-glow"></div>
+      <div class="container narrow-wide">
+        <nav aria-label={u.breadcrumb}>
+          <ol class="crumbs">
+            <li><a href={l('/')}>{u.home}</a></li>
+            <li><a href={l('/blog')}>{u.nav.blog}</a></li>
+            <li><a href={l(`/blog/${catInfo.slug}`)}>{catInfo.name}</a></li>
+          </ol>
+        </nav>
+        <p class="eyebrow"><a href={l(`/blog/${catInfo.slug}`)}>{catInfo.name}</a></p>
+        <h1 class="post-title">{post.data.title}</h1>
+        <p class="lead">{post.data.description}</p>
+        <p class="post-meta">
+          <span>{b.author}</span>
+          <span aria-hidden="true">·</span>
+          <span>{b.published} <time datetime={post.data.date.toISOString().slice(0, 10)}>{fmtDate(post.data.date, lang)}</time></span>
+          {post.data.updated && <><span aria-hidden="true">·</span><span>{b.updated} <time datetime={post.data.updated.toISOString().slice(0, 10)}>{fmtDate(post.data.updated, lang)}</time></span></>}
+          <span aria-hidden="true">·</span>
+          <span>{readingTime(post.body)} {b.min}</span>
+        </p>
+      </div>
+    </header>
+
+    <div class="container post-layout">
+      <figure class="post-cover">
+        <Image src={post.data.cover} alt={post.data.coverAlt} widths={[480, 800, 1200]} sizes="(max-width: 1100px) 92vw, 1040px" loading="eager" fetchpriority="high" />
+      </figure>
+
+      <aside class="post-aside">
+        {headings.filter((h) => h.depth === 2).length > 2 && (
+          <nav class="toc" aria-label={b.toc}>
+            <p class="toc__title">{b.toc}</p>
+            <ol>{headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+          </nav>
+        )}
+        {post.data.links.length > 0 && (
+          <div class="aside-card">
+            <p class="toc__title">{b.related}</p>
+            <ul>{post.data.links.map((x) => <li><a href={l(x.href)}>{x.title} <span aria-hidden="true">→</span></a></li>)}</ul>
+          </div>
+        )}
+      </aside>
+
+      <article class="prose post-body">
+        <Content />
+        {post.data.faq.length > 0 && (
+          <section class="post-faq" aria-labelledby="post-faq-h">
+            <h2 id="post-faq-h">{b.faq}</h2>
+            <div class="faq">{post.data.faq.map((f) => <details><summary>{f.q}<Icon name="chevron" size={18} /></summary><p>{f.a}</p></details>)}</div>
+          </section>
+        )}
+        <div class="post-ask">
+          <div><strong>{b.share}</strong><p>{b.shareText}</p></div>
+          <a class="btn btn--accent" href={l('/contact?topic=technical#rfq')}>{b.ask} <Icon name="arrow" /></a>
+        </div>
+      </article>
+    </div>
+
+    {related.length > 0 && (
+      <section class="section section--alt">
+        <div class="container">
+          <div class="section-head"><p class="eyebrow">{u.nav.blog}</p><h2 class="h2">{b.more}</h2></div>
+          <div class="grid grid-2">{related.map((p) => <PostCard post={p} headingLevel="h3" />)}</div>
+        </div>
+      </section>
+    )}
+    <CtaBand />
+  </Base>
+) : (
+  <Base title={`${catInfo.name} | Blog`} description={catInfo.desc} breadcrumbs={crumbs} alternates={alternates} schema={schema}>
+    <PageHero compact eyebrow={b.catEyebrow} title={catInfo.name} lead={catInfo.desc} crumbs={crumbs} />
+    <section class="section section--tight">
+      <div class="container stack" style="--stack:2rem">
+        <CatNav active={cat} counts={counts} />
+        {catPosts.length ? <div class="grid grid-3">{catPosts.map((p) => <PostCard post={p} />)}</div> : <p class="muted">{b.empty}</p>}
+      </div>
+    </section>
+    <CtaBand />
+  </Base>
+)}
+
+<style>
+  .post-hero { position: relative; overflow: hidden; background: var(--ink); color: var(--on-dark); padding: clamp(7rem, 6rem + 4vw, 9.5rem) 0 clamp(6rem, 5rem + 4vw, 8rem); }
+  .post-hero .container { position: relative; }
+  .narrow-wide { max-width: 880px; }
+  .post-hero .eyebrow a { color: inherit; }
+  .post-title { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.3rem); letter-spacing: -0.035em; line-height: 1.1; margin: 0.6rem 0 1rem; color: #fff; }
+  .post-hero .lead { color: var(--on-dark-2); }
+  .post-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; font-size: 0.88rem; color: var(--on-dark-3); }
+
+  .post-layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; grid-template-areas: 'cover cover' 'body aside'; column-gap: clamp(2rem, 1rem + 3vw, 4.5rem); max-width: 1120px; padding-bottom: clamp(3rem, 2rem + 3vw, 5rem); }
+  .post-cover { grid-area: cover; margin: clamp(-5rem, -4rem - 2vw, -3.5rem) 0 clamp(2rem, 1.5rem + 2vw, 3.5rem); border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--line); background: var(--paper-2); box-shadow: var(--shadow); position: relative; }
+  .post-cover :global(img) { width: 100%; max-height: 520px; object-fit: cover; display: block; }
+  .post-aside { grid-area: aside; }
+  .post-aside > * { position: sticky; top: 6rem; }
+  .post-aside > * + * { position: static; margin-top: 1.5rem; }
+  .post-body { grid-area: body; max-width: 72ch; font-size: 1.06rem; line-height: 1.75; }
+  .toc, .aside-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.15rem; background: var(--paper); }
+  .toc__title { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.6rem; }
+  .toc ol, .aside-card ul { list-style: none; padding: 0; display: grid; gap: 0.15rem; }
+  .toc a, .aside-card a { display: block; padding: 0.35rem 0; font-size: 0.88rem; line-height: 1.4; color: var(--text-2); }
+  .toc a:hover, .aside-card a:hover { color: var(--accent-ink); }
+  @media (max-width: 960px) {
+    .post-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'cover' 'aside' 'body'; }
+    .post-aside > * { position: static; }
+    .post-aside { margin-bottom: 2rem; }
+    .toc ol { grid-template-columns: 1fr; }
+  }
+
+  .post-body :global(h2) { font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.7rem); letter-spacing: -0.025em; line-height: 1.25; margin-top: 2.4em; scroll-margin-top: 6rem; color: var(--text); }
+  .post-body :global(h3) { font-size: 1.18rem; letter-spacing: -0.015em; margin-top: 1.8em; color: var(--text); scroll-margin-top: 6rem; }
+  .post-body :global(p), .post-body :global(li) { color: var(--text-2); }
+  .post-body :global(strong) { color: var(--text); font-weight: 650; }
+  .post-body :global(ul), .post-body :global(ol) { padding-left: 1.3rem; display: grid; gap: 0.45rem; }
+  .post-body :global(li::marker) { color: var(--accent); }
+  .post-body :global(blockquote) { margin: 1.6em 0; padding: 1rem 1.25rem; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 var(--radius) var(--radius) 0; }
+  .post-body :global(blockquote p) { color: var(--text); }
+  .post-body :global(code) { font-family: var(--font-mono); font-size: 0.86em; background: var(--paper-2); border: 1px solid var(--line); padding: 0.1em 0.35em; border-radius: 5px; }
+  .post-body :global(pre) { background: var(--ink); color: #dfe7ff; padding: 1rem 1.2rem; border-radius: var(--radius); overflow-x: auto; font-size: 0.88rem; line-height: 1.6; }
+  .post-body :global(pre code) { background: none; border: 0; padding: 0; color: inherit; }
+  .post-body :global(table) { width: 100%; border-collapse: collapse; font-size: 0.92rem; line-height: 1.5; display: block; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+  .post-body :global(th), .post-body :global(td) { padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .post-body :global(thead th) { background: var(--paper-2); font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 500; white-space: nowrap; }
+  .post-body :global(tbody tr:last-child td) { border-bottom: 0; }
+  .post-body :global(td) { color: var(--text-2); }
+  .post-body :global(hr) { border: 0; border-top: 1px solid var(--line); margin: 2.5em 0; }
+
+  .post-faq { margin-top: 3rem; }
+  .post-faq .faq { margin-top: 1rem; }
+  .post-ask { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; justify-content: space-between; margin-top: 3rem !important; padding: 1.4rem 1.5rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--paper-2); }
+  .post-ask p { margin: 0.2rem 0 0; font-size: 0.93rem; }
+</style>

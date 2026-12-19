@@ -1,0 +1,17 @@
+{
+  "fundamentals": {
+    "en": { "name": "Fundamentals", "slug": "fundamentals", "desc": "The building blocks of inertial sensing and navigation: what IMUs, AHRS and INS do, and how to pick between them." },
+    "tr": { "name": "Temel Bilgiler", "slug": "temel-bilgiler", "desc": "Ataletsel algılama ve navigasyonun temelleri: IMU, AHRS ve INS ne yapar, aralarında nasıl seçim yapılır." },
+    "de": { "name": "Grundlagen", "slug": "grundlagen", "desc": "Die Grundlagen der Inertialsensorik und Navigation: was IMU, AHRS und INS leisten und wie man das passende System wählt." }
+  },
+  "engineering": {
+    "en": { "name": "Engineering", "slug": "engineering", "desc": "Datasheets, error budgets, filtering and integration notes from the OPUS engineering team." },
+    "tr": { "name": "Mühendislik", "slug": "muhendislik", "desc": "OPUS mühendislik ekibinden datasheet okuma, hata bütçesi, filtreleme ve entegrasyon notları." },
+    "de": { "name": "Technik", "slug": "technik", "desc": "Datenblätter, Fehlerbudgets, Filterung und Integrationshinweise vom OPUS-Engineering-Team." }
+  },
+  "indoor": {
+    "en": { "name": "Indoor Positioning", "slug": "indoor-positioning", "desc": "RTLS, BLE positioning and sensor fusion for tracking people and equipment indoors." },
+    "tr": { "name": "İç Mekân Konumlandırma", "slug": "ic-mekan-konumlandirma", "desc": "Kişi ve ekipmanları iç mekânda takip etmek için RTLS, BLE konumlandırma ve sensör füzyonu." },
+    "de": { "name": "Indoor-Ortung", "slug": "indoor-ortung", "desc": "RTLS, BLE-Ortung und Sensorfusion zur Ortung von Personen und Geräten in Gebäuden." }
+  }
+}

@@ -61,7 +61,7 @@ const T = {
     groups: { device: 'Device', filter: 'IMU filtering', output: 'Output configuration', cal: 'Calibration', data: 'Data output' },
     cmd: {
       device: ['Returns device type, hardware revision and serial number.', 'Reports ODR, speed mode, data type, calibration and filter status.'],
-      filter: ['2nd-order IIR low-pass for the accelerometer — four cut-off options from 155 Hz to 2 Hz.', '2nd–4th order Butterworth, 10–500 Hz cut-off (default 2nd order, 70 Hz).', 'IIR low-pass for the gyroscope — five options from 100 Hz to 400 Hz.', '2nd–4th order Butterworth, 10–500 Hz cut-off (default 2nd order, 70 Hz).', 'Gyroscope-based complementary noise filter.', 'Returns the full active filter chain.'],
+      filter: ['2nd-order IIR low-pass for the accelerometer — five settings (0–4) with cut-offs of 800, 155, 32, 8 and 2 Hz.', '2nd–4th order Butterworth, 10–500 Hz cut-off (default 2nd order, 70 Hz).', 'IIR low-pass for the gyroscope — five options from 100 Hz to 400 Hz.', '2nd–4th order Butterworth, 10–500 Hz cut-off (default 2nd order, 70 Hz).', 'Gyroscope-based complementary noise filter.', 'Returns the full active filter chain.'],
       output: ['Binary high-speed or ASCII low-speed; IMU, ΔQ and ΔV bit field.', 'Output data rate ≈ 1024 / n Hz, up to 1 kHz.', '±125, ±250, ±500, ±1000, ±2000 or ±4000 °/s.', '±2, ±4, ±8 or ±16 g.', 'Temporarily estimate acceleration from the gyroscope.'],
       cal: ['In-field gyroscope calibration (≈ 5 s, hold still).', 'Per-axis accelerometer offset & scale tuning.', 'Persist calibration to non-volatile memory.', 'Return to the individual OPUS factory calibration.'],
       data: ['Start streaming according to the configuration.', 'Stop streaming until the next $GO.'],
@@ -119,7 +119,7 @@ const T = {
     groups: { device: 'Cihaz', filter: 'IMU filtreleme', output: 'Çıkış yapılandırması', cal: 'Kalibrasyon', data: 'Veri çıkışı' },
     cmd: {
       device: ['Cihaz tipini, donanım revizyonunu ve seri numarasını döndürür.', 'ODR, hız modu, veri tipi, kalibrasyon ve filtre durumunu raporlar.'],
-      filter: ['İvmeölçer için 2. derece IIR alçak geçiren filtre — 155 Hz ile 2 Hz arasında dört kesim seçeneği.', '2.–4. derece Butterworth, 10–500 Hz kesim (varsayılan 2. derece, 70 Hz).', 'Jiroskop için IIR alçak geçiren filtre — 100 Hz ile 400 Hz arasında beş seçenek.', '2.–4. derece Butterworth, 10–500 Hz kesim (varsayılan 2. derece, 70 Hz).', 'Jiroskop tabanlı tamamlayıcı gürültü filtresi.', 'Aktif filtre zincirinin tamamını döndürür.'],
+      filter: ['İvmeölçer için 2. derece IIR alçak geçiren filtre — 800, 155, 32, 8 ve 2 Hz kesimli beş ayar (0–4).', '2.–4. derece Butterworth, 10–500 Hz kesim (varsayılan 2. derece, 70 Hz).', 'Jiroskop için IIR alçak geçiren filtre — 100 Hz ile 400 Hz arasında beş seçenek.', '2.–4. derece Butterworth, 10–500 Hz kesim (varsayılan 2. derece, 70 Hz).', 'Jiroskop tabanlı tamamlayıcı gürültü filtresi.', 'Aktif filtre zincirinin tamamını döndürür.'],
       output: ['İkili yüksek hız veya ASCII düşük hız; IMU, ΔQ ve ΔV bit alanı.', 'Veri çıkış hızı ≈ 1024 / n Hz, 1 kHz’e kadar.', '±125, ±250, ±500, ±1000, ±2000 veya ±4000 °/s.', '±2, ±4, ±8 veya ±16 g.', 'İvmeyi geçici olarak jiroskoptan kestirir.'],
       cal: ['Sahada jiroskop kalibrasyonu (≈ 5 sn, sabit tutun).', 'Eksen bazında ivmeölçer ofset & ölçek ayarı.', 'Kalibrasyonu kalıcı belleğe kaydeder.', 'Cihaza özel OPUS fabrika kalibrasyonuna döner.'],
       data: ['Yapılandırmaya göre veri akışını başlatır.', 'Bir sonraki $GO komutuna kadar akışı durdurur.'],
@@ -177,7 +177,7 @@ const T = {
     groups: { device: 'Gerät', filter: 'IMU-Filterung', output: 'Ausgabekonfiguration', cal: 'Kalibrierung', data: 'Datenausgabe' },
     cmd: {
       device: ['Liefert Gerätetyp, Hardware-Revision und Seriennummer.', 'Meldet ODR, Geschwindigkeitsmodus, Datentyp, Kalibrier- und Filterstatus.'],
-      filter: ['IIR-Tiefpass 2. Ordnung für den Beschleunigungssensor – vier Grenzfrequenzen von 155 Hz bis 2 Hz.', 'Butterworth 2.–4. Ordnung, 10–500 Hz Grenzfrequenz (Standard 2. Ordnung, 70 Hz).', 'IIR-Tiefpass für das Gyroskop – fünf Optionen von 100 Hz bis 400 Hz.', 'Butterworth 2.–4. Ordnung, 10–500 Hz Grenzfrequenz (Standard 2. Ordnung, 70 Hz).', 'Gyroskopbasierter komplementärer Rauschfilter.', 'Gibt die gesamte aktive Filterkette zurück.'],
+      filter: ['IIR-Tiefpass 2. Ordnung für den Beschleunigungssensor – fünf Stufen (0–4) mit 800, 155, 32, 8 und 2 Hz Grenzfrequenz.', 'Butterworth 2.–4. Ordnung, 10–500 Hz Grenzfrequenz (Standard 2. Ordnung, 70 Hz).', 'IIR-Tiefpass für das Gyroskop – fünf Optionen von 100 Hz bis 400 Hz.', 'Butterworth 2.–4. Ordnung, 10–500 Hz Grenzfrequenz (Standard 2. Ordnung, 70 Hz).', 'Gyroskopbasierter komplementärer Rauschfilter.', 'Gibt die gesamte aktive Filterkette zurück.'],
       output: ['Binär (High-Speed) oder ASCII (Low-Speed); Bitfeld für IMU, ΔQ und ΔV.', 'Ausgaberate ≈ 1024 / n Hz, bis zu 1 kHz.', '±125, ±250, ±500, ±1000, ±2000 oder ±4000 °/s.', '±2, ±4, ±8 oder ±16 g.', 'Beschleunigung vorübergehend aus dem Gyroskop schätzen.'],
       cal: ['Gyroskop-Kalibrierung im Feld (≈ 5 s, ruhig halten).', 'Offset- & Skalenabgleich des Beschleunigungssensors je Achse.', 'Kalibrierung dauerhaft speichern.', 'Zurück zur individuellen OPUS-Werkskalibrierung.'],
       data: ['Startet das Streaming gemäß Konfiguration.', 'Stoppt das Streaming bis zum nächsten $GO.'],
@@ -427,8 +427,6 @@ const contactBase = l('/contact');
   </section>
 
   <CtaBand title={t.ctaT} text={t.ctaX} />
-</Base>
-
 </Base>
 
 <style>

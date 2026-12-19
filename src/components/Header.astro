@@ -1,7 +1,9 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { getLang, stripLang, useL, LOCALES, LANG_META } from '../i18n';
+import { getLang, stripLang, useL, LOCALES, LANG_META, type Lang } from '../i18n';
+interface Props { switchPaths?: Partial<Record<Lang, string>> }
+const { switchPaths } = Astro.props;
 import { ui } from '../i18n/ui';
 const lang = getLang(Astro.url);
 const t = ui(lang);
@@ -22,11 +24,13 @@ const NAV: NavItem[] = [
   },
   { label: t.nav.indoor, href: '/indoor-positioning' },
   { label: t.nav.resources, href: '/resources' },
+  { label: t.nav.blog, href: '/blog' },
   { label: t.nav.company, href: '/about' },
   { label: t.nav.contact, href: '/contact' },
 ];
 const swPath = path === '/404' ? '/' : path;
-const switchTo = LOCALES.map((code) => ({ code, href: code === 'en' ? swPath : `/${code}${swPath === '/' ? '' : swPath}`, ...LANG_META[code] }));
+const swFor = (code: Lang) => switchPaths ? (switchPaths[code] ?? '/blog') : swPath;
+const switchTo = LOCALES.map((code) => { const p = swFor(code); return { code, href: code === 'en' ? p : `/${code}${p === '/' ? '' : p}`, ...LANG_META[code] }; });
 ---
 <header class="site-header" data-header>
   <div class="container site-header__inner">

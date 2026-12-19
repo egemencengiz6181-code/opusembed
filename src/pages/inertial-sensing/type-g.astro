@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SpecTable from '../../components/SpecTable.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { productSchema } from '../../data/schema';
+import g from '../../assets/products/g-module.png';
+import drone from '../../assets/misc/scenario-drone.png';
+---
+<Base
+  title="Type-G Rugged GNSS-INS — OPUS-Inertial-G"
+  description="OPUS-Inertial-G rugged GNSS-INS: on-board GNSS, IMU and barometer in 31 × 31 × 10 mm. 500 Hz attitude, up to 250 Hz integrated position, 250 mW, 4.5–30 V, MAVLink compatible."
+  type="product"
+  breadcrumbs={[{ name: 'Inertial Sensing', href: '/inertial-sensing' }, { name: 'Type-G', href: '/inertial-sensing/type-g' }]}
+  schema={[productSchema({ name: 'OPUS-Inertial-G Rugged GNSS-INS', sku: 'OPUS-Inertial-G', category: 'Inertial Navigation Systems', description: 'Rugged GNSS-INS with on-board GNSS, IMU and barometer. 500 Hz measurement & attitude, up to 250 Hz integrated position, 250 mW typical, MAVLink compatible.', image: '/og/og-default.jpg', path: '/inertial-sensing/type-g', properties: [['Dimensions', '31 × 31 × 10 mm'], ['Power consumption', '250 mW typ.'], ['Input voltage', '4.5 – 30 V'], ['Position output', 'Up to 250 Hz']] })]}
+>
+  <PageHero
+    eyebrow="Type-G · Rugged GNSS-INS"
+    title="GNSS, IMU and barometer.<br /><em>One rugged navigator.</em>"
+    lead="OPUS-Inertial-G fuses an on-board GNSS receiver, inertial sensors and a barometer into an integrated position, velocity and attitude solution — ready for autopilots with native MAVLink support."
+    crumbs={[{ name: 'Inertial Sensing', href: '/inertial-sensing' }, { name: 'Type-G', href: '/inertial-sensing/type-g' }]}
+    image={g}
+    imageAlt="OPUS-Inertial-G rugged GNSS-INS module"
+  >
+    <div class="btn-row mt-1">
+      <a href="/contact?topic=rfq&product=Type-G#rfq" class="btn btn--accent">Request information <Icon name="arrow" /></a>
+      <a href="/docs/OPUS-Embedded_Solutions-Overview_2026.pdf" class="btn btn--ghost-dark" target="_blank" rel="noopener"><Icon name="download" /> Solutions overview</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="kpis" data-reveal>
+        <div class="kpi"><div class="kpi__v">250<small>Hz</small></div><div class="kpi__l">Integrated position</div></div>
+        <div class="kpi"><div class="kpi__v">500<small>Hz</small></div><div class="kpi__l">Measurement &amp; attitude</div></div>
+        <div class="kpi"><div class="kpi__v">250<small>mW</small></div><div class="kpi__l">Typical consumption</div></div>
+        <div class="kpi"><div class="kpi__v">4.5–30<small>V</small></div><div class="kpi__l">Input voltage</div></div>
+      </div>
+      <div class="split mt-6">
+        <div class="stack" style="--stack:1.25rem">
+          <p class="eyebrow">Features</p>
+          <h2 class="h1">Navigation that keeps going.</h2>
+          <ul class="check-list">
+            <li>On-board GNSS, IMU and barometer</li>
+            <li>500 Hz measurement &amp; attitude output</li>
+            <li>Up to 250 Hz integrated position</li>
+            <li>250 mW typical power consumption</li>
+            <li>Wide 4.5 V – 30 V input</li>
+            <li>USB / UART interface (CAN upon request)</li>
+            <li>MAVLink compatible</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="h3 mb">Preliminary specifications</h3>
+          <SpecTable rows={[['Form factor', 'Rugged enclosure'], ['Dimensions', '31 × 31 × 10 mm'], ['Sensors', 'GNSS, 3D accel, 3D gyro, barometer'], ['Measurement & attitude', '500 Hz'], ['Integrated position', 'Up to 250 Hz'], ['Power (typ.)', '250 mW'], ['Input voltage', '4.5 – 30 V'], ['Interfaces', 'USB, UART (CAN on request)'], ['Protocols', 'OPUS, MAVLink']]} />
+          <p class="footnote">Preliminary values from the 2026 Solutions Overview. Contact us for the latest product specification.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container split">
+      <div class="stack" style="--stack:1.25rem">
+        <p class="eyebrow">Example scenario</p>
+        <h2 class="h1">From autopilot to <span class="text-metal">GPS-denied flight.</span></h2>
+        <p class="lead">Use Type-G as the navigation core of a UAV autopilot, pair it with vision for visual-aided navigation, and rely on the INS to bridge GNSS outages.</p>
+        <ul class="check-list"><li>UAV navigation / autopilot</li><li>Visual-aided navigation</li><li>GPS-denied navigation</li></ul>
+      </div>
+      <div class="frame dark-frame"><Image src={drone} alt="UAV and guided platform example scenario for OPUS navigation sensors" widths={[400, 760]} sizes="(max-width: 900px) 92vw, 520px" /></div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+<style>.dark-frame { background: radial-gradient(70% 70% at 50% 45%, #1c2230, #0a0c11); border-color: var(--line-dark); }</style>

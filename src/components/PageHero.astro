@@ -1,0 +1,40 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+interface Crumb { name: string; href: string }
+interface Props {
+  eyebrow?: string; title: string; lead?: string; crumbs?: Crumb[];
+  image?: ImageMetadata; imageAlt?: string; compact?: boolean;
+}
+const { eyebrow, title, lead, crumbs, image, imageAlt = '', compact } = Astro.props;
+---
+<section class:list={['page-hero', { 'page-hero--compact': compact }]}>
+  <div class="bg-grid"></div><div class="bg-glow"></div>
+  <div class="container">
+    <div class:list={[{ 'page-hero__grid': image }]}>
+      <div class="page-hero__inner">
+        {crumbs && (
+          <nav aria-label="Breadcrumb">
+            <ol class="crumbs">
+              <li><a href="/">Home</a></li>
+              {crumbs.map((c, i) => <li>{i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.href}>{c.name}</a>}</li>)}
+            </ol>
+          </nav>
+        )}
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        <h1 class="h1" set:html={title} />
+        {lead && <p class="lead">{lead}</p>}
+        <slot />
+      </div>
+      {image && (
+        <div class="page-hero__visual">
+          <Image src={image} alt={imageAlt} widths={[360, 560, 800]} sizes="(max-width: 900px) 80vw, 480px" loading="eager" fetchpriority="high" />
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+<style>
+  .page-hero--compact { padding-bottom: clamp(2.5rem, 2rem + 2vw, 4rem); }
+  h1 :global(em) { font-style: normal; background: var(--metal); -webkit-background-clip: text; background-clip: text; color: transparent; }
+</style>

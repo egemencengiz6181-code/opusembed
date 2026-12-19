@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Page not found" description="The page you are looking for could not be found." noindex>
+  <section class="page-hero" style="min-height:80vh;display:grid;align-items:center">
+    <div class="bg-grid"></div>
+    <div class="container page-hero__inner">
+      <p class="eyebrow">Error 404 · Signal lost</p>
+      <h1 class="h-display">Off <span class="text-metal">course.</span></h1>
+      <p class="lead">Even the best INS needs a fix now and then. The page you’re looking for has moved or no longer exists.</p>
+      <div class="btn-row"><a class="btn btn--light" href="/">Back to home <Icon name="arrow" /></a><a class="btn btn--ghost-dark" href="/inertial-sensing">Browse products</a></div>
+    </div>
+  </section>
+</Base>

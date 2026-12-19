@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+interface Props { title?: string; text?: string }
+const {
+  title = 'Let’s engineer your next system together.',
+  text = 'Send us your requirements — volume pricing, custom ranges, interfaces or firmware options. Our technical and sales team replies to every inquiry within 24 hours.',
+} = Astro.props;
+---
+<section class="section section--tight">
+  <div class="container">
+    <div class="cta-band" data-reveal>
+      <div>
+        <h2 class="h2">{title}</h2>
+        <p>{text}</p>
+      </div>
+      <div class="btn-row">
+        <a href="/contact#rfq" class="btn btn--light">Request a quote <Icon name="arrow" /></a>
+        <a href="/online-meetings" class="btn btn--ghost-dark"><Icon name="calendar" /> Book a meeting</a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,17 @@
+---
+interface Props { caption?: string; head?: string[]; rows: (string | number)[][]; class?: string }
+const { caption, head, rows, class: cls } = Astro.props;
+---
+<div class:list={['table-wrap', cls]}>
+  <table class="spec-table">
+    {caption && <caption class="sr-only">{caption}</caption>}
+    {head && (
+      <thead><tr>{head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+    )}
+    <tbody>
+      {rows.map(([k, ...v]) => (
+        <tr><th scope="row" set:html={String(k)} />{v.map((c) => <td set:html={String(c)} />)}</tr>
+      ))}
+    </tbody>
+  </table>
+</div>

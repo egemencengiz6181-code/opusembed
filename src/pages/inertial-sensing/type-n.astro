@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SpecTable from '../../components/SpecTable.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { productSchema } from '../../data/schema';
+import n from '../../assets/products/n-module.png';
+---
+<Base
+  title="Type-N GNSS / INS with Spoof Detection"
+  description="OPUS-Inertial-N: a 14 × 20 mm GNSS / INS module with built-in spoof detection, on-board MMCX, barometer and EKF. Up to 200 Hz navigation and 800 Hz attitude over UART / SPI."
+  type="product"
+  breadcrumbs={[{ name: 'Inertial Sensing', href: '/inertial-sensing' }, { name: 'Type-N', href: '/inertial-sensing/type-n' }]}
+  schema={[productSchema({ name: 'OPUS-Inertial-N GNSS / INS with Spoof Detection', sku: 'OPUS-Inertial-N', category: 'Inertial Navigation Systems', description: '14 × 20 mm GNSS / INS module with built-in spoof detection, up to 200 Hz navigation and 800 Hz attitude output.', image: '/og/og-default.jpg', path: '/inertial-sensing/type-n' })]}
+>
+  <PageHero
+    eyebrow="Type-N · GNSS / INS module"
+    title="Tiny GNSS / INS<br /><em>with spoof detection.</em>"
+    lead="OPUS-Inertial-N combines GNSS with an on-board MMCX connector, accelerometer, gyroscope, magnetometer and barometer — fused by a proprietary anti-spoof algorithm and EKF in a 14 × 20 mm package with board-to-board connectors."
+    crumbs={[{ name: 'Inertial Sensing', href: '/inertial-sensing' }, { name: 'Type-N', href: '/inertial-sensing/type-n' }]}
+    image={n}
+    imageAlt="OPUS-Inertial-N GNSS / INS module with MMCX connector"
+  >
+    <div class="btn-row mt-1">
+      <a href="/contact?topic=rfq&product=Type-N#rfq" class="btn btn--accent">Join the early-access list <Icon name="arrow" /></a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <p class="status-note"><Icon name="clock" size={18} /> Type-N is in development. Listed features are mathematically inferred and not yet production-tested; specifications are subject to change.</p>
+      <div class="split mt-4">
+        <div class="stack" style="--stack:1.25rem">
+          <p class="eyebrow">Why Type-N</p>
+          <h2 class="h1">Safe navigation in the smallest footprint.</h2>
+          <div class="grid grid-3 mt-2">
+            <div><div class="icon-box"><Icon name="chip" /></div><h3 class="h3">Small</h3><p class="muted">14 × 20 mm</p></div>
+            <div><div class="icon-box"><Icon name="shield" /></div><h3 class="h3">Safe</h3><p class="muted">Built-in anti-spoof + INS</p></div>
+            <div><div class="icon-box"><Icon name="layers" /></div><h3 class="h3">Integrated</h3><p class="muted">GNSS, IMU, AHRS, baro, MMCX</p></div>
+          </div>
+        </div>
+        <SpecTable rows={[['Package', '14 × 20 mm, B2B connectors'], ['Navigation output', 'Up to 200 Hz'], ['Attitude / measurement output', 'Up to 800 Hz'], ['Roll / pitch, heading', '0.5°, 1°'], ['Power', '< 250 mW'], ['Interfaces', 'UART / SPI'], ['Input voltage', '1.8 – 5 V'], ['Part number', 'OPUS-Inertial-N']]} />
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

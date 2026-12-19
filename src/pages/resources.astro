@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Resources from '../components/Resources.astro';
+import CtaBand from '../components/CtaBand.astro';
+---
+<Base
+  title="Datasheets, Firmware & CAD Downloads"
+  description="Download OPUS Embedded product specifications, firmware interface documents, solutions overview and request CAD files, development kit manuals and OPUS Device Manager software."
+  breadcrumbs={[{ name: 'Resources', href: '/resources' }]}
+>
+  <PageHero compact eyebrow="Resources" title="Documentation &amp; <em>downloads.</em>" lead="Product specifications, firmware interfaces and software. Items marked “Request” are sent by our technical team — usually the same day." crumbs={[{ name: 'Resources', href: '/resources' }]} />
+  <section class="section section--tight">
+    <div class="container stack" style="--stack:1.5rem">
+      <Resources groups={[
+        { title: 'Company', docs: [
+          { title: 'Solutions Overview 2026 — Inertial Sensing', kind: 'PDF', href: '/docs/OPUS-Embedded_Solutions-Overview_2026.pdf' },
+        ] },
+        { title: 'Type-R · OPUS-Inertial-R-L', docs: [
+          { title: 'Product Specification (PS)', kind: 'PDF', size: 'REV 1.0.1', href: '/docs/EN_PS_OPUS-Inertial-R-L_REV1.0.1.pdf' },
+          { title: 'Firmware Interface (FI)', kind: 'PDF', size: 'REV 1.0', href: '/docs/EN_FI_OPUS-Inertial-R-L_REV1.0.pdf' },
+          { title: '3D STEP model', kind: 'STEP' },
+        ] },
+        { title: 'Type-P · P20 / P28 / P28-EH', docs: [
+          { title: 'Product Specification (PS)', kind: 'PDF' },
+          { title: 'Firmware Interface (ICD)', kind: 'PDF' },
+          { title: "Developer's Kit User Manual", kind: 'PDF' },
+          { title: 'Altium package library & reference schematics', kind: 'Library' },
+        ] },
+        { title: 'Type-R · R / R-EH', docs: [
+          { title: 'Product Specification (PS)', kind: 'PDF' },
+          { title: 'Firmware Interface (ICD)', kind: 'PDF' },
+          { title: 'User Manual', kind: 'PDF' },
+        ] },
+        { title: 'Software & firmware', docs: [
+          { title: 'OPUS Device Manager', kind: 'Windows software' },
+          { title: 'Firmware Upgrade Guide & Release Notes', kind: 'PDF' },
+          { title: 'ROS driver', kind: 'Software', note: 'Coming soon' },
+          { title: 'C / C++ embedded libraries', kind: 'SDK', note: 'Coming soon' },
+        ] },
+        { title: 'Application notes', docs: [
+          { title: 'Sensors Calibration', kind: 'PDF' },
+        ] },
+      ]} />
+    </div>
+  </section>
+  <CtaBand title="Can’t find what you need?" text="Our technical team shares CAD data, reference designs and firmware on request." />
+</Base>

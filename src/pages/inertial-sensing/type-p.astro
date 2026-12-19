@@ -1,0 +1,180 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SpecTable from '../../components/SpecTable.astro';
+import Resources from '../../components/Resources.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { productSchema, faqSchema } from '../../data/schema';
+import p20 from '../../assets/products/p20-module.png';
+import p28 from '../../assets/products/p28-module.png';
+import p28ehKit from '../../assets/products/p28eh-devkit.png';
+import p20Kit from '../../assets/products/p20-devkit.png';
+import p28Kit from '../../assets/products/p28-devkit.png';
+import panel from '../../assets/products/p28-panel.png';
+import block from '../../assets/misc/block-p20.png';
+
+const models = [
+  { img: p20, name: 'P20', size: '10 × 10 mm', power: '50 mW', text: 'The tiniest IMU / AHRS of the family. Ideal for wearables, handheld devices and micro-UAVs.' },
+  { img: p28, name: 'P28', size: '12 × 12 mm', power: '80 mW', text: 'Small IMU / AHRS reaching up to 1 kHz of compensated measurement and attitude data.' },
+  { img: p28ehKit, name: 'P28-EH', size: '12 × 12 mm', power: '90 mW', text: 'Low noise / bias and extended range (±4000 °/s, ±50 g) for highly dynamic platforms.' },
+];
+
+const faqs = [
+  { q: 'What is the OPUS-Inertial-P20?', a: 'The OPUS-Inertial-P20 is a 10 × 10 mm surface-mount IMU / AHRS that combines a 3D accelerometer, gyroscope and magnetometer with OPUS calibration, filtering and a proprietary EKF. It delivers 0.5° roll / pitch and 1° heading at up to 800 Hz while consuming about 50 mW.' },
+  { q: 'Which interfaces do Type-P sensors support?', a: 'All Type-P models support UART, SPI and I²C. Defaults are UART 921600 baud, SPI 10 MHz and I²C 400 kHz, with SYNCIN and reset inputs.' },
+  { q: 'Is a development kit available?', a: 'Yes. Development kits are available for P20, P28 and P28-EH, with a USB connection and socketed module so you can evaluate the sensor before designing it into your PCB.' },
+  { q: 'Can Type-P be used as an INS?', a: 'An -N model with INS filtering, up to 250 Hz position output and external sensor / GNSS support is under development. Contact our team for availability.' },
+];
+---
+<Base
+  title="Type-P SMD IMU & AHRS — P20, P28, P28-EH"
+  description="OPUS-Inertial-P SMD IMU / AHRS modules: 10 × 10 mm P20 at 50 mW, P28 and low-noise extended-range P28-EH. Up to 1 kHz, 0.5° roll/pitch, UART/SPI/I²C, dev kits available."
+  type="product"
+  breadcrumbs={[{ name: 'Inertial Sensing', href: '/inertial-sensing' }, { name: 'Type-P', href: '/inertial-sensing/type-p' }]}
+  schema={[
+    productSchema({ name: 'OPUS-Inertial-P20 SMD IMU / AHRS', sku: 'OPUS-Inertial-P20', description: '10 × 10 mm SMD IMU / AHRS with 0.5° roll / pitch, 1° heading, up to 800 Hz output and 50 mW typical consumption.', image: '/og/og-type-p.jpg', path: '/inertial-sensing/type-p', properties: [['Size', '10 × 10 × 1.6 mm'], ['Power consumption', '50 mW typ.'], ['Gyroscope range', '±2000 °/s'], ['Accelerometer range', '±16 g'], ['Interfaces', 'UART, SPI, I2C']] }),
+    productSchema({ name: 'OPUS-Inertial-P28 SMD IMU / AHRS', sku: 'OPUS-Inertial-P28', description: '12 × 12 mm SMD IMU / AHRS with up to 1 kHz compensated measurement and attitude output, 80 mW typical.', image: '/og/og-type-p.jpg', path: '/inertial-sensing/type-p' }),
+    productSchema({ name: 'OPUS-Inertial-P28-EH SMD IMU / AHRS', sku: 'OPUS-Inertial-P28-EH', description: '12 × 12 mm SMD IMU / AHRS with lower noise / bias and extended ±4000 °/s, ±50 g range.', image: '/og/og-type-p.jpg', path: '/inertial-sensing/type-p' }),
+    faqSchema(faqs),
+  ]}
+  image="/og/og-type-p.jpg"
+>
+  <PageHero
+    eyebrow="Type-P · SMD IMU / AHRS"
+    title="Small and powerful.<br /><em>SMD IMU &amp; AHRS.</em>"
+    lead="OPUS-Inertial-P devices combine a 3D accelerometer, gyroscope and magnetometer with our calibration, filtering and proprietary EKF engine — precise inertial measurement and attitude for low-power applications."
+    crumbs={[{ name: 'Inertial Sensing', href: '/inertial-sensing' }, { name: 'Type-P', href: '/inertial-sensing/type-p' }]}
+    image={p20}
+    imageAlt="OPUS-Inertial-P20 10 × 10 mm SMD IMU module"
+  >
+    <div class="btn-row mt-1">
+      <a href="/contact?topic=rfq&product=Type-P#rfq" class="btn btn--accent">Request a quote <Icon name="arrow" /></a>
+      <a href="#specs" class="btn btn--ghost-dark">Specifications</a>
+    </div>
+  </PageHero>
+
+  <nav class="subnav" aria-label="On this page" data-subnav>
+    <div class="container"><ul>
+      <li><a href="#models">Models</a></li><li><a href="#features">Features</a></li><li><a href="#specs">Specifications</a></li>
+      <li><a href="#devkits">Dev kits</a></li><li><a href="#resources">Resources</a></li><li><a href="#faq">FAQ</a></li>
+    </ul></div>
+  </nav>
+
+  <section class="section" id="models" aria-labelledby="models-h">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Models</p>
+        <h2 id="models-h" class="h1">Three footprints. One philosophy.</h2>
+        <p class="lead">All types support I²C, UART and SPI and reach up to 1 kHz of precise measurement and attitude data.</p>
+      </div>
+      <div class="grid grid-3">
+        {models.map((m, i) => (
+          <article class="card" data-reveal style={`--d:${i * 0.07}s`}>
+            <div class="stage"><Image src={m.img} alt={`OPUS-Inertial-${m.name}`} widths={[260, 420]} sizes="(max-width: 640px) 85vw, 340px" /></div>
+            <h3 class="mt-3">OPUS-Inertial-{m.name}</h3>
+            <div class="chips mt-1"><span class="chip">{m.size}</span><span class="chip">{m.power} typ.</span></div>
+            <p class="mt-2">{m.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark" id="features" aria-labelledby="feat-h">
+    <div class="container split">
+      <div class="stack" style="--stack:1.25rem">
+        <p class="eyebrow">Features</p>
+        <h2 id="feat-h" class="h1">Everything you need, <span class="text-metal">nothing you don’t.</span></h2>
+        <ul class="check-list cols-2">
+          <li>Roll / pitch 0.5°, yaw 1°</li><li>Up to 1 kHz data output (ODR)</li>
+          <li>Compensated inertial measurements</li><li>Δθ, ΔV vector outputs</li>
+          <li>Easy calibration</li><li>Rich interface options</li>
+          <li>Low-power architecture</li><li>Low noise / bias option (P28-EH)</li>
+          <li>Extended range option (P28-EH)</li><li>Solderable or PLCC-socket compatible</li>
+        </ul>
+      </div>
+      <div class="block-diagram" data-reveal>
+        <Image src={block} alt="OPUS-Inertial-P20 block diagram: sensors, calibration, OPUS proprietary EKF engine and flexible host interface" widths={[500, 800, 1200]} sizes="(max-width: 900px) 92vw, 560px" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="specs" aria-labelledby="specs-h">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Specifications</p>
+        <h2 id="specs-h" class="h1">Type-P20 (OPUS-Inertial-P20)</h2>
+        <p class="lead">Part numbers: <span class="mono">OPUS-Inertial-P20-I</span> (IMU), <span class="mono">OPUS-Inertial-P20-A</span> (AHRS / IMU), <span class="mono">OPUS-Inertial-P20-DK</span> (development kit).</p>
+      </div>
+      <h3 class="h3 mb">Sensors</h3>
+      <SpecTable
+        caption="OPUS-Inertial-P20 sensor specifications"
+        head={['Specification', 'Accelerometer', 'Gyroscope', 'Magnetometer']}
+        rows={[
+          ['Range', '±16 g', '±2000 °/s', '±8 G'],
+          ['Non-linearity', '0.5 %FS', '0.1 %FS', '0.25 %FS'],
+          ['Noise density', '140 µg/√Hz', '0.005 °/s/√Hz', '1.5 mG RMS'],
+          ['Bandwidth', '250 Hz', '—', '—'],
+          ['Sampling rate', '1000 Hz', '2000 Hz', '100 Hz'],
+        ]}
+      />
+      <div class="grid grid-3 mt-4">
+        <div><h3 class="h3 mb">Performance</h3>
+          <SpecTable rows={[['Measurement output', 'Up to 800 Hz'], ['Roll / pitch', '0.5°'], ['Magnetic heading', '1°'], ['EKF output', 'Up to 800 Hz (AHRS)']]} /></div>
+        <div><h3 class="h3 mb">Electrical</h3>
+          <SpecTable rows={[['VDDA, VDDIO', '1.8 V or 3.3 V'], ['Power', '50 mW typ.'], ['Interfaces', 'UART, SPI, I²C'], ['Defaults', 'UART 921600 · SPI 10 MHz · I²C 400 kHz'], ['GPIO', 'SYNCIN, Reset']]} /></div>
+        <div><h3 class="h3 mb">Mechanical</h3>
+          <SpecTable rows={[['Size', '≈ 10 × 10 × 1.6 mm'], ['Weight', '≈ 2 g'], ['Mounting', 'SMD or PLCC socket'], ['CAD data', 'Available']]} /></div>
+      </div>
+      <p class="footnote">P28 and P28-EH specifications are available in their Product Specification documents — request them from our technical team.</p>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="devkits" aria-labelledby="dk-h">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Development kits</p>
+        <h2 id="dk-h" class="h1">Evaluate in minutes, not weeks.</h2>
+        <p class="lead">Socketed development boards with USB let you stream data into OPUS Device Manager straight out of the box, then drop the same module onto your own PCB.</p>
+      </div>
+      <div class="grid grid-3">
+        <figure class="card"><div class="stage"><Image src={p20Kit} alt="OPUS-Inertial-P20 development kit with two P20 modules" widths={[300, 480]} sizes="(max-width: 640px) 85vw, 340px" /></div><figcaption class="mt-2"><strong>P20 Dev. Kit</strong><br /><span class="muted">OPUS-Inertial-P20-DK</span></figcaption></figure>
+        <figure class="card"><div class="stage"><Image src={p28Kit} alt="OPUS-Inertial-P28 development kit" widths={[300, 480]} sizes="(max-width: 640px) 85vw, 340px" /></div><figcaption class="mt-2"><strong>P28 Dev. Kit</strong><br /><span class="muted">USB-C, socketed module</span></figcaption></figure>
+        <figure class="card"><div class="stage"><Image src={panel} alt="Panel of OPUS-Inertial-P28 SMD modules" widths={[300, 480]} sizes="(max-width: 640px) 85vw, 340px" /></div><figcaption class="mt-2"><strong>Production panels</strong><br /><span class="muted">Ready for volume assembly</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="resources" aria-labelledby="res-h">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Resources</p><h2 id="res-h" class="h1">Documentation &amp; CAD.</h2></div>
+      <Resources groups={[
+        { title: 'General documentation', docs: [
+          { title: 'Solutions Overview 2026', kind: 'PDF', href: '/docs/OPUS-Embedded_Solutions-Overview_2026.pdf' },
+          { title: 'Product Specification (PS)', kind: 'PDF' },
+          { title: 'Firmware Interface (ICD)', kind: 'PDF' },
+          { title: "Developer's Kit User Manual", kind: 'PDF' },
+        ] },
+        { title: 'Mechanical & software', docs: [
+          { title: 'Package library P20 (Altium Designer)', kind: 'Library' },
+          { title: '3D STEP files', kind: 'STEP' },
+          { title: 'Reference schematics', kind: 'PDF' },
+          { title: 'OPUS Device Manager', kind: 'Software' },
+        ] },
+      ]} />
+    </div>
+  </section>
+
+  <section class="section section--alt" id="faq" aria-labelledby="faq-h">
+    <div class="container narrow">
+      <div class="section-head"><p class="eyebrow">FAQ</p><h2 id="faq-h" class="h1">Frequently asked questions.</h2></div>
+      <div class="faq">
+        {faqs.map((f) => <details><summary>{f.q}<Icon name="chevron" size={18} /></summary><p>{f.a}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

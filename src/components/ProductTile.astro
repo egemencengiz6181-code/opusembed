@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { STATUS_LABEL, type SelectorProduct } from '../data/products';
+interface Props { p: SelectorProduct; headingLevel?: 'h2' | 'h3' }
+const { p, headingLevel: H = 'h3' } = Astro.props;
+const badge = p.status === 'new' ? 'badge--new' : p.status === 'coming-soon' ? 'badge--soon' : 'badge--available';
+---
+<a href={p.href} class="card tile" data-product={p.id}>
+  <div class="stage">
+    <Image src={p.image} alt={`${p.name} ${p.functions.join(' / ')} sensor`} widths={[240, 420]} sizes="(max-width: 640px) 80vw, 320px" />
+    <span class:list={['badge', badge, 'tile__badge']}><span class="dot"></span>{STATUS_LABEL[p.status]}</span>
+  </div>
+  <div class="tile__body">
+    <p class="tile__family mono">{p.family} · {p.form}</p>
+    <H class="tile__name">{p.name}</H>
+    <p>{p.summary}</p>
+    <dl class="tile__specs">
+      <div><dt>Size</dt><dd>{p.size}</dd></div>
+      <div><dt>Output</dt><dd>{p.odrHz >= 1000 ? `${p.odrHz / 1000} kHz` : `${p.odrHz} Hz`}</dd></div>
+      <div><dt>Power</dt><dd>{p.powerMw ? `${p.powerMw} mW` : 'TBD'}</dd></div>
+      <div><dt>Interface</dt><dd>{p.interfaces.join(' / ')}</dd></div>
+    </dl>
+    <span class="link-arrow tile__more">View details <Icon name="arrow" /></span>
+  </div>
+</a>
+<style>
+  .tile { padding: 0.6rem; gap: 0; }
+  .tile__badge { position: absolute; top: 0.85rem; left: 0.85rem; z-index: 2; }
+  .tile__body { padding: 1.1rem 0.9rem 0.9rem; display: grid; gap: 0.55rem; flex: 1; align-content: start; }
+  .tile__family { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .tile__name { font-size: 1.15rem; letter-spacing: -0.02em; font-weight: 600; }
+  .tile p:not(.tile__family) { font-size: 0.9rem; color: var(--text-2); }
+  .tile__specs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 1rem; margin-top: 0.4rem; padding-top: 0.9rem; border-top: 1px solid var(--line); font-size: 0.82rem; }
+  .tile__specs dt { color: var(--muted); font-size: 0.72rem; }
+  .tile__specs dd { font-weight: 550; font-variant-numeric: tabular-nums; }
+  .tile__more { margin-top: auto; padding-top: 0.6rem; font-size: 0.9rem; }
+</style>

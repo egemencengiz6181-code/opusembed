@@ -1,0 +1,40 @@
+---
+interface Props { class?: string; dark?: boolean }
+const { class: cls, dark = true } = Astro.props;
+const id = `lg${Math.random().toString(36).slice(2, 7)}`;
+---
+<span class:list={['logo', cls]}>
+  <svg class="logo__mark" viewBox="0 0 736 736" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+        {dark ? (
+          <>
+            <stop offset="0" stop-color="#cfd5df" /><stop offset=".5" stop-color="#ffffff" /><stop offset="1" stop-color="#8a92a0" />
+          </>
+        ) : (
+          <>
+            <stop offset="0" stop-color="#1a1d24" /><stop offset=".5" stop-color="#6b7280" /><stop offset="1" stop-color="#1a1d24" />
+          </>
+        )}
+      </linearGradient>
+    </defs>
+    <rect x="40" y="40" width="656" height="656" fill="none" stroke={`url(#${id})`} stroke-width="80" />
+    <g fill={`url(#${id})`}>
+      <rect x="121" y="115" width="494" height="80" /><rect x="121" y="221" width="80" height="80" />
+      <rect x="121" y="329" width="494" height="80" /><rect x="121" y="436" width="80" height="80" />
+      <rect x="121" y="543" width="494" height="80" />
+    </g>
+  </svg>
+  <span class="logo__text">
+    <span class="logo__name">OPUS <b>Embedded</b></span>
+    <span class="logo__tag">Embedded Piece of Art</span>
+  </span>
+</span>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 0.7rem; }
+  .logo__mark { width: 34px; height: 34px; flex: none; }
+  .logo__text { display: grid; line-height: 1.05; }
+  .logo__name { font-weight: 700; letter-spacing: 0.08em; font-size: 0.95rem; text-transform: uppercase; }
+  .logo__name b { font-weight: 400; letter-spacing: 0.08em; }
+  .logo__tag { font-size: 0.62rem; letter-spacing: 0.04em; font-style: italic; opacity: 0.6; margin-top: 3px; font-family: Georgia, 'Times New Roman', serif; }
+</style>

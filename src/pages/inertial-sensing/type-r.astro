@@ -1,0 +1,153 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SpecTable from '../../components/SpecTable.astro';
+import Resources from '../../components/Resources.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { productSchema } from '../../data/schema';
+import rBlue from '../../assets/products/r-blue.png';
+import rlBlack from '../../assets/products/r-l-black.png';
+import rBlueFront from '../../assets/products/r-blue-front.png';
+import rHand from '../../assets/products/r-blue-hand.png';
+import block from '../../assets/misc/block-r.png';
+---
+<Base
+  title="Type-R Rugged IMU & AHRS — R, R-L, R-EH"
+  description="OPUS-Inertial-R rugged IMU / AHRS: 30 × 30 × 10 mm anodized aluminium, up to 1 kHz attitude, on-board barometer, 220 mW, USB / UART / RS422 / CAN. Cost-optimised R-L and low-noise R-EH options."
+  type="product"
+  image="/og/og-type-r.jpg"
+  breadcrumbs={[{ name: 'Inertial Sensing', href: '/inertial-sensing' }, { name: 'Type-R', href: '/inertial-sensing/type-r' }]}
+  schema={[
+    productSchema({ name: 'OPUS-Inertial-R Rugged IMU / AHRS', sku: 'OPUS-Inertial-R', description: 'Miniature rugged IMU / AHRS, 30 × 30 × 10 mm, up to 1 kHz measurement and attitude output, on-board barometer, 220 mW typical.', image: '/og/og-type-r.jpg', path: '/inertial-sensing/type-r', properties: [['Size', '30 × 30 × 10 mm'], ['Power consumption', '220 mW typ.'], ['Output data rate', 'Up to 1 kHz'], ['Enclosure', 'Anodized aluminium']] }),
+  ]}
+>
+  <PageHero
+    eyebrow="Type-R · Rugged IMU / AHRS"
+    title="Miniature and rugged.<br /><em>Plug &amp; play precision.</em>"
+    lead="OPUS-Inertial-R devices combine a 3D accelerometer, gyroscope and magnetometer with a barometer in a 30 × 30 mm anodized-aluminium body — 1 kHz of calibrated measurement or 3D attitude with the easiest firmware interface."
+    crumbs={[{ name: 'Inertial Sensing', href: '/inertial-sensing' }, { name: 'Type-R', href: '/inertial-sensing/type-r' }]}
+    image={rBlue}
+    imageAlt="OPUS-Inertial-R-A rugged IMU / AHRS in blue anodized aluminium"
+  >
+    <div class="btn-row mt-1">
+      <a href="/contact?topic=rfq&product=Type-R#rfq" class="btn btn--accent">Request a quote <Icon name="arrow" /></a>
+      <a href="#specs" class="btn btn--ghost-dark">Specifications</a>
+    </div>
+  </PageHero>
+
+  <nav class="subnav" aria-label="On this page" data-subnav>
+    <div class="container"><ul>
+      <li><a href="#variants">Variants</a></li><li><a href="#features">Features</a></li><li><a href="#specs">Specifications</a></li><li><a href="#resources">Resources</a></li>
+    </ul></div>
+  </nav>
+
+  <section class="section" id="variants" aria-labelledby="var-h">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Variants</p><h2 id="var-h" class="h1">Choose your Type-R.</h2></div>
+      <div class="grid grid-2">
+        <a href="/inertial-sensing/type-r/opus-inertial-r-l" class="card variant" data-reveal>
+          <div class="stage stage--dark"><Image src={rlBlack} alt="OPUS-Inertial-R-L rugged IMU / VRU, black" widths={[320, 560]} sizes="(max-width: 640px) 90vw, 520px" /></div>
+          <div class="variant__body">
+            <div class="chips"><span class="badge badge--new"><span class="dot"></span>New</span><span class="chip">OP020-016-11-L</span></div>
+            <h3>R-L · Lite</h3>
+            <p>Cost-optimised rugged IMU / VRU with RS422, ±4000 °/s gyroscope and 3 °/h bias stability. 13 g.</p>
+            <span class="link-arrow">Explore R-L <Icon name="arrow" /></span>
+          </div>
+        </a>
+        <div class="card variant" data-reveal style="--d:.08s">
+          <div class="stage"><Image src={rBlueFront} alt="OPUS-Inertial-R-EH rugged IMU / AHRS" widths={[320, 560]} sizes="(max-width: 640px) 90vw, 520px" /></div>
+          <div class="variant__body">
+            <div class="chips"><span class="badge badge--available"><span class="dot"></span>Available</span><span class="chip">OPUS-Inertial-R-EH</span></div>
+            <h3>R / R-EH · Standard &amp; High-performance</h3>
+            <p>Full IMU / AHRS with magnetometer and barometer. EH adds lower noise / bias, extended range and high-rate multi-output.</p>
+            <a href="#specs" class="link-arrow">See specifications <Icon name="arrow" /></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark" id="features" aria-labelledby="feat-h">
+    <div class="container split">
+      <div class="stack" style="--stack:1.25rem">
+        <p class="eyebrow">Features</p>
+        <h2 id="feat-h" class="h1">Built tough. <span class="text-metal">Wired simple.</span></h2>
+        <ul class="check-list cols-2">
+          <li>Up to 1 kHz data output (ODR)</li><li>Roll / pitch 0.5°, heading 1°</li>
+          <li>Calibrated measurement output</li><li>Δθ, ΔV vector outputs</li>
+          <li>Wide input range (4.5 – 15 V)</li><li>Low-power architecture</li>
+          <li>USB, UART, RS232, RS422, CAN*</li><li>Pressure altimeter (barometer)</li>
+          <li>NMEA 0183 protocol</li><li>Marine option (NMEA 2000)*</li>
+        </ul>
+        <p class="footnote" style="color:var(--on-dark-3)">* Upon request / depending on model.</p>
+      </div>
+      <div class="block-diagram" data-reveal>
+        <Image src={block} alt="OPUS-Inertial-R and R-EH block diagram with barometer, EKF engine and flexible host interface" widths={[500, 800, 1200]} sizes="(max-width: 900px) 92vw, 560px" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="specs" aria-labelledby="specs-h">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Specifications</p>
+        <h2 id="specs-h" class="h1">Type-R (OPUS-Inertial-R)</h2>
+        <p class="lead">Part numbers: <span class="mono">OPUS-Inertial-R-I</span> (IMU), <span class="mono">OPUS-Inertial-R-A</span> (AHRS / IMU). For the Lite model see the <a class="link-arrow" href="/inertial-sensing/type-r/opus-inertial-r-l">R-L page</a>.</p>
+      </div>
+      <h3 class="h3 mb">Sensors</h3>
+      <SpecTable caption="OPUS-Inertial-R sensor specifications" head={['Specification', 'Accelerometer', 'Gyroscope', 'Magnetometer']}
+        rows={[
+          ['Range', '±16 g', '±2000 °/s', '±8 G'],
+          ['Non-linearity', '0.5 %FS', '0.1 %FS', '0.25 %FS'],
+          ['Noise density', '140 µg/√Hz', '0.005 °/s/√Hz', '1.5 mG RMS'],
+          ['Bandwidth', '250 Hz', '—', '—'],
+          ['Sampling rate', '1000 Hz', '2000 Hz', '100 Hz'],
+        ]} />
+      <div class="grid grid-3 mt-4">
+        <div><h3 class="h3 mb">Performance</h3>
+          <SpecTable rows={[['Roll / pitch', '0.5°'], ['Magnetic heading', '1°'], ['Measurement / EKF output', 'Up to 1 kHz'], ['Altimeter range', '0 – 10,000 m'], ['Altimeter rel. accuracy', '± 0.05 mbar']]} /></div>
+        <div><h3 class="h3 mb">Electrical</h3>
+          <SpecTable rows={[['Voltage input', '4.5 – 15 V'], ['Power', '220 mW typ.'], ['Interfaces', 'USB, UART, RS232, CAN*'], ['Defaults', 'USB 2.0 VCOM, 921600 bps'], ['Protocols', 'OPUS, NMEA 0183'], ['GPIO', 'SYNCIN, Reset']]} /></div>
+        <div><h3 class="h3 mb">Mechanical</h3>
+          <SpecTable rows={[['Size', '30 × 30 × 10 mm'], ['Material', 'Anodized aluminium'], ['Connector', 'Harting 15150122601000'], ['Mounting', 'Threaded, see PS'], ['CAD data', 'Available']]} /></div>
+      </div>
+      <div class="split mt-6">
+        <div class="frame"><Image src={rHand} alt="OPUS-Inertial-R held between fingers showing its compact size" widths={[220, 440]} sizes="300px" style="max-width:300px;margin-inline:auto" /></div>
+        <div class="stack">
+          <h3 class="h2">Fits between two fingers.</h3>
+          <p class="lead">A 30 × 30 mm footprint with two captive screws and a dowel pin makes Type-R one of the easiest rugged IMUs to mount on gimbals, airframes and robot chassis.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="resources" aria-labelledby="res-h">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Resources</p><h2 id="res-h" class="h1">Documentation &amp; software.</h2></div>
+      <Resources groups={[
+        { title: 'General documentation', docs: [
+          { title: 'OPUS-Inertial-R-L Product Specification', kind: 'PDF', size: 'REV 1.0.1', href: '/docs/EN_PS_OPUS-Inertial-R-L_REV1.0.1.pdf' },
+          { title: 'OPUS-Inertial-R-L Firmware Interface', kind: 'PDF', size: 'REV 1.0', href: '/docs/EN_FI_OPUS-Inertial-R-L_REV1.0.pdf' },
+          { title: 'OPUS-Inertial-R / R-EH Product Specification', kind: 'PDF' },
+          { title: 'User Manual', kind: 'PDF' },
+        ] },
+        { title: 'Software & CAD', docs: [
+          { title: 'OPUS Device Manager', kind: 'Software' },
+          { title: 'Firmware Upgrade Guide', kind: 'PDF' },
+          { title: '3D STEP files', kind: 'STEP' },
+          { title: 'Sensors Calibration application note', kind: 'PDF' },
+        ] },
+      ]} />
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .variant { padding: 0.6rem; }
+  .variant__body { padding: 1.25rem 1rem 1rem; display: grid; gap: 0.7rem; }
+  .variant h3 { font-size: 1.45rem; }
+</style>

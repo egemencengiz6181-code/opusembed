@@ -10,7 +10,7 @@ const b = BLOG_UI[lang];
 <nav class="catnav" aria-label={b.categories}>
   <ul>
     <li><a href={l('/blog')} aria-current={!active ? 'page' : undefined}>{b.all}</a></li>
-    {CAT_KEYS.map((k) => (
+    {CAT_KEYS.filter((k) => counts[k]).map((k) => (
       <li><a href={l(`/blog/${CATEGORIES[k][lang].slug}`)} aria-current={active === k ? 'page' : undefined}>{CATEGORIES[k][lang].name} <span>{counts[k] ?? 0}</span></a></li>
     ))}
   </ul>

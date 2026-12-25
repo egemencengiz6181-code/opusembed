@@ -35,7 +35,7 @@ const schema = [{
   <PageHero compact eyebrow={b.eyebrow} title={b.h1} lead={b.lead} crumbs={crumbs} />
   <section class="section section--tight">
     <div class="container stack" style="--stack:2rem">
-      <CatNav counts={counts} />
+      {posts.length > 1 && <CatNav counts={counts} />}
       {featured && <PostCard post={featured} featured />}
       {rest.length > 0 && <div class:list={['grid posts', rest.length % 3 === 0 ? 'grid-3' : 'grid-2']}>{rest.map((p) => <PostCard post={p} />)}</div>}
     </div>

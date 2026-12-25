@@ -5,6 +5,14 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {"source": "/inertial-sensing/type-n", "destination": "/", "permanent": true},
+    {"source": "/inertial-sensing/type-n.html", "destination": "/", "permanent": true},
+    {"source": "/tr/inertial-sensing/type-n", "destination": "/tr", "permanent": true},
+    {"source": "/tr/inertial-sensing/type-n.html", "destination": "/tr", "permanent": true},
+    {"source": "/de/inertial-sensing/type-n", "destination": "/de", "permanent": true},
+    {"source": "/de/inertial-sensing/type-n.html", "destination": "/de", "permanent": true}
+  ],
   "headers": [
     {
       "source": "/(.*)",

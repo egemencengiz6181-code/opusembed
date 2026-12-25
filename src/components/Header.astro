@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import gModule from '../assets/products/g-module.png';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { getLang, stripLang, useL, LOCALES, LANG_META, type Lang } from '../i18n';
@@ -18,7 +20,6 @@ const NAV: NavItem[] = [
       { label: 'Type-P', href: '/inertial-sensing/type-p', desc: t.nav.typeP },
       { label: 'Type-R', href: '/inertial-sensing/type-r', desc: t.nav.typeR },
       { label: 'Type-G', href: '/inertial-sensing/type-g', desc: t.nav.typeG },
-      { label: 'Type-N', href: '/inertial-sensing/type-n', desc: t.nav.typeN },
       { label: t.nav.selector, href: '/inertial-sensing/product-selector', desc: t.nav.selectorDesc },
     ],
   },
@@ -57,9 +58,10 @@ const switchTo = LOCALES.map((code) => { const p = swFor(code); return { code, h
                       </li>
                     ))}
                   </ul>
-                  <a href={l("/inertial-sensing/type-r/opus-inertial-r-l")} class="mega__feature">
+                  <a href={l("/inertial-sensing/type-g")} class="mega__feature">
+                    <Image src={gModule} alt="" class="mega__img" width={184} />
                     <span class="badge badge--new"><span class="dot"></span>{t.megaNew}</span>
-                    <span class="mega__ftitle">OPUS-Inertial-R-L</span>
+                    <span class="mega__ftitle">OPUS-Inertial-G</span>
                     <span class="mega__desc">{t.megaText}</span>
                     <span class="link-arrow">{t.viewProduct} <Icon name="arrow" /></span>
                   </a>
@@ -156,6 +158,7 @@ const switchTo = LOCALES.map((code) => { const p = swFor(code); return { code, h
     background: radial-gradient(100% 80% at 100% 0%, rgba(61,107,255,0.35), transparent 60%), #0b0e14;
     border: 1px solid var(--line-dark);
   }
+  .mega__feature :global(.mega__img) { width: 130px; justify-self: center; filter: drop-shadow(0 14px 18px rgba(0,0,0,0.6)); }
   .mega__feature .badge { justify-self: start; }
   .mega__ftitle { font-weight: 650; font-size: 1.05rem; color: #fff; }
   .mega__feature .link-arrow { color: #9db9ff; font-size: 0.85rem; }

@@ -4,6 +4,7 @@ seoTitle: "BLE-Indoor-Ortung (RTLS): RSSI und IMU-Koppelnavigation erklärt"
 description: "Warum BLE-RSSI allein springende Positionen liefert, wie IMU-Koppelnavigation das behebt, was UWB anders macht und was Sie vor einem BLE-RTLS-Projekt planen sollten."
 lang: de
 key: ble-rtls
+draft: true
 seoSlug: ble-indoor-ortung-rssi-imu
 category: indoor
 date: 2026-12-16

@@ -21,9 +21,8 @@ export const SITE = {
     country: 'Türkiye',
     countryCode: 'TR',
   },
-  mapsUrl: 'https://maps.app.goo.gl/PAGYKqsARkQBMpTn6',
-  mapsEmbed:
-    'https://www.google.com/maps?q=Teknopark+Ankara,+%C4%B0vedik+OSB,+2224.+Cad.+No:1,+Yenimahalle,+Ankara&output=embed',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=OPUS+Embedded+Ltd.+%C5%9Eti.',
+  mapsEmbed: 'https://www.google.com/maps?q=OPUS+Embedded+Ltd.+%C5%9Eti.&z=16&output=embed',
   social: {
     linkedin: 'https://www.linkedin.com/company/opus-embedded/',
   },
@@ -32,7 +31,7 @@ export const SITE = {
   stats: [
     { value: '100+', label: { en: 'Devices in the field', tr: 'Sahada çalışan cihaz', de: 'Geräte im Feldeinsatz' } },
     { value: '5+', label: { en: 'Years of engineering', tr: 'Yıllık mühendislik deneyimi', de: 'Jahre Engineering-Erfahrung' } },
-    { value: '4', label: { en: 'Navigation product families', tr: 'Navigasyon ürün ailesi', de: 'Navigations-Produktfamilien' } },
+    { value: '3', label: { en: 'Navigation product families', tr: 'Navigasyon ürün ailesi', de: 'Navigations-Produktfamilien' } },
     { value: '24h', label: { en: 'Reply policy on every inquiry', tr: 'Her talebe yanıt garantisi', de: 'Antwortzeit auf jede Anfrage' } },
   ],
 } as const;

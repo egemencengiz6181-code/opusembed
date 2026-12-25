@@ -4,6 +4,7 @@ seoTitle: "How to Read an IMU Datasheet: Bias Stability, Noise Density, ARW"
 description: "A practical guide to IMU datasheet specs: bias instability, random walk, noise density, bandwidth and non-linearity, with worked numbers and common unit traps."
 lang: en
 key: imu-datasheet
+draft: true
 seoSlug: how-to-read-imu-datasheet
 category: engineering
 date: 2026-12-02

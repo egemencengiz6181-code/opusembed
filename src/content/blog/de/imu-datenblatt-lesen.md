@@ -4,6 +4,7 @@ seoTitle: "IMU-Datenblatt lesen: Bias-Stabilität, Rauschdichte, ARW erklärt"
 description: "Praxisleitfaden zu IMU-Datenblättern: Bias-Instabilität, Random Walk, Rauschdichte, Bandbreite und Nichtlinearität, mit Rechenbeispielen und typischen Einheitenfallen."
 lang: de
 key: imu-datasheet
+draft: true
 seoSlug: imu-datenblatt-lesen
 category: engineering
 date: 2026-12-02

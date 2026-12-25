@@ -2,11 +2,11 @@
 import Icon from './Icon.astro';
 import { getLang, useL } from '../i18n';
 import { ui } from '../i18n/ui';
-interface Props { title?: string; text?: string }
+interface Props { title?: string; text?: string; actionLabel?: string; actionHref?: string }
 const lang = getLang(Astro.url);
 const t = ui(lang);
 const l = useL(lang);
-const { title = t.cta.title, text = t.cta.text } = Astro.props;
+const { title = t.cta.title, text = t.cta.text, actionLabel = t.rfq, actionHref = '/contact#rfq' } = Astro.props;
 ---
 <section class="section section--tight">
   <div class="container">
@@ -16,7 +16,7 @@ const { title = t.cta.title, text = t.cta.text } = Astro.props;
         <p>{text}</p>
       </div>
       <div class="btn-row">
-        <a href={l("/contact#rfq")} class="btn btn--light">{t.rfq} <Icon name="arrow" /></a>
+        <a href={l(actionHref)} class="btn btn--light">{actionLabel} <Icon name="arrow" /></a>
         <a href={l("/online-meetings")} class="btn btn--ghost-dark"><Icon name="calendar" /> {t.bookMeeting}</a>
       </div>
     </div>

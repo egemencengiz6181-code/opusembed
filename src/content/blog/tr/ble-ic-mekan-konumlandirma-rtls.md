@@ -4,6 +4,7 @@ seoTitle: "BLE İç Mekân Konumlandırma (RTLS): RSSI ve IMU ile Ölü Hesap"
 description: "BLE RSSI tek başına neden zıplayan konumlar verir, IMU ile ölü hesap bunu nasıl düzeltir, UWB ile farkı nedir ve BLE RTLS kurmadan önce neler planlanmalı?"
 lang: tr
 key: ble-rtls
+draft: true
 seoSlug: ble-ic-mekan-konumlandirma-rtls
 category: indoor
 date: 2026-12-16

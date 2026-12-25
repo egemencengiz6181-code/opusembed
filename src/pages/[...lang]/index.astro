@@ -6,9 +6,11 @@ import CtaBand from '../../components/CtaBand.astro';
 import { SITE } from '../../data/site';
 import { FAMILIES } from '../../data/products';
 import { getLang, useL, langPaths } from '../../i18n';
+import Slideshow from '../../components/Slideshow.astro';
+import gModule from '../../assets/products/g-module.png';
 import rlBlack from '../../assets/products/r-l-black.png';
-import rlTop from '../../assets/products/r-l-black-top.png';
-import indoorScene from '../../assets/misc/indoor-scene.jpg';
+import p28ehKit from '../../assets/products/p28eh-kit-sensors.png';
+import indoorSystem from '../../assets/misc/indoor-system.png';
 import deviceManager from '../../assets/misc/device-manager.png';
 import p20Panel from '../../assets/products/p20-panel.png';
 
@@ -21,125 +23,108 @@ const T = {
     title: 'OPUS Embedded | IMU, AHRS & GNSS-INS Navigation Sensors',
     desc: 'Low-SWaP-C IMU, AHRS, VRU and GNSS-INS modules up to 1 kHz — SMD from 10 × 10 mm and rugged 30 × 30 mm units for UAVs, robotics and guidance. Designed and calibrated in Ankara, Türkiye.',
     eyebrow: 'Inertial sensing &amp; navigation',
-    h1a: 'Motion, measured', h1b: 'beautifully.',
-    lead: 'Miniature IMU, AHRS and GNSS-INS solutions that deliver up to <strong>1 kHz</strong> of calibrated data from as little as <strong>50 mW</strong>. Engineered in Ankara as an embedded piece of art.',
+    h1a: "Motion, measured", h1b: "precisely.",
+    lead: "Low SWaP IMU, AHRS and GNSS/INS solutions deliver up to <strong>1 kHz</strong> calibrated measurements, <strong>500 Hz</strong> integrated position. Engineered in Ankara.",
     explore: 'Explore products', talk: 'Talk to an engineer', highlights: 'Highlights',
-    chips: ['°/s gyro range', '°/h bias stability', 'mm SMD footprint'],
-    heroAlt: 'OPUS-Inertial-R-L miniature rugged IMU with X, Y, Z sensor axes',
+    chips: ["°/s gyro range", "mm Enclosure"],
+    heroAlt: "OPUS-Inertial-G rugged GNSS/INS with X, Y, Z sensor axes",
     famEyebrow: 'Product families', famH: 'One sensing core.<br />Three ways to integrate it.', compare: 'Compare all products', discover: 'Discover',
-    rlEyebrow: 'New · Type-R Lite', rlH: 'OPUS-Inertial-R-L.<br /><span class="text-metal">The smallest plug &amp; play rugged IMU.</span>',
-    rlLead: 'Industry-standard RS422 in a 30 × 30 × 10 mm anodized-aluminium package. Competitive cost without compromising measurement performance — with a ±4000 °/s gyroscope for demanding angular motion.',
-    k: ['Gyro bias stability', 'Output data rate', 'Typical at 5 V', 'Total weight'],
-    rlBtn: 'View R-L details', datasheet: 'Datasheet (PDF)', rlAlt: 'OPUS-Inertial-R-L rugged IMU, top view showing X / Y / Z sensor axes',
+    gEyebrow: "New · Type-G", gH: "OPUS-Inertial-G.<br /><span class=\"text-metal\">Low SWaP GNSS/INS in one rugged unit.</span>",
+    gLead: "On-board GNSS, low-noise gyroscope, accelerometer, magnetometer and barometer, fused by our proprietary INS filter into a 250 Hz integrated position. MAVLink compatible, with a 4.5 – 30 V input.",
+    k: ["Integrated position", "Attitude output", "Typical at 5 V", "Total weight"],
+    gBtn: "View Type-G details", datasheet: "Product specification (PDF)", gAlt: "OPUS-Inertial-G rugged GNSS/INS in an aluminum enclosure with MMCX antenna connector",
     goEyebrow: 'Developer experience', goH1: 'Type', goH2: 'and you’re ready to go.',
-    goLead: 'Every OPUS device speaks a human-readable command set over a plain serial port. Configure filters, ranges and output rate with <code class="mono">$SET</code> / <code class="mono">$GET</code>, then stream binary high-speed or ASCII low-speed packets — no drivers, no SDK lock-in.',
-    goList: ['921600 baud 8N1 by default, USB / UART / RS422', 'IMU, Δθ (ΔQ) and ΔV packets, selectable from 1 Hz to 1 kHz', 'Tunable 2nd-order IIR and 2nd–4th order Butterworth filters', 'Free OPUS Device Manager software for logging and plotting'],
+    goLead: "Every OPUS device can communicate with a human-readable command set over serial port. Filtering, ranges and output rates are configurable and readable with <code class=\"mono\">$SET</code> / <code class=\"mono\">$GET</code> type commands. The output stream can be ASCII, binary or MAVLink, depending on the part number. No extra drivers are needed.",
+    goList: ["921600 baud 8N1 by default. USB or UART.", "Type-P devices have industry standard interfaces: I²C / SPI / UART", "IMU, Δθ, ΔV, Euler angle or quaternion packets, selectable from 1 Hz to 1 kHz", "Integrated position packets, selectable from 1 Hz to 500 Hz", "OPUSDeviceManager software option for configuration, plotting and logging"],
     termAria: 'Example serial session: configure the device, send $GO and receive IMU data',
-    appsEyebrow: 'Applications', appsH: 'Built for platforms that can’t afford to drift.', appsLead: 'From micro-drones to guidance systems, OPUS sensors give engineers precise attitude and motion data in the smallest possible envelope.',
+    appsEyebrow: 'Applications', appsH: "Built for platforms that need precision and robustness.", appsLead: "From micro-drones to guidance systems, OPUS sensors provide precise attitude and motion data in the smallest possible envelope.",
     apps: [
       ['UAV / USV / UGV', 'Attitude and navigation for unmanned aerial, surface and ground vehicles.'],
-      ['Robotics', 'High-rate, low-latency motion data for AMRs, manipulators and legged robots.'],
+      ['Robotics', 'High-rate, low-latency motion data for AMRs.'],
       ['Guidance systems', 'Wide-range gyros up to ±4000 °/s for highly dynamic guidance and targeting.'],
-      ['GPS-denied navigation', 'Dead-reckoning and INS filtering to ride through GNSS outages and spoofing.'],
-      ['Gimbal & pan-tilt', 'Stabilisation and target aiming with 1 kHz attitude output.'],
+      ['GPS-denied navigation', 'INS filtering and dead-reckoning to maintain position and velocity output through GNSS outages.'],
+      ['Gimbal & pan-tilt', 'Stabilization and target aiming with 1 kHz attitude output.'],
       ['Battery-powered devices', 'Handheld and wearable systems running on as little as 50 mW.'],
     ],
-    whyEyebrow: 'Why OPUS', whyH: 'Small parts.<br />No small compromises.', whyAlt: 'Panel of OPUS-Inertial-P20 SMD IMU modules held in hand',
-    why: [
-      ['Low SWaP-C by design', 'From a 10 × 10 mm SMD part to a 13 g rugged enclosure — minimum size, weight, power and cost for maximum performance.'],
-      ['Individually calibrated', 'Every device is factory-calibrated by OPUS and temperature compensated across its full working range.'],
-      ['Proprietary sensor fusion', 'In-house EKF engine, coning & sculling integrals (Δθ, ΔV) and tunable IIR / Butterworth filter chains.'],
-      ['The easiest interface', 'Plain-text $SET / $GET commands. Type $GO and data starts flowing — no SDK required to get started.'],
-    ],
-    inEyebrow: 'Indoor positioning &amp; sensing', inH: 'RTLS that’s accurate, affordable and simple.',
-    inLead: 'OPUS-Indoor pairs BLE RSSI positioning with IMU dead reckoning to track people and equipment in warehouses, hospitals, hotels and offices. Type-F adds mobile air-quality sensing for early warning and evacuation.',
-    inBtn: 'Discover OPUS-Indoor', inAlt: 'OPUS-Indoor RTLS system tracking personnel in a warehouse with the OPUSLocatorSoftware',
-    swEyebrow: 'Software', swLead: 'Configure, calibrate, plot and log every OPUS device from one desktop application — and update firmware as new features ship.',
+    whyEyebrow: 'Why OPUS', whyH: "Efficient and Precise", whyAlt: "OPUS product slideshow",
+    why: [["Low SWaP by design", "Every OPUS device is designed for efficiency. From a 10 × 10 mm SMD part to a 31 × 31 mm rugged part, all devices are optimized for size, weight and power for maximum performance."], ["Individually treated", "Every OPUS device is calibrated and tested individually."], ["Proprietary sensor fusion", "In-house EKF engine, coning & sculling integrals (Δθ, ΔV) and tunable IIR / Butterworth filter chains."], ["The easiest interface", "As easy as possible firmware interface. $SET / $GET commands handle most of the configuration. Type $GO and start streaming."]],
+    swEyebrow: 'Software', swLead: "Configure, calibrate, plot and log every OPUS device from one desktop application.",
     swAlt: 'OPUS Device Manager software showing live attitude and measurement graphs on a laptop',
   },
   tr: {
     title: 'OPUS Embedded | IMU, AHRS ve GNSS-INS Navigasyon Sensörleri',
     desc: '1 kHz’e kadar veri sunan düşük SWaP-C IMU, AHRS, VRU ve GNSS-INS modülleri — İHA, robotik ve güdüm sistemleri için 10 × 10 mm SMD ve 30 × 30 mm dayanıklı çözümler. Ankara’da tasarlanır ve kalibre edilir.',
     eyebrow: 'Ataletsel algılama &amp; navigasyon',
-    h1a: 'Hareketi', h1b: 'zarafetle ölçer.',
-    lead: '<strong>50 mW</strong> gibi çok düşük güçle <strong>1 kHz</strong>’e kadar kalibre edilmiş veri sunan minyatür IMU, AHRS ve GNSS-INS çözümleri. Ankara’da, gömülü bir sanat eseri olarak tasarlandı.',
+    h1a: "Hareketi", h1b: "hassasiyetle ölçer.",
+    lead: "Düşük SWaP IMU, AHRS ve GNSS/INS çözümleri <strong>1 kHz</strong>’e kadar kalibre ölçüm ve <strong>500 Hz</strong> entegre konum sunar. Ankara’da geliştirildi.",
     explore: 'Ürünleri keşfedin', talk: 'Bir mühendisle görüşün', highlights: 'Öne çıkanlar',
-    chips: ['°/s jiroskop aralığı', '°/h bias kararlılığı', 'mm SMD ayak izi'],
-    heroAlt: 'X, Y, Z sensör eksenleriyle OPUS-Inertial-R-L minyatür dayanıklı IMU',
+    chips: ["°/s jiroskop aralığı", "mm gövde"],
+    heroAlt: "X, Y, Z sensör eksenleriyle OPUS-Inertial-G dayanıklı GNSS/INS",
     famEyebrow: 'Ürün aileleri', famH: 'Tek algılama çekirdeği.<br />Üç entegrasyon yolu.', compare: 'Tüm ürünleri karşılaştırın', discover: 'Keşfedin:',
-    rlEyebrow: 'Yeni · Type-R Lite', rlH: 'OPUS-Inertial-R-L.<br /><span class="text-metal">En küçük tak-çalıştır dayanıklı IMU.</span>',
-    rlLead: 'Endüstri standardı RS422, 30 × 30 × 10 mm eloksallı alüminyum gövdede. Ölçüm performansından ödün vermeyen rekabetçi maliyet — zorlu açısal hareketler için ±4000 °/s jiroskop.',
-    k: ['Jiroskop bias kararlılığı', 'Veri çıkış hızı', '5 V’ta tipik', 'Toplam ağırlık'],
-    rlBtn: 'R-L detaylarını inceleyin', datasheet: 'Veri sayfası (PDF)', rlAlt: 'X / Y / Z sensör eksenlerini gösteren OPUS-Inertial-R-L dayanıklı IMU, üstten görünüm',
+    gEyebrow: "Yeni · Type-G", gH: "OPUS-Inertial-G.<br /><span class=\"text-metal\">Tek dayanıklı gövdede düşük SWaP GNSS/INS.</span>",
+    gLead: "Dahili GNSS, düşük gürültülü jiroskop, ivmeölçer, manyetometre ve barometre; özgün INS filtremizle 250 Hz entegre konumda birleşir. MAVLink uyumlu, 4,5 – 30 V giriş.",
+    k: ["Entegre konum", "Yönelim çıkışı", "5 V’ta tipik", "Toplam ağırlık"],
+    gBtn: "Type-G detaylarını inceleyin", datasheet: "Ürün spesifikasyonu (PDF)", gAlt: "MMCX anten konnektörlü, alüminyum gövdeli OPUS-Inertial-G dayanıklı GNSS/INS",
     goEyebrow: 'Geliştirici deneyimi', goH1: 'Yazın:', goH2: 've hazırsınız.',
-    goLead: 'Her OPUS cihazı, sıradan bir seri port üzerinden insan tarafından okunabilir bir komut setiyle konuşur. Filtreleri, ölçüm aralıklarını ve çıkış hızını <code class="mono">$SET</code> / <code class="mono">$GET</code> ile ayarlayın; ardından ikili yüksek hızlı ya da ASCII düşük hızlı paketleri akıtın — sürücü yok, SDK bağımlılığı yok.',
-    goList: ['Varsayılan 921600 baud 8N1, USB / UART / RS422', '1 Hz ile 1 kHz arasında seçilebilir IMU, Δθ (ΔQ) ve ΔV paketleri', 'Ayarlanabilir 2. derece IIR ve 2.–4. derece Butterworth filtreler', 'Kayıt ve grafik için ücretsiz OPUS Device Manager yazılımı'],
+    goLead: "Her OPUS cihazı, seri port üzerinden okunabilir bir komut setiyle haberleşir. Filtreleme, ölçüm aralıkları ve çıkış hızları <code class=\"mono\">$SET</code> / <code class=\"mono\">$GET</code> tipi komutlarla ayarlanır ve okunur. Çıkış akışı, parça numarasına bağlı olarak ASCII, ikili veya MAVLink olabilir. Ek sürücü gerekmez.",
+    goList: ["Varsayılan 921600 baud 8N1. USB veya UART.", "Type-P cihazlarda endüstri standardı arayüzler: I²C / SPI / UART", "1 Hz ile 1 kHz arasında seçilebilir IMU, Δθ, ΔV, Euler açısı veya kuaterniyon paketleri", "1 Hz ile 500 Hz arasında seçilebilir entegre konum paketleri", "Yapılandırma, grafik ve kayıt için OPUSDeviceManager yazılım seçeneği"],
     termAria: 'Örnek seri oturum: cihazı yapılandırın, $GO gönderin ve IMU verisi alın',
-    appsEyebrow: 'Uygulamalar', appsH: 'Sapmaya tahammülü olmayan platformlar için.', appsLead: 'Mikro dronlardan güdüm sistemlerine kadar OPUS sensörleri, mühendislere mümkün olan en küçük hacimde hassas yönelim ve hareket verisi sağlar.',
+    appsEyebrow: 'Uygulamalar', appsH: "Hassasiyet ve dayanıklılık gerektiren platformlar için.", appsLead: "Mikro dronlardan güdüm sistemlerine kadar OPUS sensörleri, mümkün olan en küçük hacimde hassas yönelim ve hareket verisi sağlar.",
     apps: [
       ['İHA / İDA / İKA', 'İnsansız hava, deniz ve kara araçları için yönelim ve navigasyon.'],
-      ['Robotik', 'Otonom mobil robotlar, manipülatörler ve bacaklı robotlar için yüksek hızlı, düşük gecikmeli hareket verisi.'],
+      ['Robotik', 'Otonom mobil robotlar (AMR) için yüksek hızlı, düşük gecikmeli hareket verisi.'],
       ['Güdüm sistemleri', 'Yüksek dinamikli güdüm ve hedefleme için ±4000 °/s’ye varan geniş aralıklı jiroskoplar.'],
-      ['GPS’siz navigasyon', 'GNSS kesintilerini ve sahteciliği atlatmak için ölü hesap (dead-reckoning) ve INS filtreleme.'],
+      ['GPS’siz navigasyon', 'GNSS kesintilerinde konum ve hız çıkışını sürdürmek için INS filtreleme ve ölü hesap (dead-reckoning).'],
       ['Gimbal & pan-tilt', '1 kHz yönelim çıkışıyla stabilizasyon ve hedef nişanlama.'],
       ['Bataryalı cihazlar', 'Yalnızca 50 mW ile çalışan el tipi ve giyilebilir sistemler.'],
     ],
-    whyEyebrow: 'Neden OPUS', whyH: 'Küçük parçalar.<br />Hiç küçük taviz yok.', whyAlt: 'Elde tutulan OPUS-Inertial-P20 SMD IMU modül paneli',
-    why: [
-      ['Tasarımdan düşük SWaP-C', '10 × 10 mm SMD parçadan 13 g’lık dayanıklı gövdeye — maksimum performans için minimum boyut, ağırlık, güç ve maliyet.'],
-      ['Her cihaz ayrı kalibre', 'Her cihaz OPUS tarafından fabrikada kalibre edilir ve tüm çalışma aralığında sıcaklık kompanzasyonuna sahiptir.'],
-      ['Özgün sensör füzyonu', 'Kendi geliştirdiğimiz EKF motoru, coning & sculling integralleri (Δθ, ΔV) ve ayarlanabilir IIR / Butterworth filtre zincirleri.'],
-      ['En kolay arayüz', 'Düz metin $SET / $GET komutları. $GO yazın, veri akmaya başlasın — başlamak için SDK gerekmez.'],
-    ],
-    inEyebrow: 'İç mekân konumlandırma &amp; algılama', inH: 'Doğru, uygun maliyetli ve basit RTLS.',
-    inLead: 'OPUS-Indoor; depolarda, hastanelerde, otellerde ve ofislerde personel ve ekipman takibi için BLE RSSI konumlandırmayı IMU ölü hesabıyla birleştirir. Type-F, erken uyarı ve tahliye için mobil hava kalitesi ölçümü ekler.',
-    inBtn: 'OPUS-Indoor’u keşfedin', inAlt: 'OPUSLocatorSoftware ile depoda personel takibi yapan OPUS-Indoor RTLS sistemi',
-    swEyebrow: 'Yazılım', swLead: 'Tüm OPUS cihazlarını tek bir masaüstü uygulamasından yapılandırın, kalibre edin, grafiğe dökün ve kaydedin — yeni özellikler geldikçe firmware’i güncelleyin.',
+    whyEyebrow: 'Neden OPUS', whyH: "Verimli ve Hassas", whyAlt: "OPUS ürün slaytı",
+    why: [["Tasarımdan düşük SWaP", "Her OPUS cihazı verimlilik için tasarlanır. 10 × 10 mm SMD parçadan 31 × 31 mm dayanıklı üniteye kadar tüm cihazlar, maksimum performans için boyut, ağırlık ve güç açısından optimize edilir."], ["Her cihaza ayrı özen", "Her OPUS cihazı tek tek kalibre ve test edilir."], ["Özgün sensör füzyonu", "Kendi geliştirdiğimiz EKF motoru, coning & sculling integralleri (Δθ, ΔV) ve ayarlanabilir IIR / Butterworth filtre zincirleri."], ["En kolay arayüz", "Olabildiğince kolay firmware arayüzü. Yapılandırmanın çoğunu $SET / $GET komutları halleder. $GO yazın, veri akışı başlasın."]],
+    swEyebrow: 'Yazılım', swLead: "Tüm OPUS cihazlarını tek bir masaüstü uygulamasından yapılandırın, kalibre edin, grafiğe dökün ve kaydedin.",
     swAlt: 'Dizüstü bilgisayarda canlı yönelim ve ölçüm grafiklerini gösteren OPUS Device Manager yazılımı',
   },
   de: {
     title: 'OPUS Embedded | IMU-, AHRS- & GNSS-INS-Navigationssensoren',
     desc: 'IMU-, AHRS-, VRU- und GNSS-INS-Module mit minimalem SWaP-C und bis zu 1 kHz — SMD ab 10 × 10 mm und robuste 30 × 30 mm Geräte für UAVs, Robotik und Lenksysteme. Entwickelt und kalibriert in Ankara, Türkei.',
     eyebrow: 'Inertialsensorik &amp; Navigation',
-    h1a: 'Bewegung,', h1b: 'meisterhaft gemessen.',
-    lead: 'Miniatur-IMU-, AHRS- und GNSS-INS-Lösungen, die bis zu <strong>1 kHz</strong> kalibrierte Daten bei nur <strong>50 mW</strong> liefern. In Ankara entwickelt – als eingebettetes Kunstwerk.',
+    h1a: "Bewegung,", h1b: "präzise gemessen.",
+    lead: "Low-SWaP-IMU-, AHRS- und GNSS/INS-Lösungen liefern bis zu <strong>1 kHz</strong> kalibrierte Messdaten und <strong>500 Hz</strong> integrierte Position. Entwickelt in Ankara.",
     explore: 'Produkte entdecken', talk: 'Mit einem Ingenieur sprechen', highlights: 'Highlights',
-    chips: ['°/s Gyro-Messbereich', '°/h Bias-Stabilität', 'mm SMD-Footprint'],
-    heroAlt: 'OPUS-Inertial-R-L Miniatur-IMU im robusten Gehäuse mit X-, Y-, Z-Sensorachsen',
+    chips: ["°/s Gyro-Messbereich", "mm Gehäuse"],
+    heroAlt: "Robustes GNSS/INS OPUS-Inertial-G mit X-, Y-, Z-Sensorachsen",
     famEyebrow: 'Produktfamilien', famH: 'Ein Sensorkern.<br />Drei Wege der Integration.', compare: 'Alle Produkte vergleichen', discover: 'Entdecken:',
-    rlEyebrow: 'Neu · Type-R Lite', rlH: 'OPUS-Inertial-R-L.<br /><span class="text-metal">Die kleinste robuste Plug-&amp;-Play-IMU.</span>',
-    rlLead: 'Industriestandard RS422 in einem eloxierten Aluminiumgehäuse mit 30 × 30 × 10 mm. Wettbewerbsfähige Kosten ohne Abstriche bei der Messleistung – mit einem ±4000 °/s Gyroskop für anspruchsvolle Drehbewegungen.',
-    k: ['Gyro-Bias-Stabilität', 'Ausgaberate', 'Typisch bei 5 V', 'Gesamtgewicht'],
-    rlBtn: 'R-L im Detail', datasheet: 'Datenblatt (PDF)', rlAlt: 'Robuste IMU OPUS-Inertial-R-L, Draufsicht mit X- / Y- / Z-Sensorachsen',
+    gEyebrow: "Neu · Type-G", gH: "OPUS-Inertial-G.<br /><span class=\"text-metal\">Low-SWaP-GNSS/INS in einem robusten Gerät.</span>",
+    gLead: "Integriertes GNSS, rauscharmes Gyroskop, Beschleunigungssensor, Magnetometer und Barometer – von unserem eigenen INS-Filter zu einer integrierten 250-Hz-Position fusioniert. MAVLink-kompatibel, 4,5 – 30 V Eingang.",
+    k: ["Integrierte Position", "Lageausgabe", "Typisch bei 5 V", "Gesamtgewicht"],
+    gBtn: "Type-G im Detail", datasheet: "Produktdatenblatt (PDF)", gAlt: "Robustes GNSS/INS OPUS-Inertial-G im Aluminiumgehäuse mit MMCX-Antennenanschluss",
     goEyebrow: 'Developer Experience', goH1: 'Tippen Sie', goH2: '– und es geht los.',
-    goLead: 'Jedes OPUS-Gerät spricht einen menschenlesbaren Befehlssatz über eine einfache serielle Schnittstelle. Filter, Messbereiche und Ausgaberate per <code class="mono">$SET</code> / <code class="mono">$GET</code> konfigurieren, dann binäre High-Speed- oder ASCII-Low-Speed-Pakete streamen – ohne Treiber, ohne SDK-Lock-in.',
-    goList: ['Standardmäßig 921600 Baud 8N1, USB / UART / RS422', 'IMU-, Δθ- (ΔQ) und ΔV-Pakete, wählbar von 1 Hz bis 1 kHz', 'Einstellbare IIR-Filter 2. Ordnung und Butterworth-Filter 2.–4. Ordnung', 'Kostenlose Software OPUS Device Manager für Logging und Plotten'],
+    goLead: "Jedes OPUS-Gerät kommuniziert über die serielle Schnittstelle mit einem menschenlesbaren Befehlssatz. Filterung, Messbereiche und Ausgaberaten lassen sich mit <code class=\"mono\">$SET</code> / <code class=\"mono\">$GET</code>-Befehlen setzen und auslesen. Der Datenstrom kann je nach Teilenummer ASCII, binär oder MAVLink sein. Zusätzliche Treiber sind nicht nötig.",
+    goList: ["Standardmäßig 921600 Baud 8N1. USB oder UART.", "Type-P-Geräte mit Industriestandard-Schnittstellen: I²C / SPI / UART", "IMU-, Δθ-, ΔV-, Euler-Winkel- oder Quaternion-Pakete, wählbar von 1 Hz bis 1 kHz", "Integrierte Positionspakete, wählbar von 1 Hz bis 500 Hz", "Optionale Software OPUSDeviceManager für Konfiguration, Plots und Logging"],
     termAria: 'Beispiel einer seriellen Sitzung: Gerät konfigurieren, $GO senden und IMU-Daten empfangen',
-    appsEyebrow: 'Anwendungen', appsH: 'Für Plattformen, die sich keine Drift leisten können.', appsLead: 'Von Mikrodrohnen bis zu Lenksystemen: OPUS-Sensoren liefern präzise Lage- und Bewegungsdaten im kleinstmöglichen Bauraum.',
+    appsEyebrow: 'Anwendungen', appsH: "Für Plattformen, die Präzision und Robustheit brauchen.", appsLead: "Von Mikrodrohnen bis zu Lenksystemen: OPUS-Sensoren liefern präzise Lage- und Bewegungsdaten im kleinstmöglichen Bauraum.",
     apps: [
       ['UAV / USV / UGV', 'Lagebestimmung und Navigation für unbemannte Luft-, Wasser- und Landfahrzeuge.'],
-      ['Robotik', 'Bewegungsdaten mit hoher Rate und geringer Latenz für AMRs, Manipulatoren und Laufroboter.'],
+      ['Robotik', 'Bewegungsdaten mit hoher Rate und geringer Latenz für AMRs.'],
       ['Lenksysteme', 'Gyroskope mit bis zu ±4000 °/s für hochdynamische Lenkung und Zielerfassung.'],
-      ['Navigation ohne GPS', 'Koppelnavigation und INS-Filterung zur Überbrückung von GNSS-Ausfällen und Spoofing.'],
+      ['Navigation ohne GPS', 'INS-Filterung und Koppelnavigation halten Positions- und Geschwindigkeitsausgabe bei GNSS-Ausfällen aufrecht.'],
       ['Gimbal & Pan-Tilt', 'Stabilisierung und Zielausrichtung mit 1 kHz Lageausgabe.'],
       ['Batteriebetriebene Geräte', 'Handgeräte und Wearables mit nur 50 mW Leistungsaufnahme.'],
     ],
-    whyEyebrow: 'Warum OPUS', whyH: 'Kleine Bauteile.<br />Keine kleinen Kompromisse.', whyAlt: 'Nutzen mit OPUS-Inertial-P20 SMD-IMU-Modulen in der Hand',
-    why: [
-      ['Minimaler SWaP-C ab Werk', 'Vom 10 × 10 mm SMD-Bauteil bis zum robusten 13-g-Gehäuse – minimale Größe, Gewicht, Leistung und Kosten bei maximaler Performance.'],
-      ['Einzeln kalibriert', 'Jedes Gerät wird von OPUS im Werk kalibriert und über den gesamten Arbeitsbereich temperaturkompensiert.'],
-      ['Eigene Sensorfusion', 'Hauseigene EKF-Engine, Coning- & Sculling-Integrale (Δθ, ΔV) und einstellbare IIR- / Butterworth-Filterketten.'],
-      ['Die einfachste Schnittstelle', 'Klartext-Befehle $SET / $GET. $GO eingeben und die Daten fließen – für den Einstieg ist kein SDK nötig.'],
-    ],
-    inEyebrow: 'Indoor-Ortung &amp; Sensorik', inH: 'RTLS – präzise, bezahlbar und einfach.',
-    inLead: 'OPUS-Indoor kombiniert BLE-RSSI-Ortung mit IMU-Koppelnavigation, um Personen und Geräte in Lagern, Kliniken, Hotels und Büros zu orten. Type-F misst zusätzlich mobil die Luftqualität für Frühwarnung und Evakuierung.',
-    inBtn: 'OPUS-Indoor entdecken', inAlt: 'OPUS-Indoor-RTLS verfolgt Personal in einem Lager, dargestellt in der OPUSLocatorSoftware',
-    swEyebrow: 'Software', swLead: 'Alle OPUS-Geräte aus einer Desktop-Anwendung konfigurieren, kalibrieren, plotten und aufzeichnen – und die Firmware aktualisieren, sobald neue Funktionen erscheinen.',
+    whyEyebrow: 'Warum OPUS', whyH: "Effizient und präzise", whyAlt: "OPUS-Produkt-Slideshow",
+    why: [["Low SWaP by Design", "Jedes OPUS-Gerät ist auf Effizienz ausgelegt. Vom 10 × 10 mm SMD-Bauteil bis zum robusten 31 × 31 mm Gerät sind alle Produkte bei Größe, Gewicht und Leistung für maximale Performance optimiert."], ["Einzeln behandelt", "Jedes OPUS-Gerät wird einzeln kalibriert und getestet."], ["Eigene Sensorfusion", "Hauseigene EKF-Engine, Coning- & Sculling-Integrale (Δθ, ΔV) und einstellbare IIR- / Butterworth-Filterketten."], ["Die einfachste Schnittstelle", "So einfach wie möglich: $SET- / $GET-Befehle decken den Großteil der Konfiguration ab. $GO eingeben und der Datenstrom startet."]],
+    swEyebrow: 'Software', swLead: "Alle OPUS-Geräte aus einer Desktop-Anwendung konfigurieren, kalibrieren, plotten und aufzeichnen.",
     swAlt: 'OPUS Device Manager auf einem Laptop mit Live-Lage- und Messgraphen',
   },
 };
 const t = T[lang];
 const appIcons = ['drone', 'robot', 'target', 'satellite', 'gimbal', 'battery'];
+const slides = [
+  { image: p20Panel, alt: 'OPUS-Inertial-P20', caption: 'OPUS-Inertial-P20 · 10 × 10 × 1.6 mm · ≈ 2 g, 50 mW' },
+  { image: p28ehKit, alt: 'OPUS-Inertial-P28-EH', caption: 'OPUS-Inertial-P28-EH · 12 × 12 × 1.6 mm · Low Bias/Noise, 80 mW' },
+  { image: rlBlack, alt: 'OPUS-Inertial-R-L', caption: 'OPUS-Inertial-R-L · 30 × 30 × 10 mm · Cost-Efficient IMU, 220 mW' },
+  { image: gModule, alt: 'OPUS-Inertial-G', caption: 'OPUS-Inertial-G · 31 × 31 × 10 mm · Low SWaP GNSS/INS, 250 mW' },
+  { image: indoorSystem, alt: 'OPUS-Indoor', caption: 'OPUS-Indoor · Low cost and low SWaP RTLS [prototype]', full: true },
+];
 const whyIcons = ['cube', 'gauge', 'layers', 'terminal'];
 ---
 <Base title={t.title} description={t.desc}>
@@ -158,8 +143,7 @@ const whyIcons = ['cube', 'gauge', 'layers', 'terminal'];
         </div>
         <ul class="hero__chips" aria-label={t.highlights}>
           <li><span class="mono">±4000</span> {t.chips[0]}</li>
-          <li><span class="mono">3</span> {t.chips[1]}</li>
-          <li><span class="mono">10×10</span> {t.chips[2]}</li>
+          <li><span class="mono">31 × 31 × 10</span> {t.chips[1]}</li>
         </ul>
       </div>
 
@@ -179,9 +163,9 @@ const whyIcons = ['cube', 'gauge', 'layers', 'terminal'];
             <line x1="300" y1="300" x2="140" y2="500" stroke="#7aa2ff" /><text x="70" y="528" fill="#7aa2ff">+Z  YAW</text>
           </g>
         </svg>
-        <Image src={rlBlack} alt={t.heroAlt} class="hero__product" widths={[400, 600, 900]} sizes="(max-width: 900px) 80vw, 560px" loading="eager" fetchpriority="high" />
+        <Image src={gModule} alt={t.heroAlt} class="hero__product" widths={[400, 600, 900]} sizes="(max-width: 900px) 80vw, 560px" loading="eager" fetchpriority="high" />
         <div class="hero__readout mono" data-readout aria-hidden="true">
-          <span>ROLL <b data-r>+00.00°</b></span><span>PITCH <b data-p>+00.00°</b></span><span>ODR <b>1000 Hz</b></span>
+          <span>ROLL / PITCH: <b data-r>+0.00°</b> / <b data-p>+0.00°</b></span><span>LAT / LON: <b>39.9964°</b> / <b>32.7523°</b></span><span>ODR: <b>250 Hz</b></span>
         </div>
       </div>
     </div>
@@ -224,27 +208,27 @@ const whyIcons = ['cube', 'gauge', 'layers', 'terminal'];
     </div>
   </section>
 
-  <!-- ============ FEATURED: R-L ============ -->
-  <section class="section section--dark feature" aria-labelledby="rl-h">
+  <!-- ============ FEATURED: TYPE-G ============ -->
+  <section class="section section--dark feature" aria-labelledby="g-h">
     <div class="bg-grid"></div>
     <div class="container split">
       <div class="stack" style="--stack:1.25rem" data-reveal>
-        <p class="eyebrow">{t.rlEyebrow}</p>
-        <h2 id="rl-h" class="h1" set:html={t.rlH} />
-        <p class="lead">{t.rlLead}</p>
+        <p class="eyebrow">{t.gEyebrow}</p>
+        <h2 id="g-h" class="h1" set:html={t.gH} />
+        <p class="lead">{t.gLead}</p>
         <div class="kpis kpis--dark">
-          <div class="kpi"><div class="kpi__v">3<small>°/h</small></div><div class="kpi__l">{t.k[0]}</div></div>
-          <div class="kpi"><div class="kpi__v">1<small>kHz</small></div><div class="kpi__l">{t.k[1]}</div></div>
-          <div class="kpi"><div class="kpi__v">220<small>mW</small></div><div class="kpi__l">{t.k[2]}</div></div>
-          <div class="kpi"><div class="kpi__v">13<small>g</small></div><div class="kpi__l">{t.k[3]}</div></div>
+          <div class="kpi"><div class="kpi__v">250<small>Hz</small></div><div class="kpi__l">{t.k[0]}</div></div>
+          <div class="kpi"><div class="kpi__v">500<small>Hz</small></div><div class="kpi__l">{t.k[1]}</div></div>
+          <div class="kpi"><div class="kpi__v">250<small>mW</small></div><div class="kpi__l">{t.k[2]}</div></div>
+          <div class="kpi"><div class="kpi__v">17<small>g</small></div><div class="kpi__l">{t.k[3]}</div></div>
         </div>
         <div class="btn-row">
-          <a href={l("/inertial-sensing/type-r/opus-inertial-r-l")} class="btn btn--light">{t.rlBtn} <Icon name="arrow" /></a>
-          <a href="/docs/EN_PS_OPUS-Inertial-R-L_REV1.0.1.pdf" class="btn btn--ghost-dark" target="_blank" rel="noopener"><Icon name="download" /> {t.datasheet}</a>
+          <a href={l("/inertial-sensing/type-g")} class="btn btn--light">{t.gBtn} <Icon name="arrow" /></a>
+          <a href="/docs/EN_PS_OPUS-Inertial-G_REV2.2.pdf" class="btn btn--ghost-dark" target="_blank" rel="noopener"><Icon name="download" /> {t.datasheet}</a>
         </div>
       </div>
       <div class="feature__visual" data-reveal style="--d:.1s">
-        <Image src={rlTop} alt={t.rlAlt} widths={[320, 500]} sizes="(max-width: 900px) 70vw, 440px" />
+        <Image src={gModule} alt={t.gAlt} widths={[320, 500]} sizes="(max-width: 900px) 70vw, 440px" />
       </div>
     </div>
   </section>
@@ -297,10 +281,7 @@ const whyIcons = ['cube', 'gauge', 'layers', 'terminal'];
   <!-- ============ WHY OPUS ============ -->
   <section class="section" aria-labelledby="why-h">
     <div class="container split">
-      <div class="why__visual" data-reveal>
-        <Image src={p20Panel} alt={t.whyAlt} widths={[360, 560, 800]} sizes="(max-width: 900px) 90vw, 520px" />
-        <div class="why__tag mono">OPUS-Inertial-P20 · 10 × 10 × 1.6 mm · ≈2 g</div>
-      </div>
+      <div data-reveal><Slideshow slides={slides} label={t.whyAlt} /></div>
       <div class="stack" style="--stack:1.5rem">
         <p class="eyebrow">{t.whyEyebrow}</p>
         <h2 id="why-h" class="h1" set:html={t.whyH} />
@@ -316,23 +297,6 @@ const whyIcons = ['cube', 'gauge', 'layers', 'terminal'];
     </div>
   </section>
 
-  <!-- ============ INDOOR ============ -->
-  <section class="section section--tight">
-    <div class="container">
-      <a href={l("/indoor-positioning")} class="indoor card card--dark" data-reveal>
-        <div class="indoor__copy">
-          <p class="eyebrow" set:html={t.inEyebrow} />
-          <h2 class="h1">{t.inH}</h2>
-          <p class="lead">{t.inLead}</p>
-          <span class="link-arrow">{t.inBtn} <Icon name="arrow" /></span>
-        </div>
-        <div class="indoor__img">
-          <Image src={indoorScene} alt={t.inAlt} widths={[480, 720, 1000]} sizes="(max-width: 900px) 90vw, 560px" />
-        </div>
-      </a>
-    </div>
-  </section>
-
   <!-- ============ SOFTWARE ============ -->
   <section class="section section--tight" aria-labelledby="sw-h">
     <div class="container">
@@ -342,7 +306,7 @@ const whyIcons = ['cube', 'gauge', 'layers', 'terminal'];
         <p class="lead">{t.swLead}</p>
       </div>
       <div class="sw" data-reveal>
-        <Image src={deviceManager} alt={t.swAlt} widths={[640, 1000, 1400, 1800]} sizes="(max-width: 1240px) 94vw, 1100px" />
+        <Image src={deviceManager} alt={t.swAlt} widths={[640, 1000, 1400, 1800]} sizes="(max-width: 1240px) 94vw, 740px" />
       </div>
     </div>
   </section>
@@ -370,7 +334,8 @@ const whyIcons = ['cube', 'gauge', 'layers', 'terminal'];
   .axes { opacity: 0.65; }
   .hero__product { position: relative; z-index: 2; width: 68%; filter: drop-shadow(0 50px 60px rgba(0,0,0,0.75)); animation: float 7s var(--ease) infinite alternate; }
   @keyframes float { from { transform: translateY(-8px) rotate(-1deg); } to { transform: translateY(10px) rotate(1deg); } }
-  .hero__readout { position: absolute; z-index: 3; bottom: 6%; right: 0; display: flex; gap: 1rem; font-size: 0.72rem; color: var(--on-dark-3); padding: 0.6rem 0.9rem; border-radius: 10px; background: rgba(13,16,22,0.7); border: 1px solid var(--line-dark-2); backdrop-filter: blur(10px); }
+  .hero__readout { position: absolute; z-index: 3; bottom: 4%; left: 50%; transform: translateX(-50%); width: max-content; max-width: 100%; display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; font-size: 0.7rem; color: var(--on-dark-3); padding: 0.6rem 0.9rem; border-radius: 10px; background: rgba(13,16,22,0.7); border: 1px solid var(--line-dark-2); backdrop-filter: blur(10px); }
+  .hero__readout span { white-space: nowrap; }
   .hero__readout b { color: var(--signal); font-weight: 500; }
   .hero__stats { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: clamp(2.5rem, 2rem + 3vw, 5rem); border-top: 1px solid var(--line-dark); }
   .hero__stats > div { padding: 1.75rem 1.25rem 2.25rem 0; display: flex; flex-direction: column-reverse; gap: 0.3rem; }
@@ -414,25 +379,13 @@ const whyIcons = ['cube', 'gauge', 'layers', 'terminal'];
   .term__body :global(.d) { color: #8b93a5; }
 
   /* WHY */
-  .why__visual { position: relative; border-radius: var(--radius-lg); overflow: hidden; background: radial-gradient(70% 70% at 50% 40%, #fff, #e9ecf1); aspect-ratio: 1; display: grid; place-items: center; }
-  .why__visual :global(img) { width: 80%; }
-  .why__tag { position: absolute; left: 1rem; bottom: 1rem; font-size: 0.72rem; padding: 0.4rem 0.7rem; border-radius: 8px; background: rgba(255,255,255,0.85); border: 1px solid var(--line); backdrop-filter: blur(6px); }
   .why__list { display: grid; gap: 1.5rem; margin-top: 0.5rem; }
   .why__item { display: grid; grid-template-columns: auto 1fr; gap: 1.1rem; }
   .why__item .icon-box { margin: 0; }
   .why__item p { color: var(--text-2); margin-top: 0.35rem; font-size: 0.95rem; }
 
-  /* INDOOR */
-  .indoor { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; padding: clamp(1.5rem, 1rem + 2.5vw, 3.5rem); overflow: hidden;
-    background: radial-gradient(70% 120% at 0% 100%, rgba(53,224,161,0.12), transparent 60%), var(--ink-2); }
-  .indoor__copy { display: grid; gap: 1.2rem; }
-  .indoor__img { border-radius: var(--radius); overflow: hidden; }
-  .indoor__img :global(img) { width: 100%; transition: transform .8s var(--ease); }
-  .indoor:hover .indoor__img :global(img) { transform: scale(1.03); }
-  @media (max-width: 900px) { .indoor { grid-template-columns: 1fr; } }
-
   /* SOFTWARE */
-  .sw { border-radius: var(--radius-lg); background: linear-gradient(180deg, var(--paper-2), #fff); padding: clamp(1rem, 0.5rem + 3vw, 3.5rem) clamp(1rem, 0.5rem + 4vw, 5rem) 0; border: 1px solid var(--line); overflow: hidden; }
+  .sw { border-radius: var(--radius-lg); background: linear-gradient(180deg, var(--paper-2), #fff); padding: clamp(1rem, 0.5rem + 3vw, 3.5rem) clamp(1rem, 0.5rem + 4vw, 5rem) 0; border: 1px solid var(--line); overflow: hidden; max-width: 820px; margin-inline: auto; }
   .sw :global(img) { width: 100%; }
 </style>
 

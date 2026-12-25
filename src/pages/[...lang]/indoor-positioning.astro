@@ -15,32 +15,23 @@ const lang = getLang(Astro.url);
 const l = useL(lang);
 const u = ui(lang);
 
-const hIcons = ['target', 'bolt', 'hand', 'layers', 'battery', 'thermo'];
 const uIcons = ['factory', 'warehouse', 'hospital', 'building', 'users'];
-const pIcons = ['signal', 'thermo', 'layers'];
 
 const T = {
   en: {
     title: 'Indoor Positioning & RTLS — OPUS-Indoor',
     desc: 'OPUS-Indoor RTLS: BLE RSSI positioning fused with IMU dead reckoning for low-cost indoor tracking. Type-E, Type-F with air-quality sensing and early warning, plus OPUSLocatorSoftware.',
-    eyebrow: 'Indoor positioning & sensing', h1: 'Know where everything is.<br /><em>Indoors.</em>',
+    eyebrow: "Indoor positioning & sensing · Prototype", h1: 'Know where everything is.<br /><em>Indoors.</em>',
     lead: 'OPUS-Indoor is a cost-efficient RTLS. Each tag fuses BLE RSSI positioning with IMU-based dead reckoning, so you get usable accuracy without an expensive anchor grid. Type-F adds mobile air-quality sensing for early-warning and evacuation use.',
+    proto: "OPUS-Indoor is currently a prototype product group. Specifications may change; contact us for availability and pilot projects.",
     info: 'Request information', meet: 'Request a meeting',
     sceneAlt: 'OPUS-Indoor tags tracking workers in a warehouse, visualised in OPUSLocatorSoftware',
     sEyebrow: 'System', sH: 'Tags, anchors and software — working as one.',
     sLead: 'Type-E and Type-F tags send BLE RSSI and inertial data through gateways to OPUSLocatorSoftware, which turns them into live positions, air-quality readings and location-based alerts.',
     sList: ['Significant location-based metrics', 'Highly adaptable to application needs', 'Environmental features and warning options', 'Increase facility productivity'],
-    hEyebrow: 'Highlights', hH: 'Accurate. Affordable. Simple. Scalable.',
-    highlights: [['Accurate', 'BLE RSSI ranging, corrected by IMU dead reckoning between updates.'], ['Affordable', 'Low-SWaP-C tags and infrastructure keep deployment costs down.'], ['Simple', 'User-friendly OPUSLocatorSoftware — adaptable to your workflow.'], ['Scalable', 'Grows with your facility and tracking needs.'], ['Long battery life', 'Low-power tags designed for long battery life.'], ['Environmental sensing', 'Type-F measures indoor air quality as it moves through the building.']],
     sysAlt: 'OPUS-Indoor system example: remote / inertial based smart locating sensors connected to the OPUS Locator Software',
     wEyebrow: 'Where it fits', wH: 'Made for people, assets and vehicles.',
     uses: [['Industrial facilities', 'Equipment, personnel and air quality'], ['Logistics & warehouses', 'Asset and vehicle tracking'], ['Hospitals', 'Staff, patients and medical equipment'], ['Hotels', 'Staff safety and asset location'], ['Medium / large offices', 'Occupancy and indoor air quality']],
-    pEyebrow: 'Solutions', pH: 'Two sensor types, one software.', pLead: 'Both tag types use the same positioning method: BLE RSSI ranging corrected by IMU-based dead reckoning. That pairing is what keeps hardware cheap without giving up accuracy.',
-    prods: [
-      ['OPUS-Indoor Type-E', 'Cost-efficient RTLS', 'Sensors combine BLE RSSI-based positioning with IMU-based dead reckoning to reach better performance at low cost.', ['Low cost, good performance', 'Low power', 'Easy installation']],
-      ['OPUS-Indoor Type-F', 'Cost-efficient indoor sensing', 'The same positioning technique plus mobile indoor air-quality measurement. Upcoming software releases add early-warning and evacuation alarms for specific locations.', ['Low cost, good performance', 'Low power, easy installation', 'Real-time, location-based early warning & evacuation']],
-      ['OPUSLocatorSoftware', 'Scalable RTLS software', 'An easy-to-use prototype software for real-time tracking of equipment together with air-quality levels.', ['Sensor configuration', 'Gateway configuration', 'Live measurement & position update']],
-    ],
     ovBtn: 'Indoor Positioning overview (PDF)',
     ctaT: 'Plan your RTLS deployment.', ctaX: 'Share your floor plan and tracking goals — we’ll propose an OPUS-Indoor configuration and pilot.',
     schema: 'Cost-efficient real-time locating system combining BLE RSSI positioning with IMU-based dead reckoning. Type-E for tracking, Type-F with mobile indoor air-quality measurement, managed in OPUSLocatorSoftware.',
@@ -48,24 +39,17 @@ const T = {
   tr: {
     title: 'İç Mekân Konumlandırma & RTLS — OPUS-Indoor',
     desc: 'OPUS-Indoor RTLS: düşük maliyetli iç mekân takibi için BLE RSSI konumlandırma ve IMU ölü hesap füzyonu. Type-E, hava kalitesi ölçen ve erken uyarı veren Type-F ve OPUSLocatorSoftware.',
-    eyebrow: 'İç mekân konumlandırma & algılama', h1: 'Her şeyin nerede olduğunu bilin.<br /><em>İç mekânda.</em>',
+    eyebrow: "İç mekân konumlandırma & algılama · Prototip", h1: 'Her şeyin nerede olduğunu bilin.<br /><em>İç mekânda.</em>',
     lead: 'OPUS-Indoor uygun maliyetli bir RTLS’dir. Her etiket BLE RSSI konumlandırmayı IMU tabanlı ölü hesapla birleştirir; böylece pahalı bir çapa ağı kurmadan kullanılabilir doğruluk elde edersiniz. Type-F, erken uyarı ve tahliye senaryoları için mobil hava kalitesi ölçümü ekler.',
+    proto: "OPUS-Indoor şu anda prototip aşamasında bir ürün grubudur. Teknik özellikler değişebilir; bulunabilirlik ve pilot projeler için bize ulaşın.",
     info: 'Bilgi isteyin', meet: 'Toplantı talep edin',
     sceneAlt: 'Depoda çalışanları takip eden ve OPUS Locator Software’de görselleştirilen OPUS-Indoor etiketleri',
     sEyebrow: 'Sistem', sH: 'Etiketler, çapalar ve yazılım — tek bir bütün.',
     sLead: 'Type-E ve Type-F etiketleri BLE RSSI ve ataletsel verileri gateway’ler üzerinden OPUSLocatorSoftware’e gönderir; yazılım bunları canlı konuma, hava kalitesi değerlerine ve konum tabanlı uyarılara dönüştürür.',
     sList: ['Anlamlı konum tabanlı metrikler', 'Uygulama ihtiyaçlarına yüksek uyarlanabilirlik', 'Çevresel özellikler ve uyarı seçenekleri', 'Tesis verimliliğinde artış'],
-    hEyebrow: 'Öne çıkanlar', hH: 'Doğru. Uygun maliyetli. Basit. Ölçeklenebilir.',
-    highlights: [['Doğru', 'BLE RSSI mesafe ölçümü, güncellemeler arasında IMU ölü hesabıyla düzeltilir.'], ['Uygun maliyetli', 'Düşük SWaP-C’li etiketler ve altyapı kurulum maliyetini düşük tutar.'], ['Basit', 'Kullanıcı dostu OPUSLocatorSoftware — iş akışınıza uyarlanabilir.'], ['Ölçeklenebilir', 'Tesisiniz ve takip ihtiyaçlarınızla birlikte büyür.'], ['Uzun pil ömrü', 'Uzun pil ömrü için tasarlanmış düşük güçlü etiketler.'], ['Çevresel algılama', 'Type-F bina içinde dolaşırken iç mekân hava kalitesini ölçer.']],
     sysAlt: 'OPUS-Indoor sistem örneği: OPUS Locator Software’e bağlı uzaktan / ataletsel tabanlı akıllı konum sensörleri',
     wEyebrow: 'Kullanım alanları', wH: 'İnsanlar, varlıklar ve araçlar için.',
     uses: [['Endüstriyel tesisler', 'Ekipman, personel ve hava kalitesi'], ['Lojistik & depolar', 'Varlık ve araç takibi'], ['Hastaneler', 'Personel, hasta ve tıbbi ekipman'], ['Oteller', 'Personel güvenliği ve varlık konumu'], ['Orta / büyük ofisler', 'Doluluk ve iç mekân hava kalitesi']],
-    pEyebrow: 'Çözümler', pH: 'İki sensör tipi, tek yazılım.', pLead: 'İki etiket tipi de aynı konumlandırma yöntemini kullanır: IMU tabanlı ölü hesapla (dead reckoning) düzeltilen BLE RSSI mesafe ölçümü. Donanımı ucuz tutup doğruluktan ödün vermemeyi sağlayan da bu eşleşmedir.',
-    prods: [
-      ['OPUS-Indoor Type-E', 'Uygun maliyetli RTLS', 'Sensörler, düşük maliyetle daha iyi performans için BLE RSSI tabanlı konumlandırmayı IMU tabanlı ölü hesapla birleştirir.', ['Düşük maliyet, iyi performans', 'Düşük güç', 'Kolay kurulum']],
-      ['OPUS-Indoor Type-F', 'Uygun maliyetli iç mekân algılama', 'Aynı konumlandırma tekniğine ek olarak mobil iç mekân hava kalitesi ölçümü. Sonraki yazılım sürümleri belirli konumlar için erken uyarı ve tahliye alarmları ekleyecek.', ['Düşük maliyet, iyi performans', 'Düşük güç, kolay kurulum', 'Gerçek zamanlı, konum tabanlı erken uyarı ve tahliye']],
-      ['OPUSLocatorSoftware', 'Ölçeklenebilir RTLS yazılımı', 'Ekipmanın hava kalitesi seviyeleriyle birlikte gerçek zamanlı takibini sağlayan, kullanımı kolay prototip yazılım.', ['Sensör yapılandırma', 'Gateway yapılandırma', 'Canlı ölçüm ve konum güncelleme']],
-    ],
     ovBtn: 'İç Mekân Konumlandırma genel bakış (PDF)',
     ctaT: 'RTLS kurulumunuzu planlayın.', ctaX: 'Kat planınızı ve takip hedeflerinizi paylaşın — size bir OPUS-Indoor yapılandırması ve pilot uygulama önerelim.',
     schema: 'BLE RSSI konumlandırmayı IMU tabanlı ölü hesapla birleştiren uygun maliyetli gerçek zamanlı konum belirleme sistemi. Takip için Type-E, mobil iç mekân hava kalitesi ölçümlü Type-F; yönetim OPUSLocatorSoftware ile.',
@@ -73,24 +57,17 @@ const T = {
   de: {
     title: 'Indoor-Ortung & RTLS — OPUS-Indoor',
     desc: 'OPUS-Indoor RTLS: BLE-RSSI-Ortung kombiniert mit IMU-Koppelnavigation für günstiges Indoor-Tracking. Type-E, Type-F mit Luftqualitätsmessung und Frühwarnung, dazu OPUSLocatorSoftware.',
-    eyebrow: 'Indoor-Ortung & Sensorik', h1: 'Wissen, wo alles ist.<br /><em>Auch drinnen.</em>',
+    eyebrow: "Indoor-Ortung & Sensorik · Prototyp", h1: 'Wissen, wo alles ist.<br /><em>Auch drinnen.</em>',
     lead: 'OPUS-Indoor ist ein kosteneffizientes RTLS. Jeder Tag kombiniert BLE-RSSI-Ortung mit IMU-basierter Koppelnavigation – brauchbare Genauigkeit ohne teures Ankernetz. Type-F misst zusätzlich mobil die Luftqualität für Frühwarn- und Evakuierungsszenarien.',
+    proto: "OPUS-Indoor ist derzeit eine Prototyp-Produktgruppe. Technische Daten können sich ändern; für Verfügbarkeit und Pilotprojekte kontaktieren Sie uns.",
     info: 'Informationen anfordern', meet: 'Termin anfragen',
     sceneAlt: 'OPUS-Indoor-Tags orten Mitarbeitende in einem Lager, visualisiert in der OPUS Locator Software',
     sEyebrow: 'System', sH: 'Tags, Anker und Software – perfekt abgestimmt.',
     sLead: 'Type-E- und Type-F-Tags senden BLE-RSSI- und Inertialdaten über Gateways an die OPUSLocatorSoftware, die daraus Live-Positionen, Luftqualitätswerte und standortbezogene Alarme macht.',
     sList: ['Aussagekräftige standortbezogene Kennzahlen', 'Hohe Anpassbarkeit an Ihre Anwendung', 'Umweltfunktionen und Warnoptionen', 'Höhere Produktivität im Betrieb'],
-    hEyebrow: 'Highlights', hH: 'Präzise. Erschwinglich. Einfach. Skalierbar.',
-    highlights: [['Präzise', 'BLE-RSSI-Entfernungen, zwischen den Updates per IMU-Koppelnavigation korrigiert.'], ['Erschwinglich', 'Low-SWaP-C-Tags und -Infrastruktur halten die Einführungskosten niedrig.'], ['Einfach', 'Benutzerfreundliche OPUSLocatorSoftware – anpassbar an Ihre Abläufe.'], ['Skalierbar', 'Wächst mit Ihrem Standort und Ihren Ortungsanforderungen.'], ['Lange Akkulaufzeit', 'Stromsparende Tags für lange Batterielaufzeit.'], ['Umweltsensorik', 'Type-F misst die Innenraumluftqualität, während er sich durchs Gebäude bewegt.']],
     sysAlt: 'OPUS-Indoor-Systembeispiel: funk- / inertialbasierte Ortungssensoren, verbunden mit der OPUS Locator Software',
     wEyebrow: 'Einsatzbereiche', wH: 'Für Personen, Assets und Fahrzeuge.',
     uses: [['Industrieanlagen', 'Geräte, Personal und Luftqualität'], ['Logistik & Lager', 'Asset- und Fahrzeugortung'], ['Krankenhäuser', 'Personal, Patienten und Medizingeräte'], ['Hotels', 'Mitarbeitersicherheit und Asset-Ortung'], ['Mittlere / große Büros', 'Belegung und Innenraumluftqualität']],
-    pEyebrow: 'Lösungen', pH: 'Zwei Sensortypen, eine Software.', pLead: 'Beide Tag-Typen nutzen dieselbe Ortungsmethode: BLE-RSSI-Entfernungsschätzung, korrigiert durch IMU-basierte Koppelnavigation (Dead Reckoning). Genau diese Kombination hält die Hardware günstig, ohne Genauigkeit zu verschenken.',
-    prods: [
-      ['OPUS-Indoor Type-E', 'Kosteneffizientes RTLS', 'Die Sensoren kombinieren BLE-RSSI-basierte Ortung mit IMU-basierter Koppelnavigation und erreichen so bessere Ergebnisse zu niedrigen Kosten.', ['Niedrige Kosten, gute Performance', 'Geringer Stromverbrauch', 'Einfache Installation']],
-      ['OPUS-Indoor Type-F', 'Kosteneffiziente Indoor-Sensorik', 'Dieselbe Ortungstechnik plus mobile Messung der Innenraumluftqualität. Kommende Software-Versionen ergänzen Frühwarn- und Evakuierungsalarme für bestimmte Bereiche.', ['Niedrige Kosten, gute Performance', 'Stromsparend, einfache Installation', 'Standortbezogene Frühwarnung & Evakuierung in Echtzeit']],
-      ['OPUSLocatorSoftware', 'Skalierbare RTLS-Software', 'Einfach zu bedienende Prototyp-Software zur Echtzeit-Ortung von Geräten inklusive Luftqualitätswerten.', ['Sensorkonfiguration', 'Gateway-Konfiguration', 'Live-Messwerte & Positionsupdates']],
-    ],
     ovBtn: 'Übersicht Indoor-Ortung (PDF)',
     ctaT: 'Planen Sie Ihre RTLS-Einführung.', ctaX: 'Teilen Sie uns Grundriss und Ortungsziele mit – wir schlagen eine OPUS-Indoor-Konfiguration und ein Pilotprojekt vor.',
     schema: 'Kosteneffizientes Echtzeit-Ortungssystem aus BLE-RSSI-Ortung und IMU-basierter Koppelnavigation. Type-E für Tracking, Type-F mit mobiler Luftqualitätsmessung, verwaltet in der OPUSLocatorSoftware.',
@@ -107,9 +84,10 @@ const crumbs = [{ name: u.nav.indoor, href: '/indoor-positioning' }];
 >
   <PageHero eyebrow={t.eyebrow} title={t.h1} lead={t.lead} crumbs={crumbs}>
     <div class="btn-row mt-1">
-      <a href={l('/contact?topic=indoor#rfq')} class="btn btn--accent">{t.info} <Icon name="arrow" /></a>
+      <a href={l('/contact?topic=technical&product=OPUS-Indoor#rfq')} class="btn btn--accent">{t.info} <Icon name="arrow" /></a>
       <a href={l('/online-meetings')} class="btn btn--ghost-dark"><Icon name="calendar" /> {t.meet}</a>
     </div>
+    <p class="proto"><Icon name="spark" size={16} /> {t.proto}</p>
   </PageHero>
 
   <section class="section">
@@ -120,33 +98,7 @@ const crumbs = [{ name: u.nav.indoor, href: '/indoor-positioning' }];
         <h2 class="h1">{t.sH}</h2>
         <p class="lead">{t.sLead}</p>
         <ul class="check-list">{t.sList.map((x) => <li>{x}</li>)}</ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--alt" id="solutions">
-    <div class="container">
-      <div class="section-head"><p class="eyebrow">{t.pEyebrow}</p><h2 class="h1">{t.pH}</h2><p class="lead">{t.pLead}</p></div>
-      <div class="grid grid-3">
-        {t.prods.map(([name, kicker, d, pts], i) => (
-          <article class="card prod" data-reveal style={`--d:${i * 0.06}s`}>
-            <div class="icon-box"><Icon name={pIcons[i]} /></div>
-            <p class="eyebrow">{kicker}</p>
-            <h3 class="h2">{name}</h3>
-            <p class="mt-1">{d}</p>
-            <ul class="check-list sm mt-2">{(pts as string[]).map((x) => <li>{x}</li>)}</ul>
-          </article>
-        ))}
-      </div>
-      <div class="btn-row mt-4"><a href="/docs/OPUS-Embedded_Solutions-Overview-Indoor_2026.pdf" class="btn btn--ghost" target="_blank" rel="noopener"><Icon name="download" /> {t.ovBtn}</a></div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head section-head--center"><p class="eyebrow">{t.hEyebrow}</p><h2 class="h1">{t.hH}</h2></div>
-      <div class="grid grid-3">
-        {t.highlights.map(([h, d], i) => <div class="card" data-reveal style={`--d:${(i % 3) * 0.06}s`}><div class="icon-box"><Icon name={hIcons[i]} /></div><h3>{h}</h3><p class="mt-1">{d}</p></div>)}
+        <div class="btn-row"><a href="/docs/OPUS-Embedded_Solutions-Overview-Indoor_2026.pdf" class="btn btn--ghost" target="_blank" rel="noopener"><Icon name="download" /> {t.ovBtn}</a></div>
       </div>
     </div>
   </section>
@@ -163,15 +115,15 @@ const crumbs = [{ name: u.nav.indoor, href: '/indoor-positioning' }];
       </div>
     </div>
   </section>
-  <CtaBand title={t.ctaT} text={t.ctaX} />
+  <CtaBand title={t.ctaT} text={t.ctaX} actionLabel={t.info} actionHref="/contact?topic=technical&product=OPUS-Indoor#rfq" />
 </Base>
 <style>
+  .proto { display: flex; gap: 0.6rem; align-items: flex-start; max-width: 62ch; font-size: 0.88rem; color: var(--on-dark-2); }
+  .proto :global(svg) { flex: none; margin-top: 3px; color: var(--signal); }
   .indoor-img { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); }
   .indoor-img :global(img) { width: 100%; }
   .uses { display: grid; gap: 1.2rem; }
   .use { display: grid; grid-template-columns: auto 1fr; gap: 1rem; }
   .use .icon-box { margin: 0; }
   .use p { font-size: 0.92rem; margin-top: 0.2rem; }
-  .prod .eyebrow { margin-top: 0.75rem; }
-  .check-list.sm { font-size: 0.9rem; gap: 0.5rem; }
 </style>

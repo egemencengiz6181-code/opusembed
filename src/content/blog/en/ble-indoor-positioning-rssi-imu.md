@@ -4,6 +4,7 @@ seoTitle: "BLE Indoor Positioning (RTLS): RSSI + IMU Dead Reckoning Explained"
 description: "Why BLE RSSI alone gives jumpy indoor positions, how IMU dead reckoning fixes it, how it compares with UWB, and what to plan before deploying a BLE RTLS."
 lang: en
 key: ble-rtls
+draft: true
 seoSlug: ble-indoor-positioning-rssi-imu
 category: indoor
 date: 2026-12-16

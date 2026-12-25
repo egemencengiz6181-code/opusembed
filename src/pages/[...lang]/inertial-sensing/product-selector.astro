@@ -41,7 +41,7 @@ const T = {
 const t = T[lang];
 const crumbs = [{ name: u.nav.inertial, href: '/inertial-sensing' }, { name: t.crumb, href: '/inertial-sensing/product-selector' }];
 
-const forms = ['SMD', 'Rugged', 'PCB module'] as const;
+const forms = ['SMD', 'Rugged'] as const;
 const fns = ['IMU', 'AHRS', 'VRU', 'INS', 'GNSS'];
 const ifaces = ['UART', 'SPI', 'I2C', 'USB', 'RS232', 'RS422', 'CAN'];
 const norm = (s: string) => s.replace('*', '');

@@ -1,5 +1,4 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
@@ -7,47 +6,57 @@ import Icon from '../../components/Icon.astro';
 import { SITE } from '../../data/site';
 import { getLang, useL, langPaths } from '../../i18n';
 import { ui } from '../../i18n/ui';
-import panel from '../../assets/products/p20-panel.png';
+import Slideshow from '../../components/Slideshow.astro';
+import p20Panel from '../../assets/products/p20-panel.png';
+import p28Panel from '../../assets/products/p28-panel.png';
+import rlBlack from '../../assets/products/r-l-black.png';
+import gModule from '../../assets/products/g-module.png';
 
 export function getStaticPaths() { return langPaths(); }
 const lang = getLang(Astro.url);
 const l = useL(lang);
 const u = ui(lang);
-const icons = ['spark', 'cube', 'gauge', 'users'];
+const icons = ['users', 'cube', 'spark'];
 
 const T = {
   en: {
     title: 'Company — About OPUS Embedded, Teknopark Ankara',
-    desc: 'OPUS Embedded Donanım ve Yazılım Ltd. Şti. is a Teknopark Ankara-based engineering company designing IMU, AHRS, GNSS-INS and indoor positioning products with 100+ devices in the field.',
-    h1: 'Engineering motion sensing <em>from Ankara.</em>', lead: 'OPUS Embedded designs and manufactures inertial sensing, navigation and indoor positioning products for platforms where every gram and milliwatt counts.',
+    desc: 'OPUS Embedded Donanım ve Yazılım Ltd. Şti. is a Teknopark Ankara-based engineering company designing IMU, AHRS, GNSS-INS and indoor positioning products.',
+    h1: "Strong engineering team <em>based in Ankara.</em>", lead: "OPUS Embedded specializes in embedded systems, control and navigation. The company designs and manufactures embedded sensing, navigation and indoor positioning products for platforms where size, weight and cost matter.",
     wEyebrow: 'Who we are', wH: 'A focused team building pioneering navigation products.',
-    wLead: 'Based in Teknopark Ankara, OPUS Embedded develops the full stack behind each product — hardware, calibration, proprietary sensor-fusion firmware and desktop software. The result is a family of IMU, AHRS and GNSS-INS solutions, from surface-mount modules to rugged units, trusted on UAVs, UGVs, robots and guidance systems.',
-    alt: 'OPUS-Inertial-P20 production panel', vEyebrow: 'What drives us', vH: 'Our principles.',
-    values: [['Embedded piece of art', 'We treat every board, enclosure and line of firmware as a crafted object — compact, precise and elegant to integrate.'], ['Low SWaP-C', 'Our products are engineered for the smallest size, weight, power and cost without trading away measurement quality.'], ['Individually calibrated', 'Each device is calibrated separately by OPUS and temperature-compensated over its full working range.'], ['Customer success first', 'A 24-hour reply policy and direct access to the engineers who design the products.']],
+    wLead: "OPUS Embedded develops the full technology stack behind each product, including hardware, calibration, proprietary sensor fusion firmware, and desktop software. The company offers a range of IMU, AHRS, and GNSS/INS solutions in SMD and rugged form factors. All products are designed to deliver high performance and robustness while minimizing size, weight, and power consumption (SWaP).",
+    alt: "OPUS product slideshow", vEyebrow: 'What drives us', vH: 'Our principles.',
+    values: [["Customer success first", "A 24-hour reply policy and immediate support for our products."], ["Low SWaP as a philosophy", "Every OPUS product is designed with efficiency. Cost-optimized and small without compromising reliability."], ["Embedded piece of art", "We treat every board, enclosure and line of firmware as a crafted object — compact, precise and elegant to integrate."]],
     schemaName: 'About OPUS Embedded',
   },
   tr: {
     title: 'Şirket — OPUS Embedded Hakkında, Teknopark Ankara',
-    desc: 'OPUS Embedded Donanım ve Yazılım Ltd. Şti., sahada 100’den fazla cihazıyla IMU, AHRS, GNSS-INS ve iç mekân konumlandırma ürünleri tasarlayan, Teknopark Ankara merkezli bir mühendislik şirketidir.',
-    h1: 'Ankara’dan <em>hareket algılama mühendisliği.</em>', lead: 'OPUS Embedded, her gramın ve her miliwattın önemli olduğu platformlar için ataletsel algılama, navigasyon ve iç mekân konumlandırma ürünleri tasarlar ve üretir.',
+    desc: 'OPUS Embedded Donanım ve Yazılım Ltd. Şti., IMU, AHRS, GNSS-INS ve iç mekân konumlandırma ürünleri tasarlayan, Teknopark Ankara merkezli bir mühendislik şirketidir.',
+    h1: "Ankara merkezli <em>güçlü bir mühendislik ekibi.</em>", lead: "OPUS Embedded; gömülü sistemler, kontrol ve navigasyon alanlarında uzmanlaşmıştır. Boyut, ağırlık ve maliyetin önemli olduğu platformlar için gömülü algılama, navigasyon ve iç mekân konumlandırma ürünleri tasarlar ve üretir.",
     wEyebrow: 'Biz kimiz', wH: 'Öncü navigasyon ürünleri geliştiren odaklı bir ekip.',
-    wLead: 'Teknopark Ankara’da yerleşik OPUS Embedded, her ürünün arkasındaki tüm katmanları kendisi geliştirir — donanım, kalibrasyon, özel sensör füzyonu firmware’i ve masaüstü yazılım. Sonuç; yüzey montaj modüllerden dayanıklı ünitelere uzanan, İHA, İKA, robot ve güdüm sistemlerinde güvenilen IMU, AHRS ve GNSS-INS çözümleri ailesidir.',
-    alt: 'OPUS-Inertial-P20 üretim paneli', vEyebrow: 'Bizi harekete geçiren', vH: 'İlkelerimiz.',
-    values: [['Gömülü bir sanat eseri', 'Her kartı, her gövdeyi ve her firmware satırını özenle işlenmiş bir eser olarak görüyoruz — kompakt, hassas ve entegrasyonu zarif.'], ['Düşük SWaP-C', 'Ürünlerimiz ölçüm kalitesinden ödün vermeden en küçük boyut, ağırlık, güç ve maliyet için tasarlanır.'], ['Tek tek kalibre', 'Her cihaz OPUS tarafından ayrı ayrı kalibre edilir ve tüm çalışma aralığında sıcaklık kompanzasyonu yapılır.'], ['Önce müşteri başarısı', '24 saatte yanıt politikası ve ürünleri tasarlayan mühendislere doğrudan erişim.']],
+    wLead: "OPUS Embedded; donanım, kalibrasyon, özgün sensör füzyonu firmware’i ve masaüstü yazılım dahil her ürünün arkasındaki tüm teknolojiyi kendisi geliştirir. SMD ve dayanıklı form faktörlerinde IMU, AHRS ve GNSS/INS çözümleri sunar. Tüm ürünler; boyut, ağırlık ve güç tüketimini (SWaP) en aza indirirken yüksek performans ve dayanıklılık sağlayacak şekilde tasarlanır.",
+    alt: "OPUS ürün slaytı", vEyebrow: 'Bizi harekete geçiren', vH: 'İlkelerimiz.',
+    values: [["Önce müşteri başarısı", "24 saatte yanıt politikası ve ürünlerimiz için anında destek."], ["Bir felsefe olarak düşük SWaP", "Her OPUS ürünü verimlilikle tasarlanır. Güvenilirlikten ödün vermeden maliyet odaklı ve küçük."], ["Gömülü bir sanat eseri", "Her kartı, her gövdeyi ve her firmware satırını özenle işlenmiş bir eser olarak görüyoruz — kompakt, hassas ve entegrasyonu zarif."]],
     schemaName: 'OPUS Embedded Hakkında',
   },
   de: {
     title: 'Unternehmen — über OPUS Embedded, Teknopark Ankara',
-    desc: 'OPUS Embedded Donanım ve Yazılım Ltd. Şti. ist ein Ingenieurunternehmen im Teknopark Ankara, das IMU-, AHRS-, GNSS-INS- und Indoor-Ortungsprodukte entwickelt – mit über 100 Geräten im Feldeinsatz.',
-    h1: 'Bewegungssensorik <em>aus Ankara.</em>', lead: 'OPUS Embedded entwickelt und fertigt Produkte für Inertialsensorik, Navigation und Indoor-Ortung – für Plattformen, bei denen jedes Gramm und jedes Milliwatt zählt.',
+    desc: 'OPUS Embedded Donanım ve Yazılım Ltd. Şti. ist ein Ingenieurunternehmen im Teknopark Ankara, das IMU-, AHRS-, GNSS-INS- und Indoor-Ortungsprodukte entwickelt.',
+    h1: "Starkes Engineering-Team <em>mit Sitz in Ankara.</em>", lead: "OPUS Embedded ist auf eingebettete Systeme, Regelung und Navigation spezialisiert. Das Unternehmen entwickelt und fertigt Produkte für eingebettete Sensorik, Navigation und Indoor-Ortung – für Plattformen, bei denen Größe, Gewicht und Kosten zählen.",
     wEyebrow: 'Wer wir sind', wH: 'Ein fokussiertes Team für wegweisende Navigationsprodukte.',
-    wLead: 'OPUS Embedded mit Sitz im Teknopark Ankara entwickelt den gesamten Stack jedes Produkts selbst – Hardware, Kalibrierung, proprietäre Sensorfusions-Firmware und Desktop-Software. Das Ergebnis ist eine Familie von IMU-, AHRS- und GNSS-INS-Lösungen, vom SMD-Modul bis zur robusten Einheit, im Einsatz auf UAVs, UGVs, Robotern und Lenksystemen.',
-    alt: 'Fertigungsnutzen der OPUS-Inertial-P20', vEyebrow: 'Was uns antreibt', vH: 'Unsere Prinzipien.',
-    values: [['Embedded-Kunstwerk', 'Jede Platine, jedes Gehäuse und jede Zeile Firmware behandeln wir als handwerkliches Objekt – kompakt, präzise und elegant zu integrieren.'], ['Low SWaP-C', 'Unsere Produkte sind auf minimale Größe, Gewicht, Leistung und Kosten ausgelegt – ohne Abstriche bei der Messqualität.'], ['Einzeln kalibriert', 'Jedes Gerät wird von OPUS einzeln kalibriert und über den gesamten Arbeitsbereich temperaturkompensiert.'], ['Kundenerfolg zuerst', 'Antwort innerhalb von 24 Stunden und direkter Zugang zu den Ingenieuren, die die Produkte entwickeln.']],
+    wLead: "OPUS Embedded entwickelt den gesamten Technologie-Stack jedes Produkts selbst: Hardware, Kalibrierung, proprietäre Sensorfusions-Firmware und Desktop-Software. Das Angebot umfasst IMU-, AHRS- und GNSS/INS-Lösungen in SMD- und robusten Bauformen. Alle Produkte sind auf hohe Leistung und Robustheit bei minimaler Größe, minimalem Gewicht und minimaler Leistungsaufnahme (SWaP) ausgelegt.",
+    alt: "OPUS-Produkt-Slideshow", vEyebrow: 'Was uns antreibt', vH: 'Unsere Prinzipien.',
+    values: [["Kundenerfolg zuerst", "Antwort innerhalb von 24 Stunden und sofortiger Support für unsere Produkte."], ["Low SWaP als Philosophie", "Jedes OPUS-Produkt ist auf Effizienz ausgelegt. Kostenoptimiert und klein, ohne Abstriche bei der Zuverlässigkeit."], ["Embedded-Kunstwerk", "Jede Platine, jedes Gehäuse und jede Zeile Firmware behandeln wir als handwerkliches Objekt – kompakt, präzise und elegant zu integrieren."]],
     schemaName: 'Über OPUS Embedded',
   },
 };
 const t = T[lang];
+const slides = [
+  { image: p20Panel, alt: 'OPUS-Inertial-P20', caption: 'OPUS-Inertial-P20' },
+  { image: p28Panel, alt: 'OPUS-Inertial-P28', caption: 'OPUS-Inertial-P28' },
+  { image: rlBlack, alt: 'OPUS-Inertial-R-L', caption: 'OPUS-Inertial-R-L' },
+  { image: gModule, alt: 'OPUS-Inertial-G', caption: 'OPUS-Inertial-G' },
+];
 const crumbs = [{ name: u.nav.company, href: '/about' }];
 ---
 <Base
@@ -59,23 +68,20 @@ const crumbs = [{ name: u.nav.company, href: '/about' }];
   <PageHero eyebrow={u.nav.company} title={t.h1} lead={t.lead} crumbs={crumbs} />
   <section class="section">
     <div class="container">
-      <div class="kpis" data-reveal>
-        {SITE.stats.map((s) => <div class="kpi"><div class="kpi__v">{s.value}</div><div class="kpi__l">{s.label[lang]}</div></div>)}
-      </div>
-      <div class="split mt-6">
+      <div class="split">
         <div class="stack" style="--stack:1.25rem">
           <p class="eyebrow">{t.wEyebrow}</p>
           <h2 class="h1">{t.wH}</h2>
           <p class="lead">{t.wLead}</p>
         </div>
-        <div class="frame"><Image src={panel} alt={t.alt} widths={[360, 600]} sizes="(max-width: 900px) 90vw, 520px" /></div>
+        <Slideshow slides={slides} label={t.alt} />
       </div>
     </div>
   </section>
   <section class="section section--alt">
     <div class="container">
       <div class="section-head"><p class="eyebrow">{t.vEyebrow}</p><h2 class="h1">{t.vH}</h2></div>
-      <div class="grid grid-4">
+      <div class="grid grid-3">
         {t.values.map(([h, d], i) => <div class="card"><div class="icon-box"><Icon name={icons[i]} /></div><h3>{h}</h3><p class="mt-1">{d}</p></div>)}
       </div>
     </div>

@@ -19,7 +19,7 @@ export async function getStaticPaths() {
   const lp = (lang: Lang) => (lang === 'en' ? undefined : lang);
   return [
     ...posts.map((post) => ({ params: { lang: lp(post.data.lang), slug: post.data.seoSlug }, props: { kind: 'post' as const, lang: post.data.lang, post } })),
-    ...LOCALES.flatMap((lang) => CAT_KEYS.map((cat) => ({ params: { lang: lp(lang), slug: CATEGORIES[cat][lang].slug }, props: { kind: 'cat' as const, lang, cat } }))),
+    ...LOCALES.flatMap((lang) => CAT_KEYS.filter((cat) => posts.some((p) => p.data.lang === lang && p.data.category === cat)).map((cat) => ({ params: { lang: lp(lang), slug: CATEGORIES[cat][lang].slug }, props: { kind: 'cat' as const, lang, cat } }))),
   ];
 }
 

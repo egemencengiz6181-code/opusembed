@@ -4,6 +4,7 @@ seoTitle: "IMU Datasheet Nasıl Okunur? Bias Kararlılığı, Gürültü, ARW"
 description: "IMU datasheet’indeki bias kararlılığı, rastgele yürüyüş, gürültü yoğunluğu, bant genişliği ve doğrusal olmama değerleri; örnek hesaplar ve sık yapılan birim hataları."
 lang: tr
 key: imu-datasheet
+draft: true
 seoSlug: imu-datasheet-nasil-okunur
 category: engineering
 date: 2026-12-02

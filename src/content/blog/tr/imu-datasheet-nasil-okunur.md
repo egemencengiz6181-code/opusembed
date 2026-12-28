@@ -13,7 +13,7 @@ cover: ../../../assets/blog/cover-imu-datasheet.jpg
 coverAlt: "Bir MEMS jiroskobun Allan sapma grafiği: açı rastgele yürüyüşü eğimi, bias kararsızlığı minimumu ve hız rastgele yürüyüşü eğimi"
 links:
   - { title: "OPUS-Inertial-R-L teknik özellikleri", href: "/inertial-sensing/type-r/opus-inertial-r-l#specs" }
-  - { title: "Type-P / P28-EH teknik özellikleri", href: "/inertial-sensing/type-p#p28-eh" }
+  - { title: "Type-P / P28-EH teknik özellikleri", href: "/inertial-sensing/type-p/opus-inertial-p28-eh#specs" }
   - { title: "Type-G teknik özellikleri", href: "/inertial-sensing/type-g#specs" }
   - { title: "Dokümanlar ve indirmeler", href: "/resources" }
 faq:

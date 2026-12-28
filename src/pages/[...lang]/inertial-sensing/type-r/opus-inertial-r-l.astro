@@ -4,15 +4,13 @@ import Base from '../../../../layouts/Base.astro';
 import PageHero from '../../../../components/PageHero.astro';
 import SpecTable from '../../../../components/SpecTable.astro';
 import Resources from '../../../../components/Resources.astro';
+import OrderBuilder from '../../../../components/OrderBuilder.astro';
 import CtaBand from '../../../../components/CtaBand.astro';
 import Icon from '../../../../components/Icon.astro';
 import { productSchema, faqSchema } from '../../../../data/schema';
 import { getLang, useL, langPaths } from '../../../../i18n';
 import { ui } from '../../../../i18n/ui';
 import rlBlack from '../../../../assets/products/r-l-black.png';
-import rlFront from '../../../../assets/products/r-l-black-front.png';
-import mech from '../../../../assets/misc/r-l-mechanical.jpg';
-import frame from '../../../../assets/misc/coordinate-frame.png';
 
 export function getStaticPaths() { return langPaths(); }
 const lang = getLang(Astro.url);
@@ -21,8 +19,8 @@ const u = ui(lang);
 
 const CMD = {
   device: ['$GETID', '$GETSTATEINFO'],
-  filter: ['$SETACCELLPF,<0–4>', '$SETACCELBTW,<order>,<Hz>', '$SETGYROLPF,<0–5>', '$SETGYROBTW,<order>,<Hz>', '$SETGYROCF,<0|1>', '$GETFILTERINFO'],
-  output: ['$SETOUTCONF,<speed>,<type>', '$SETODR,…', '$SETGYRORANGE,<°/s>', '$SETACCELRANGE,<g>', '$SETACCELUSE,<0|1>'],
+  filter: ['$SETACCELLPF,<0–4>', '$SETACCELBTW,<order>,<Hz>', '$SETGYROLPF,<0–5>', '$SETGYROBTW,<order>,<Hz>', '$SETGYROCF,<0|1>'],
+  output: ['$SETOUTCONF,<speed>,<type>', '$SETODR,…', '$SETGYRORANGE,<°/s>', '$SETACCELRANGE,<g>'],
   cal: ['$GYCAL', '$SETACCELPARAMS,…', '$SAVECAL', '$FACTORYRESET'],
   data: ['$GO', '$STOP'],
 };
@@ -30,185 +28,151 @@ const CMD = {
 const T = {
   en: {
     title: 'OPUS-Inertial-R-L Miniature Rugged IMU / VRU',
-    desc: 'OPUS-Inertial-R-L: the smallest plug & play rugged IMU / VRU. 30 × 30 × 10 mm, 13 g, RS422, ±4000 °/s gyro, 3 °/h bias stability, up to 1 kHz output, 220 mW. Order code OP020-016-11-L.',
+    desc: 'OPUS-Inertial-R-L: cost-efficient plug & play rugged IMU / VRU. 30 × 30 × 10 mm, 13 g, UART (USB / RS422 on request), ±4000 °/s gyro, 3 °/h bias stability, up to 1 kHz output, 220 mW.',
     eyebrow: 'New · OPUS-Inertial-R-L Series', h1: 'Miniature rugged<br /><em>IMU / VRU.</em>',
-    lead: 'The smallest plug & play IMU / VRU in the industry. Industry-standard RS422 inside a 30 × 30 mm package with easy mounting — a perfect match for battery-powered UAVs, AGVs and any system that needs high-speed roll and pitch.',
+    lead: 'Cost-efficient, plug & play IMU / VRU. UART / USB* / RS422* options inside a 30 × 30 mm package with easy mounting. A perfect match for UAVs, UGVs and any system that needs high-speed IMU & Roll & Pitch.', note: '* Upon request.',
     heroAlt: 'OPUS-Inertial-R-L rugged IMU with Harting connector and X / Y / Z axis marking', psBtn: 'Product specification',
-    tabs: ['Overview', 'Specifications', 'Mechanical', 'Firmware interface', 'Order code', 'Downloads', 'FAQ'],
+    tabs: ['Overview', 'Specifications', 'Firmware interface', 'Order code', 'Downloads', 'FAQ'],
     kpi: ['Gyroscope range', 'Gyro bias stability', 'Measurement / attitude ODR', 'Typical at 5 V'],
     ovEyebrow: 'Overview', ovH: 'Lite on cost.<br />Not on performance.',
     ov1: 'Lite (R-L) models strike a deliberate trade-off between cost and performance: a competitive price without compromising measurement quality. A ±4000 °/s gyroscope with good bias and noise performance keeps them accurate in applications with demanding angular motion.',
-    ov2: 'Low power consumption, high output rate and a cost-efficient structure make R-L devices ideal for battery-powered equipment.',
-    keyH: 'Key features', key: ['Calibrated / filtered inertial measurements', 'Up to 1 kHz measurement output', 'Precise roll / pitch, unreferenced yaw', 'Up to 1 kHz attitude (-V models)', 'Smart 30 × 30 × 10 mm mounting', 'RS422 (USB, UART on request)', 'Low-power design'],
-    appH: 'Applications', apps: ['Indoor / outdoor navigation', 'Robotics', 'UAVs / UGVs', 'Battery-powered systems', 'Autonomous ground vehicles', 'Guidance systems'],
-    sEyebrow: 'Technical specifications', sH: 'Every number that matters.', imuH: 'IMU sensor specifications',
+    keyH: 'Key features', key: ['Calibrated / filtered inertial measurements', 'Up to 1 kHz measurement output', 'Precise roll / pitch, unreferenced yaw (-V models)', '30 × 30 × 10 mm', 'UART (USB, RS422 on request)', 'Low-power design'],
+    appH: 'Applications', apps: ['UAVs / UGVs', 'Robotics', 'Battery-powered systems', 'Stabilization', 'Navigation'],
+    sEyebrow: 'Technical specifications', imuH: 'IMU sensor specifications',
     spec: 'Specification', accel: 'Accelerometer', gyro: 'Gyroscope', baro: 'Barometer (on request)',
-    imuRows: ['Range', 'Non-linearity', 'Bias stability', 'Random walk', 'Noise density', 'Bandwidth', 'Sampling rate', 'Output rate'], upTo1k: 'Up to 1000 Hz (IMU)',
+    imuRows: ['Range', 'Bias stability', 'Noise density', 'Sampling rate', 'Output rate'], upTo1k: 'Up to 1000 Hz (IMU)',
     outH: 'Data outputs', outCol: 'Data output', yes: 'Yes',
-    outs: ['Acceleration', 'Angular rate', 'Pressure', 'Ambient temperature', 'Δθ, ΔV vectors', 'Compensated accel. & angular rate', 'Pressure altitude', 'Roll & pitch', 'Yaw (unreferenced)', 'OPUS firmware interface', 'RS422'],
-    vruH: 'VRU performance', vru: [['Pitch / roll (static)', '0.5°'], ['Pitch / roll (dynamic)', 'TBD']],
-    altH: 'Pressure altimeter', alt: [['Altitude range', '0 – 9,000 m'], ['Resolution', '0.006 mbar'], ['Relative accuracy', '± 0.03 mbar']],
+    outs: ['Acceleration', 'Angular rate', 'Pressure (On Request)', 'Ambient temperature', 'Δθ, ΔV vectors', 'Pressure altitude', 'Roll & pitch', 'Yaw (unreferenced)', 'OPUS firmware interface'],
+    vruH: 'VRU performance', vru: [['Pitch / roll (static)', '0.5°']],
+    altH: 'Pressure altimeter', alt: [['Altitude range', '0 – 9,000 m'], ['Relative accuracy', '± 0.03 mbar']],
     intH: 'Integration &amp; operating conditions',
-    int: [['Input voltage (V<sub>in</sub>)', '4.5 V ≤ V<sub>in</sub> ≤ 5.5 V'], ['Power consumption', '220 mW (typ.)'], ['Operating temperature', 'TBD'], ['Temperature compensation', 'Full working range'], ['Interfaces', 'RS422'], ['Output data rate (ODR<sub>max</sub>)', 'Up to 1 kHz (measurement or attitude)'], ['Protocol', 'OPUS proprietary firmware interface, NMEA 0183*'], ['SDK support', 'C / C++ APIs for embedded development*']],
-    phyH: 'Physical', phy: [['Dimensions', '30 × 30 × 10 mm'], ['Weight', '13 g'], ['Enclosure', 'Anodized aluminium'], ['Connector', 'Harting 15150122601000 (current)<br />Harwin M80-5300642 (future versions)']],
-    sFoot: '* NMEA 0183, NMEA 2000 and C / C++ APIs are under development and will be released shortly. Some listed outputs are hardware-ready and will be enabled with upcoming firmware updates via OPUS Device Manager.',
-    mEyebrow: 'Mechanical &amp; coordinate frame', mH: 'Designed to drop in.',
-    mLead: 'Two M3 captive screws, a Ø2 mm dowel pin and a 12-pin Harting har-flex connector. Positive angles are counter-clockwise about each axis; 3D orientation follows the z-y′-x″ (yaw-pitch-roll) sequence.',
-    mechAlt: 'OPUS-Inertial-R-L mechanical drawing with dimensions, mounting holes and connector detail', mechCap: 'Mechanical drawing (dimensions in mm)',
-    frameAlt: 'Sensor coordinate frame: +X roll, +Y pitch, +Z yaw', frameCap: 'Sensor coordinate frame (top view)', frontAlt: 'OPUS-Inertial-R-L showing connector and axis marking',
-    fwEyebrow: 'Firmware interface', fwH: 'The easiest firmware interface <span class="text-metal">in its class.</span>',
+    int: [['Input voltage (V<sub>in</sub>)', '4.5 V ≤ V<sub>in</sub> ≤ 5.5 V'], ['Power consumption', '220 mW (typ.)'], ['Operating temperature', 'TBD'], ['Temperature compensation', 'Full working range'], ['Interfaces', 'UART (USB / RS422 On Request)'], ['Output data rate (ODR<sub>max</sub>)', 'Up to 1 kHz (measurement or attitude)']],
+    phyH: 'Physical', phy: [['Dimensions', '30 × 30 × 10 mm'], ['Weight', '13 g'], ['Enclosure', 'Anodized aluminium'], ['Connector', 'Harting 15150122601000 (current)<br />Harwin M80 / G125 Series (future versions)']],
+    sFoot: 'Some listed outputs are hardware-ready and will be enabled with upcoming firmware updates via OPUS Device Manager.',
+    fwEyebrow: 'Firmware interface',
     fwLead: 'Every command starts with <code class="mono">$</code> and ends with <code class="mono">[CR][LF]</code>. USB and UART run at 921600 baud, 8N1. Most commands follow a simple <code class="mono">$SET</code> / <code class="mono">$GET</code> structure.',
     groups: { device: 'Device', filter: 'IMU filtering', output: 'Output configuration', cal: 'Calibration', data: 'Data output' },
     cmd: {
       device: ['Returns device type, hardware revision and serial number.', 'Reports ODR, speed mode, data type, calibration and filter status.'],
-      filter: ['2nd-order IIR low-pass for the accelerometer — five settings (0–4) with cut-offs of 800, 155, 32, 8 and 2 Hz.', '2nd–4th order Butterworth, 10–500 Hz cut-off (default 2nd order, 70 Hz).', 'IIR low-pass for the gyroscope — five options from 100 Hz to 400 Hz.', '2nd–4th order Butterworth, 10–500 Hz cut-off (default 2nd order, 70 Hz).', 'Gyroscope-based complementary noise filter.', 'Returns the full active filter chain.'],
-      output: ['Binary high-speed or ASCII low-speed; IMU, ΔQ and ΔV bit field.', 'Output data rate ≈ 1024 / n Hz, up to 1 kHz.', '±125, ±250, ±500, ±1000, ±2000 or ±4000 °/s.', '±2, ±4, ±8 or ±16 g.', 'Temporarily estimate acceleration from the gyroscope.'],
+      filter: ['IIR low-pass for the accelerometer settings with different cut-offs.', '2nd–4th order Butterworth, 10–500 Hz cut-off (default 2nd order, 70 Hz).', 'IIR low-pass for the gyroscope settings with different cut-offs.', '2nd–4th order Butterworth, 10–500 Hz cut-off (default 2nd order, 70 Hz).', 'Gyroscope-based complementary noise filter.'],
+      output: ['Binary high-speed or ASCII low-speed; IMU, ΔQ and ΔV bit field.', 'Output data rate ≈ 1024 / n Hz, up to 1 kHz.', '±125, ±250, ±500, ±1000, ±2000 or ±4000 °/s.', '±2, ±4, ±8 or ±16 g.'],
       cal: ['In-field gyroscope calibration (≈ 5 s, hold still).', 'Per-axis accelerometer offset & scale tuning.', 'Persist calibration to non-volatile memory.', 'Return to the individual OPUS factory calibration.'],
       data: ['Start streaming according to the configuration.', 'Stop streaming until the next $GO.'],
     },
-    lpfH: 'Gyroscope LPF options', lpfCap: 'Gyroscope low-pass filter options with delay and cut-off', cmdCol: 'Command', delay: 'Total delay', cutoff: '≈ Cut-off',
-    pktH: 'High-speed packet format', pktCap: 'High-speed binary packet types', type: 'Type', header: 'Header', body: 'Body (float32)', bytes: 'Bytes',
-    pkt: ['gyro xyz, accel xyz, temp', 'ΔQ w, x, y, z', 'ΔV x, y, z'],
-    pktNote: 'Every high-speed packet is terminated with [CR][LF] (0x0D 0x0A). Low-speed mode outputs the same data as ASCII, e.g.',
     fiBtn: 'Full firmware interface (PDF)',
-    oEyebrow: 'Order information', oH: 'Build your part number.', oLead: 'Product series <span class="mono">OP020-016-11</span> — Inertial sensing family, OPUS-Inertial-R series, mini rugged inertial series.',
-    grade: 'Grade', lite: 'Lite', standard: 'Standard', eh: 'Extended range, high performance', fn: 'Function', na: '(N/A in L grade)', ins: 'INS, externally aided', oBtn: 'Request quote for this part', stdTitle: 'Standard grade (blank)',
+    oEyebrow: 'Order information', oH: 'Build your part number.', oLead: 'Product series <span class="mono">OP020-016-11</span>: Inertial sensing family, Type-R models.',
     dlEyebrow: 'Downloads', dlH: 'Documentation.', gSw: 'Software',
-    docs: ['Product Specification (PS)', 'Firmware Interface (FI)', '3D STEP model', 'OPUS Device Manager', 'C / C++ embedded API', 'Solutions Overview 2026'], swKind: 'Software', apr: 'April 2026',
+    docs: ['Product Specification (PS)', 'Firmware Interface (FI)', '3D STEP model', 'OPUS Device Manager'], swKind: 'Software', apr: 'April 2026',
     faqH: 'Frequently asked questions.',
     faqs: [
       { q: 'What is the difference between OPUS-Inertial-R-L-I and R-L-V?', a: 'The -I model is an IMU that outputs calibrated, filtered acceleration, angular rate, temperature and Δθ / ΔV vectors. The -V model is a VRU (vertical reference unit) that additionally outputs roll & pitch and unreferenced yaw at up to 1 kHz.' },
-      { q: 'Which interface does the R-L use?', a: 'R-L devices ship with an industry-standard RS422 interface. USB and UART are available on request. The default serial configuration is 921600 baud, 8N1.' },
-      { q: 'How much power does the R-L consume?', a: 'Typical power consumption is 220 mW at 5 V, with an input range of 4.5 V to 5.5 V.' },
-      { q: 'What gyroscope range does the R-L support?', a: 'The gyroscope range is user-selectable from ±125 °/s up to ±4000 °/s, with 3 °/h bias stability and 0.005 °/s/√Hz noise density.' },
-      { q: 'Can I calibrate the device in the field?', a: 'Yes. $GYCAL performs an in-field gyroscope calibration and $SETACCELPARAMS tunes accelerometer offset and scale per axis. $FACTORYRESET always restores the individual factory calibration performed by OPUS.' },
+      { q: 'Which interface do R-L devices use?', a: 'R-L devices have a standard UART interface. They can be configured with USB or RS422 on request. Devices support only one port per configuration.' },
+      { q: 'Can the input voltage be configured other than 4.5 V – 5.5 V?', a: 'By default, devices support 4.5 V – 5.5 V voltage input for optimized cost. They can be configured to support 4.5 V – 15 V or 4.5 V – 30 V. Please contact our technical team for such requests.' },
+      { q: 'Can I calibrate the device in the field?', a: 'Yes. $GYCAL performs an in-run gyroscope calibration and $SETACCELPARAMS tunes accelerometer offset and scale per axis. $FACTORYRESET always restores the individual factory calibration performed by OPUS.' },
     ],
-    ctaT: 'Ready to integrate the R-L?', ctaX: 'Request pricing, evaluation units or custom interface options (USB / UART). We reply within 24 hours.',
-    schema: 'Smallest plug & play rugged IMU / VRU with RS422 interface in a 30 × 30 × 10 mm anodized-aluminium enclosure. ±4000 °/s gyroscope, ±15 g accelerometer, up to 1 kHz output, 220 mW typical.',
+    ctaT: 'Ready to integrate the R-L?', ctaX: 'Request pricing, evaluation units or custom interface options (USB / RS422). We reply within 24 hours.',
+    schema: 'Cost-efficient plug & play rugged IMU / VRU with UART interface (USB / RS422 on request) in a 30 × 30 × 10 mm anodized-aluminium enclosure. ±4000 °/s gyroscope, ±15 g accelerometer, up to 1 kHz output, 220 mW typical.',
   },
   tr: {
     title: 'OPUS-Inertial-R-L Minyatür Dayanıklı IMU / VRU',
-    desc: 'OPUS-Inertial-R-L: en küçük tak-çalıştır dayanıklı IMU / VRU. 30 × 30 × 10 mm, 13 g, RS422, ±4000 °/s jiroskop, 3 °/h bias kararlılığı, 1 kHz’e kadar çıkış, 220 mW. Sipariş kodu OP020-016-11-L.',
+    desc: 'OPUS-Inertial-R-L: uygun maliyetli tak-çalıştır dayanıklı IMU / VRU. 30 × 30 × 10 mm, 13 g, UART (talep üzerine USB / RS422), ±4000 °/s jiroskop, 3 °/h bias kararlılığı, 1 kHz’e kadar çıkış, 220 mW.',
     eyebrow: 'Yeni · OPUS-Inertial-R-L Serisi', h1: 'Minyatür dayanıklı<br /><em>IMU / VRU.</em>',
-    lead: 'Sektörün en küçük tak-çalıştır IMU / VRU’su. Kolay montajlı 30 × 30 mm gövdede endüstri standardı RS422 — bataryalı İHA’lar, AGV’ler ve yüksek hızlı roll / pitch verisi gereken her sistem için ideal.',
+    lead: 'Uygun maliyetli, tak-çalıştır IMU / VRU. Kolay montajlı 30 × 30 mm gövdede UART / USB* / RS422* seçenekleri. İHA’lar, İKA’lar ve yüksek hızlı IMU, roll ve pitch verisi gereken her sistem için ideal.', note: '* Talep üzerine.',
     heroAlt: 'Harting konnektörlü ve X / Y / Z eksen işaretli OPUS-Inertial-R-L dayanıklı IMU', psBtn: 'Ürün spesifikasyonu',
-    tabs: ['Genel bakış', 'Teknik özellikler', 'Mekanik', 'Firmware arayüzü', 'Sipariş kodu', 'İndirmeler', 'SSS'],
+    tabs: ['Genel bakış', 'Teknik özellikler', 'Firmware arayüzü', 'Sipariş kodu', 'İndirmeler', 'SSS'],
     kpi: ['Jiroskop aralığı', 'Jiroskop bias kararlılığı', 'Ölçüm / yönelim ODR', '5 V’ta tipik'],
     ovEyebrow: 'Genel bakış', ovH: 'Maliyette hafif.<br />Performansta değil.',
     ov1: 'Lite (R-L) modeller maliyet ile performans arasında bilinçli bir denge kurar: ölçüm kalitesinden ödün vermeyen rekabetçi fiyat. İyi bias ve gürültü performansına sahip ±4000 °/s jiroskop, zorlu açısal hareketlerin olduğu uygulamalarda bile doğruluğu korur.',
-    ov2: 'Düşük güç tüketimi, yüksek çıkış hızı ve maliyet etkin yapısı R-L cihazlarını bataryalı ekipmanlar için ideal kılar.',
-    keyH: 'Temel özellikler', key: ['Kalibre / filtrelenmiş ataletsel ölçümler', '1 kHz’e kadar ölçüm çıkışı', 'Hassas roll / pitch, referanssız yaw', '1 kHz’e kadar yönelim (-V modeller)', 'Akıllı 30 × 30 × 10 mm montaj', 'RS422 (USB, UART talep üzerine)', 'Düşük güç tasarımı'],
-    appH: 'Uygulamalar', apps: ['İç / dış mekân navigasyonu', 'Robotik', 'İHA / İKA', 'Bataryalı sistemler', 'Otonom kara araçları', 'Güdüm sistemleri'],
-    sEyebrow: 'Teknik özellikler', sH: 'Önemli olan her değer.', imuH: 'IMU sensör özellikleri',
+    keyH: 'Temel özellikler', key: ['Kalibre / filtrelenmiş ataletsel ölçümler', '1 kHz’e kadar ölçüm çıkışı', 'Hassas roll / pitch, referanssız yaw (-V modeller)', '30 × 30 × 10 mm', 'UART (talep üzerine USB, RS422)', 'Düşük güç tasarımı'],
+    appH: 'Uygulamalar', apps: ['İHA / İKA', 'Robotik', 'Bataryalı sistemler', 'Stabilizasyon', 'Navigasyon'],
+    sEyebrow: 'Teknik özellikler', imuH: 'IMU sensör özellikleri',
     spec: 'Özellik', accel: 'İvmeölçer', gyro: 'Jiroskop', baro: 'Barometre (talep üzerine)',
-    imuRows: ['Ölçüm aralığı', 'Doğrusalsızlık', 'Bias kararlılığı', 'Rastgele yürüyüş', 'Gürültü yoğunluğu', 'Bant genişliği', 'Örnekleme hızı', 'Çıkış hızı'], upTo1k: '1000 Hz’e kadar (IMU)',
+    imuRows: ['Ölçüm aralığı', 'Bias kararlılığı', 'Gürültü yoğunluğu', 'Örnekleme hızı', 'Çıkış hızı'], upTo1k: '1000 Hz’e kadar (IMU)',
     outH: 'Veri çıkışları', outCol: 'Veri çıkışı', yes: 'Var',
-    outs: ['İvme', 'Açısal hız', 'Basınç', 'Ortam sıcaklığı', 'Δθ, ΔV vektörleri', 'Kompanze ivme & açısal hız', 'Basınç irtifası', 'Roll & pitch', 'Yaw (referanssız)', 'OPUS firmware arayüzü', 'RS422'],
-    vruH: 'VRU performansı', vru: [['Pitch / roll (statik)', '0,5°'], ['Pitch / roll (dinamik)', 'TBD']],
-    altH: 'Basınç altimetresi', alt: [['İrtifa aralığı', '0 – 9.000 m'], ['Çözünürlük', '0,006 mbar'], ['Bağıl doğruluk', '± 0,03 mbar']],
+    outs: ['İvme', 'Açısal hız', 'Basınç (talep üzerine)', 'Ortam sıcaklığı', 'Δθ, ΔV vektörleri', 'Basınç irtifası', 'Roll & pitch', 'Yaw (referanssız)', 'OPUS firmware arayüzü'],
+    vruH: 'VRU performansı', vru: [['Pitch / roll (statik)', '0,5°']],
+    altH: 'Basınç altimetresi', alt: [['İrtifa aralığı', '0 – 9.000 m'], ['Bağıl doğruluk', '± 0,03 mbar']],
     intH: 'Entegrasyon &amp; çalışma koşulları',
-    int: [['Giriş gerilimi (V<sub>in</sub>)', '4,5 V ≤ V<sub>in</sub> ≤ 5,5 V'], ['Güç tüketimi', '220 mW (tipik)'], ['Çalışma sıcaklığı', 'TBD'], ['Sıcaklık kompanzasyonu', 'Tüm çalışma aralığı'], ['Arayüzler', 'RS422'], ['Veri çıkış hızı (ODR<sub>max</sub>)', '1 kHz’e kadar (ölçüm veya yönelim)'], ['Protokol', 'OPUS özel firmware arayüzü, NMEA 0183*'], ['SDK desteği', 'Gömülü geliştirme için C / C++ API’leri*']],
-    phyH: 'Fiziksel', phy: [['Boyutlar', '30 × 30 × 10 mm'], ['Ağırlık', '13 g'], ['Gövde', 'Eloksallı alüminyum'], ['Konnektör', 'Harting 15150122601000 (mevcut)<br />Harwin M80-5300642 (gelecek versiyonlar)']],
-    sFoot: '* NMEA 0183, NMEA 2000 ve C / C++ API’leri geliştirme aşamasındadır ve yakında yayınlanacaktır. Listelenen bazı çıkışlar donanım olarak hazırdır ve OPUS Device Manager üzerinden gelecek firmware güncellemeleriyle etkinleştirilecektir.',
-    mEyebrow: 'Mekanik &amp; koordinat sistemi', mH: 'Kolay montaj için tasarlandı.',
-    mLead: 'İki M3 tutsak vida, Ø2 mm pim ve 12 pinli Harting har-flex konnektör. Pozitif açılar her eksen etrafında saat yönünün tersinedir; 3B yönelim z-y′-x″ (yaw-pitch-roll) sırasını izler.',
-    mechAlt: 'Ölçüler, montaj delikleri ve konnektör detayıyla OPUS-Inertial-R-L mekanik çizimi', mechCap: 'Mekanik çizim (ölçüler mm)',
-    frameAlt: 'Sensör koordinat sistemi: +X roll, +Y pitch, +Z yaw', frameCap: 'Sensör koordinat sistemi (üstten görünüm)', frontAlt: 'Konnektörü ve eksen işaretini gösteren OPUS-Inertial-R-L',
-    fwEyebrow: 'Firmware arayüzü', fwH: 'Sınıfının <span class="text-metal">en kolay firmware arayüzü.</span>',
+    int: [['Giriş gerilimi (V<sub>in</sub>)', '4,5 V ≤ V<sub>in</sub> ≤ 5,5 V'], ['Güç tüketimi', '220 mW (tipik)'], ['Çalışma sıcaklığı', 'TBD'], ['Sıcaklık kompanzasyonu', 'Tüm çalışma aralığı'], ['Arayüzler', 'UART (talep üzerine USB / RS422)'], ['Veri çıkış hızı (ODR<sub>max</sub>)', '1 kHz’e kadar (ölçüm veya yönelim)']],
+    phyH: 'Fiziksel', phy: [['Boyutlar', '30 × 30 × 10 mm'], ['Ağırlık', '13 g'], ['Gövde', 'Eloksallı alüminyum'], ['Konnektör', 'Harting 15150122601000 (mevcut)<br />Harwin M80 / G125 serisi (gelecek versiyonlar)']],
+    sFoot: 'Listelenen bazı çıkışlar donanım olarak hazırdır ve OPUS Device Manager üzerinden gelecek firmware güncellemeleriyle etkinleştirilecektir.',
+    fwEyebrow: 'Firmware arayüzü',
     fwLead: 'Her komut <code class="mono">$</code> ile başlar ve <code class="mono">[CR][LF]</code> ile biter. USB ve UART 921600 baud, 8N1 ile çalışır. Komutların çoğu basit bir <code class="mono">$SET</code> / <code class="mono">$GET</code> yapısındadır.',
     groups: { device: 'Cihaz', filter: 'IMU filtreleme', output: 'Çıkış yapılandırması', cal: 'Kalibrasyon', data: 'Veri çıkışı' },
     cmd: {
       device: ['Cihaz tipini, donanım revizyonunu ve seri numarasını döndürür.', 'ODR, hız modu, veri tipi, kalibrasyon ve filtre durumunu raporlar.'],
-      filter: ['İvmeölçer için 2. derece IIR alçak geçiren filtre — 800, 155, 32, 8 ve 2 Hz kesimli beş ayar (0–4).', '2.–4. derece Butterworth, 10–500 Hz kesim (varsayılan 2. derece, 70 Hz).', 'Jiroskop için IIR alçak geçiren filtre — 100 Hz ile 400 Hz arasında beş seçenek.', '2.–4. derece Butterworth, 10–500 Hz kesim (varsayılan 2. derece, 70 Hz).', 'Jiroskop tabanlı tamamlayıcı gürültü filtresi.', 'Aktif filtre zincirinin tamamını döndürür.'],
-      output: ['İkili yüksek hız veya ASCII düşük hız; IMU, ΔQ ve ΔV bit alanı.', 'Veri çıkış hızı ≈ 1024 / n Hz, 1 kHz’e kadar.', '±125, ±250, ±500, ±1000, ±2000 veya ±4000 °/s.', '±2, ±4, ±8 veya ±16 g.', 'İvmeyi geçici olarak jiroskoptan kestirir.'],
+      filter: ['İvmeölçer için farklı kesim frekanslı IIR alçak geçiren filtre ayarları.', '2.–4. derece Butterworth, 10–500 Hz kesim (varsayılan 2. derece, 70 Hz).', 'Jiroskop için farklı kesim frekanslı IIR alçak geçiren filtre ayarları.', '2.–4. derece Butterworth, 10–500 Hz kesim (varsayılan 2. derece, 70 Hz).', 'Jiroskop tabanlı tamamlayıcı gürültü filtresi.'],
+      output: ['İkili yüksek hız veya ASCII düşük hız; IMU, ΔQ ve ΔV bit alanı.', 'Veri çıkış hızı ≈ 1024 / n Hz, 1 kHz’e kadar.', '±125, ±250, ±500, ±1000, ±2000 veya ±4000 °/s.', '±2, ±4, ±8 veya ±16 g.'],
       cal: ['Sahada jiroskop kalibrasyonu (≈ 5 sn, sabit tutun).', 'Eksen bazında ivmeölçer ofset & ölçek ayarı.', 'Kalibrasyonu kalıcı belleğe kaydeder.', 'Cihaza özel OPUS fabrika kalibrasyonuna döner.'],
       data: ['Yapılandırmaya göre veri akışını başlatır.', 'Bir sonraki $GO komutuna kadar akışı durdurur.'],
     },
-    lpfH: 'Jiroskop LPF seçenekleri', lpfCap: 'Gecikme ve kesim frekansıyla jiroskop alçak geçiren filtre seçenekleri', cmdCol: 'Komut', delay: 'Toplam gecikme', cutoff: '≈ Kesim',
-    pktH: 'Yüksek hız paket formatı', pktCap: 'Yüksek hızlı ikili paket tipleri', type: 'Tip', header: 'Başlık', body: 'Gövde (float32)', bytes: 'Bayt',
-    pkt: ['jiro xyz, ivme xyz, sıcaklık', 'ΔQ w, x, y, z', 'ΔV x, y, z'],
-    pktNote: 'Her yüksek hızlı paket [CR][LF] (0x0D 0x0A) ile sonlanır. Düşük hız modu aynı veriyi ASCII olarak verir, örn.',
     fiBtn: 'Firmware arayüzünün tamamı (PDF)',
-    oEyebrow: 'Sipariş bilgisi', oH: 'Parça numaranızı oluşturun.', oLead: 'Ürün serisi <span class="mono">OP020-016-11</span> — Ataletsel algılama ailesi, OPUS-Inertial-R serisi, mini dayanıklı ataletsel seri.',
-    grade: 'Sınıf', lite: 'Lite', standard: 'Standart', eh: 'Geniş aralık, yüksek performans', fn: 'Fonksiyon', na: '(L sınıfında yok)', ins: 'INS, harici destekli', oBtn: 'Bu parça için teklif isteyin', stdTitle: 'Standart sınıf (boş)',
+    oEyebrow: 'Sipariş bilgisi', oH: 'Parça numaranızı oluşturun.', oLead: 'Ürün serisi <span class="mono">OP020-016-11</span>: Ataletsel algılama ailesi, Type-R modelleri.',
     dlEyebrow: 'İndirmeler', dlH: 'Dokümantasyon.', gSw: 'Yazılım',
-    docs: ['Ürün Spesifikasyonu (PS)', 'Firmware Arayüzü (FI)', '3B STEP modeli', 'OPUS Device Manager', 'C / C++ gömülü API', 'Çözümlere Genel Bakış 2026'], swKind: 'Yazılım', apr: 'Nisan 2026',
+    docs: ['Ürün Spesifikasyonu (PS)', 'Firmware Arayüzü (FI)', '3B STEP modeli', 'OPUS Device Manager'], swKind: 'Yazılım', apr: 'Nisan 2026',
     faqH: 'Sıkça sorulan sorular.',
     faqs: [
       { q: 'OPUS-Inertial-R-L-I ile R-L-V arasındaki fark nedir?', a: '-I modeli; kalibre ve filtrelenmiş ivme, açısal hız, sıcaklık ve Δθ / ΔV vektörleri veren bir IMU’dur. -V modeli ise ek olarak 1 kHz’e kadar roll & pitch ve referanssız yaw veren bir VRU’dur (dikey referans ünitesi).' },
-      { q: 'R-L hangi arayüzü kullanır?', a: 'R-L cihazları endüstri standardı RS422 arayüzüyle gelir. USB ve UART talep üzerine sunulur. Varsayılan seri yapılandırma 921600 baud, 8N1’dir.' },
-      { q: 'R-L ne kadar güç tüketir?', a: 'Tipik güç tüketimi 5 V’ta 220 mW’tır; giriş aralığı 4,5 V – 5,5 V’tur.' },
-      { q: 'R-L hangi jiroskop aralığını destekler?', a: 'Jiroskop aralığı kullanıcı tarafından ±125 °/s’den ±4000 °/s’ye kadar seçilebilir; 3 °/h bias kararlılığı ve 0,005 °/s/√Hz gürültü yoğunluğu sunar.' },
-      { q: 'Cihazı sahada kalibre edebilir miyim?', a: 'Evet. $GYCAL sahada jiroskop kalibrasyonu yapar, $SETACCELPARAMS ise ivmeölçer ofset ve ölçeğini eksen bazında ayarlar. $FACTORYRESET her zaman OPUS’un cihaza özel fabrika kalibrasyonunu geri yükler.' },
+      { q: 'R-L cihazları hangi arayüzü kullanır?', a: 'R-L cihazlarında standart olarak UART arayüzü bulunur. Talep üzerine USB veya RS422 olarak yapılandırılabilir. Cihazlar bir yapılandırmada yalnızca tek portu destekler.' },
+      { q: 'Giriş gerilimi 4,5 V – 5,5 V dışında yapılandırılabilir mi?', a: 'Cihazlar, maliyeti düşük tutmak için varsayılan olarak 4,5 V – 5,5 V girişi destekler. 4,5 V – 15 V veya 4,5 V – 30 V destekleyecek şekilde yapılandırılabilir. Bu tür talepler için teknik ekibimizle iletişime geçin.' },
+      { q: 'Cihazı sahada kalibre edebilir miyim?', a: 'Evet. $GYCAL çalışma sırasında jiroskop kalibrasyonu yapar, $SETACCELPARAMS ise ivmeölçer ofset ve ölçeğini eksen bazında ayarlar. $FACTORYRESET her zaman OPUS’un cihaza özel fabrika kalibrasyonunu geri yükler.' },
     ],
-    ctaT: 'R-L’yi sisteminize entegre etmeye hazır mısınız?', ctaX: 'Fiyat, değerlendirme ünitesi veya özel arayüz seçenekleri (USB / UART) isteyin. 24 saat içinde yanıt veriyoruz.',
-    schema: '30 × 30 × 10 mm eloksallı alüminyum gövdede RS422 arayüzlü en küçük tak-çalıştır dayanıklı IMU / VRU. ±4000 °/s jiroskop, ±15 g ivmeölçer, 1 kHz’e kadar çıkış, tipik 220 mW.',
+    ctaT: 'R-L’yi sisteminize entegre etmeye hazır mısınız?', ctaX: 'Fiyat, değerlendirme ünitesi veya özel arayüz seçenekleri (USB / RS422) isteyin. 24 saat içinde yanıt veriyoruz.',
+    schema: '30 × 30 × 10 mm eloksallı alüminyum gövdede UART arayüzlü (talep üzerine USB / RS422), uygun maliyetli tak-çalıştır dayanıklı IMU / VRU. ±4000 °/s jiroskop, ±15 g ivmeölçer, 1 kHz’e kadar çıkış, tipik 220 mW.',
   },
   de: {
     title: 'OPUS-Inertial-R-L Robuste Miniatur-IMU / VRU',
-    desc: 'OPUS-Inertial-R-L: die kleinste robuste Plug-&-Play-IMU / VRU. 30 × 30 × 10 mm, 13 g, RS422, ±4000 °/s Gyro, 3 °/h Bias-Stabilität, bis zu 1 kHz, 220 mW. Bestellcode OP020-016-11-L.',
+    desc: 'OPUS-Inertial-R-L: kosteneffiziente robuste Plug-&-Play-IMU / VRU. 30 × 30 × 10 mm, 13 g, UART (USB / RS422 auf Anfrage), ±4000 °/s Gyro, 3 °/h Bias-Stabilität, bis zu 1 kHz, 220 mW.',
     eyebrow: 'Neu · OPUS-Inertial-R-L-Serie', h1: 'Robuste Miniatur-<br /><em>IMU / VRU.</em>',
-    lead: 'Die kleinste Plug-&-Play-IMU / VRU der Branche. Industriestandard RS422 in einem 30 × 30 mm Gehäuse mit einfacher Montage – ideal für batteriebetriebene UAVs, AGVs und jedes System, das schnelle Roll- und Pitch-Daten benötigt.',
+    lead: 'Kosteneffiziente Plug-&-Play-IMU / VRU. UART- / USB*- / RS422*-Optionen in einem 30 × 30 mm Gehäuse mit einfacher Montage. Ideal für UAVs, UGVs und jedes System, das schnelle IMU-, Roll- und Pitch-Daten benötigt.', note: '* Auf Anfrage.',
     heroAlt: 'Robuste IMU OPUS-Inertial-R-L mit Harting-Steckverbinder und X- / Y- / Z-Achsmarkierung', psBtn: 'Produktdatenblatt',
-    tabs: ['Überblick', 'Technische Daten', 'Mechanik', 'Firmware-Schnittstelle', 'Bestellcode', 'Downloads', 'FAQ'],
+    tabs: ['Überblick', 'Technische Daten', 'Firmware-Schnittstelle', 'Bestellcode', 'Downloads', 'FAQ'],
     kpi: ['Gyro-Messbereich', 'Gyro-Bias-Stabilität', 'Mess- / Lage-ODR', 'Typisch bei 5 V'],
     ovEyebrow: 'Überblick', ovH: 'Leicht bei den Kosten.<br />Nicht bei der Leistung.',
     ov1: 'Die Lite-Modelle (R-L) setzen bewusst auf das Gleichgewicht zwischen Kosten und Leistung: ein wettbewerbsfähiger Preis ohne Abstriche bei der Messqualität. Ein ±4000 °/s Gyroskop mit gutem Bias- und Rauschverhalten sorgt auch bei anspruchsvollen Drehbewegungen für Genauigkeit.',
-    ov2: 'Geringe Leistungsaufnahme, hohe Ausgaberate und eine kosteneffiziente Bauweise machen R-L-Geräte ideal für batteriebetriebene Systeme.',
-    keyH: 'Hauptmerkmale', key: ['Kalibrierte / gefilterte Inertialmessungen', 'Bis zu 1 kHz Messausgabe', 'Präzises Roll / Pitch, unreferenzierter Yaw', 'Bis zu 1 kHz Lageausgabe (-V-Modelle)', 'Durchdachte Montage, 30 × 30 × 10 mm', 'RS422 (USB, UART auf Anfrage)', 'Low-Power-Design'],
-    appH: 'Anwendungen', apps: ['Indoor- / Outdoor-Navigation', 'Robotik', 'UAVs / UGVs', 'Batteriebetriebene Systeme', 'Autonome Landfahrzeuge', 'Lenksysteme'],
-    sEyebrow: 'Technische Daten', sH: 'Jede Zahl, die zählt.', imuH: 'IMU-Sensordaten',
+    keyH: 'Hauptmerkmale', key: ['Kalibrierte / gefilterte Inertialmessungen', 'Bis zu 1 kHz Messausgabe', 'Präzises Roll / Pitch, unreferenzierter Yaw (-V-Modelle)', '30 × 30 × 10 mm', 'UART (USB, RS422 auf Anfrage)', 'Low-Power-Design'],
+    appH: 'Anwendungen', apps: ['UAVs / UGVs', 'Robotik', 'Batteriebetriebene Systeme', 'Stabilisierung', 'Navigation'],
+    sEyebrow: 'Technische Daten', imuH: 'IMU-Sensordaten',
     spec: 'Merkmal', accel: 'Beschleunigungssensor', gyro: 'Gyroskop', baro: 'Barometer (auf Anfrage)',
-    imuRows: ['Messbereich', 'Nichtlinearität', 'Bias-Stabilität', 'Random Walk', 'Rauschdichte', 'Bandbreite', 'Abtastrate', 'Ausgaberate'], upTo1k: 'Bis zu 1000 Hz (IMU)',
+    imuRows: ['Messbereich', 'Bias-Stabilität', 'Rauschdichte', 'Abtastrate', 'Ausgaberate'], upTo1k: 'Bis zu 1000 Hz (IMU)',
     outH: 'Datenausgaben', outCol: 'Datenausgabe', yes: 'Ja',
-    outs: ['Beschleunigung', 'Drehrate', 'Druck', 'Umgebungstemperatur', 'Δθ-, ΔV-Vektoren', 'Kompensierte Beschleunigung & Drehrate', 'Druckhöhe', 'Roll & Pitch', 'Yaw (unreferenziert)', 'OPUS-Firmware-Schnittstelle', 'RS422'],
-    vruH: 'VRU-Leistung', vru: [['Pitch / Roll (statisch)', '0,5°'], ['Pitch / Roll (dynamisch)', 'TBD']],
-    altH: 'Druckhöhenmesser', alt: [['Höhenbereich', '0 – 9.000 m'], ['Auflösung', '0,006 mbar'], ['Relative Genauigkeit', '± 0,03 mbar']],
+    outs: ['Beschleunigung', 'Drehrate', 'Druck (auf Anfrage)', 'Umgebungstemperatur', 'Δθ-, ΔV-Vektoren', 'Druckhöhe', 'Roll & Pitch', 'Yaw (unreferenziert)', 'OPUS-Firmware-Schnittstelle'],
+    vruH: 'VRU-Leistung', vru: [['Pitch / Roll (statisch)', '0,5°']],
+    altH: 'Druckhöhenmesser', alt: [['Höhenbereich', '0 – 9.000 m'], ['Relative Genauigkeit', '± 0,03 mbar']],
     intH: 'Integration &amp; Betriebsbedingungen',
-    int: [['Eingangsspannung (V<sub>in</sub>)', '4,5 V ≤ V<sub>in</sub> ≤ 5,5 V'], ['Leistungsaufnahme', '220 mW (typ.)'], ['Betriebstemperatur', 'TBD'], ['Temperaturkompensation', 'Gesamter Arbeitsbereich'], ['Schnittstellen', 'RS422'], ['Ausgaberate (ODR<sub>max</sub>)', 'Bis zu 1 kHz (Messung oder Lage)'], ['Protokoll', 'Proprietäre OPUS-Firmware-Schnittstelle, NMEA 0183*'], ['SDK-Unterstützung', 'C / C++-APIs für Embedded-Entwicklung*']],
-    phyH: 'Mechanische Daten', phy: [['Abmessungen', '30 × 30 × 10 mm'], ['Gewicht', '13 g'], ['Gehäuse', 'Eloxiertes Aluminium'], ['Steckverbinder', 'Harting 15150122601000 (aktuell)<br />Harwin M80-5300642 (künftige Versionen)']],
-    sFoot: '* NMEA 0183, NMEA 2000 und C / C++-APIs sind in Entwicklung und erscheinen in Kürze. Einige aufgeführte Ausgaben sind hardwareseitig vorbereitet und werden mit kommenden Firmware-Updates über den OPUS Device Manager freigeschaltet.',
-    mEyebrow: 'Mechanik &amp; Koordinatensystem', mH: 'Für einfachen Einbau konstruiert.',
-    mLead: 'Zwei unverlierbare M3-Schrauben, ein Ø2 mm Passstift und ein 12-poliger Harting-har-flex-Steckverbinder. Positive Winkel verlaufen gegen den Uhrzeigersinn um jede Achse; die 3D-Orientierung folgt der Reihenfolge z-y′-x″ (Yaw-Pitch-Roll).',
-    mechAlt: 'Maßzeichnung der OPUS-Inertial-R-L mit Abmessungen, Befestigungsbohrungen und Steckerdetail', mechCap: 'Maßzeichnung (Maße in mm)',
-    frameAlt: 'Sensor-Koordinatensystem: +X Roll, +Y Pitch, +Z Yaw', frameCap: 'Sensor-Koordinatensystem (Draufsicht)', frontAlt: 'OPUS-Inertial-R-L mit Steckverbinder und Achsmarkierung',
-    fwEyebrow: 'Firmware-Schnittstelle', fwH: 'Die einfachste Firmware-Schnittstelle <span class="text-metal">ihrer Klasse.</span>',
+    int: [['Eingangsspannung (V<sub>in</sub>)', '4,5 V ≤ V<sub>in</sub> ≤ 5,5 V'], ['Leistungsaufnahme', '220 mW (typ.)'], ['Betriebstemperatur', 'TBD'], ['Temperaturkompensation', 'Gesamter Arbeitsbereich'], ['Schnittstellen', 'UART (USB / RS422 auf Anfrage)'], ['Ausgaberate (ODR<sub>max</sub>)', 'Bis zu 1 kHz (Messung oder Lage)']],
+    phyH: 'Mechanische Daten', phy: [['Abmessungen', '30 × 30 × 10 mm'], ['Gewicht', '13 g'], ['Gehäuse', 'Eloxiertes Aluminium'], ['Steckverbinder', 'Harting 15150122601000 (aktuell)<br />Harwin M80 / G125-Serie (künftige Versionen)']],
+    sFoot: 'Einige aufgeführte Ausgaben sind hardwareseitig vorbereitet und werden mit kommenden Firmware-Updates über den OPUS Device Manager freigeschaltet.',
+    fwEyebrow: 'Firmware-Schnittstelle',
     fwLead: 'Jeder Befehl beginnt mit <code class="mono">$</code> und endet mit <code class="mono">[CR][LF]</code>. USB und UART arbeiten mit 921600 Baud, 8N1. Die meisten Befehle folgen einer einfachen <code class="mono">$SET</code> / <code class="mono">$GET</code>-Struktur.',
     groups: { device: 'Gerät', filter: 'IMU-Filterung', output: 'Ausgabekonfiguration', cal: 'Kalibrierung', data: 'Datenausgabe' },
     cmd: {
       device: ['Liefert Gerätetyp, Hardware-Revision und Seriennummer.', 'Meldet ODR, Geschwindigkeitsmodus, Datentyp, Kalibrier- und Filterstatus.'],
-      filter: ['IIR-Tiefpass 2. Ordnung für den Beschleunigungssensor – fünf Stufen (0–4) mit 800, 155, 32, 8 und 2 Hz Grenzfrequenz.', 'Butterworth 2.–4. Ordnung, 10–500 Hz Grenzfrequenz (Standard 2. Ordnung, 70 Hz).', 'IIR-Tiefpass für das Gyroskop – fünf Optionen von 100 Hz bis 400 Hz.', 'Butterworth 2.–4. Ordnung, 10–500 Hz Grenzfrequenz (Standard 2. Ordnung, 70 Hz).', 'Gyroskopbasierter komplementärer Rauschfilter.', 'Gibt die gesamte aktive Filterkette zurück.'],
-      output: ['Binär (High-Speed) oder ASCII (Low-Speed); Bitfeld für IMU, ΔQ und ΔV.', 'Ausgaberate ≈ 1024 / n Hz, bis zu 1 kHz.', '±125, ±250, ±500, ±1000, ±2000 oder ±4000 °/s.', '±2, ±4, ±8 oder ±16 g.', 'Beschleunigung vorübergehend aus dem Gyroskop schätzen.'],
+      filter: ['IIR-Tiefpass für den Beschleunigungssensor mit verschiedenen Grenzfrequenzen.', 'Butterworth 2.–4. Ordnung, 10–500 Hz Grenzfrequenz (Standard 2. Ordnung, 70 Hz).', 'IIR-Tiefpass für das Gyroskop mit verschiedenen Grenzfrequenzen.', 'Butterworth 2.–4. Ordnung, 10–500 Hz Grenzfrequenz (Standard 2. Ordnung, 70 Hz).', 'Gyroskopbasierter komplementärer Rauschfilter.'],
+      output: ['Binär (High-Speed) oder ASCII (Low-Speed); Bitfeld für IMU, ΔQ und ΔV.', 'Ausgaberate ≈ 1024 / n Hz, bis zu 1 kHz.', '±125, ±250, ±500, ±1000, ±2000 oder ±4000 °/s.', '±2, ±4, ±8 oder ±16 g.'],
       cal: ['Gyroskop-Kalibrierung im Feld (≈ 5 s, ruhig halten).', 'Offset- & Skalenabgleich des Beschleunigungssensors je Achse.', 'Kalibrierung dauerhaft speichern.', 'Zurück zur individuellen OPUS-Werkskalibrierung.'],
       data: ['Startet das Streaming gemäß Konfiguration.', 'Stoppt das Streaming bis zum nächsten $GO.'],
     },
-    lpfH: 'Gyroskop-LPF-Optionen', lpfCap: 'Tiefpassfilter-Optionen des Gyroskops mit Verzögerung und Grenzfrequenz', cmdCol: 'Befehl', delay: 'Gesamtverzögerung', cutoff: '≈ Grenzfrequenz',
-    pktH: 'High-Speed-Paketformat', pktCap: 'Binäre High-Speed-Pakettypen', type: 'Typ', header: 'Header', body: 'Nutzdaten (float32)', bytes: 'Bytes',
-    pkt: ['Gyro xyz, Accel xyz, Temp.', 'ΔQ w, x, y, z', 'ΔV x, y, z'],
-    pktNote: 'Jedes High-Speed-Paket endet mit [CR][LF] (0x0D 0x0A). Der Low-Speed-Modus gibt dieselben Daten als ASCII aus, z. B.',
     fiBtn: 'Vollständige Firmware-Schnittstelle (PDF)',
-    oEyebrow: 'Bestellinformationen', oH: 'Stellen Sie Ihre Teilenummer zusammen.', oLead: 'Produktserie <span class="mono">OP020-016-11</span> — Inertialsensorik-Familie, OPUS-Inertial-R-Serie, robuste Mini-Inertialserie.',
-    grade: 'Klasse', lite: 'Lite', standard: 'Standard', eh: 'Erweiterter Bereich, High-Performance', fn: 'Funktion', na: '(nicht in L-Klasse)', ins: 'INS, extern gestützt', oBtn: 'Angebot für diese Teilenummer anfordern', stdTitle: 'Standardklasse (leer)',
+    oEyebrow: 'Bestellinformationen', oH: 'Stellen Sie Ihre Teilenummer zusammen.', oLead: 'Produktserie <span class="mono">OP020-016-11</span>: Inertialsensorik-Familie, Type-R-Modelle.',
     dlEyebrow: 'Downloads', dlH: 'Dokumentation.', gSw: 'Software',
-    docs: ['Produktdatenblatt (PS)', 'Firmware-Schnittstelle (FI)', '3D-STEP-Modell', 'OPUS Device Manager', 'C / C++ Embedded-API', 'Lösungsübersicht 2026'], swKind: 'Software', apr: 'April 2026',
+    docs: ['Produktdatenblatt (PS)', 'Firmware-Schnittstelle (FI)', '3D-STEP-Modell', 'OPUS Device Manager'], swKind: 'Software', apr: 'April 2026',
     faqH: 'Häufig gestellte Fragen.',
     faqs: [
       { q: 'Was ist der Unterschied zwischen OPUS-Inertial-R-L-I und R-L-V?', a: 'Das -I-Modell ist eine IMU, die kalibrierte, gefilterte Beschleunigung, Drehrate, Temperatur sowie Δθ- / ΔV-Vektoren ausgibt. Das -V-Modell ist eine VRU (Vertical Reference Unit), die zusätzlich Roll & Pitch und unreferenzierten Yaw mit bis zu 1 kHz liefert.' },
-      { q: 'Welche Schnittstelle nutzt die R-L?', a: 'R-L-Geräte werden mit einer RS422-Schnittstelle nach Industriestandard ausgeliefert. USB und UART sind auf Anfrage erhältlich. Die serielle Standardkonfiguration ist 921600 Baud, 8N1.' },
-      { q: 'Wie hoch ist die Leistungsaufnahme der R-L?', a: 'Die typische Leistungsaufnahme beträgt 220 mW bei 5 V, bei einem Eingangsbereich von 4,5 V bis 5,5 V.' },
-      { q: 'Welchen Gyro-Messbereich unterstützt die R-L?', a: 'Der Gyro-Messbereich ist von ±125 °/s bis ±4000 °/s wählbar, mit 3 °/h Bias-Stabilität und 0,005 °/s/√Hz Rauschdichte.' },
-      { q: 'Kann ich das Gerät im Feld kalibrieren?', a: 'Ja. $GYCAL führt eine Gyroskop-Kalibrierung im Feld durch, $SETACCELPARAMS gleicht Offset und Skalierung des Beschleunigungssensors je Achse ab. $FACTORYRESET stellt jederzeit die individuelle Werkskalibrierung von OPUS wieder her.' },
+      { q: 'Welche Schnittstelle nutzen R-L-Geräte?', a: 'R-L-Geräte haben standardmäßig eine UART-Schnittstelle. Auf Anfrage können sie mit USB oder RS422 konfiguriert werden. Pro Konfiguration wird nur ein Port unterstützt.' },
+      { q: 'Ist eine andere Eingangsspannung als 4,5 V – 5,5 V möglich?', a: 'Aus Kostengründen unterstützen die Geräte standardmäßig 4,5 V – 5,5 V. Sie lassen sich für 4,5 V – 15 V oder 4,5 V – 30 V konfigurieren. Wenden Sie sich dafür bitte an unser Technik-Team.' },
+      { q: 'Kann ich das Gerät im Feld kalibrieren?', a: 'Ja. $GYCAL führt eine Gyroskop-Kalibrierung im laufenden Betrieb durch, $SETACCELPARAMS gleicht Offset und Skalierung des Beschleunigungssensors je Achse ab. $FACTORYRESET stellt jederzeit die individuelle Werkskalibrierung von OPUS wieder her.' },
     ],
-    ctaT: 'Bereit, die R-L zu integrieren?', ctaX: 'Fordern Sie Preise, Evaluierungsmuster oder kundenspezifische Schnittstellen (USB / UART) an. Wir antworten innerhalb von 24 Stunden.',
-    schema: 'Kleinste robuste Plug-&-Play-IMU / VRU mit RS422-Schnittstelle im eloxierten Aluminiumgehäuse mit 30 × 30 × 10 mm. ±4000 °/s Gyroskop, ±15 g Beschleunigungssensor, bis zu 1 kHz Ausgabe, typisch 220 mW.',
+    ctaT: 'Bereit, die R-L zu integrieren?', ctaX: 'Fordern Sie Preise, Evaluierungsmuster oder kundenspezifische Schnittstellen (USB / RS422) an. Wir antworten innerhalb von 24 Stunden.',
+    schema: 'Kosteneffiziente robuste Plug-&-Play-IMU / VRU mit UART-Schnittstelle (USB / RS422 auf Anfrage) im eloxierten Aluminiumgehäuse mit 30 × 30 × 10 mm. ±4000 °/s Gyroskop, ±15 g Beschleunigungssensor, bis zu 1 kHz Ausgabe, typisch 220 mW.',
   },
 };
 const t = T[lang];
 const crumbs = [{ name: u.nav.inertial, href: '/inertial-sensing' }, { name: 'Type-R', href: '/inertial-sensing/type-r' }, { name: 'R-L', href: '/inertial-sensing/type-r/opus-inertial-r-l' }];
-const tabIds = ['overview', 'specs', 'mechanical', 'firmware', 'order', 'resources', 'faq'];
-const outMatrix = [1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1];
+const tabIds = ['overview', 'specs', 'firmware', 'order', 'resources', 'faq'];
+const outMatrix = [1, 1, 1, 1, 1, 1, 0, 0, 1];
 const groups = (Object.keys(CMD) as (keyof typeof CMD)[]).map((k) => ({ title: t.groups[k], items: CMD[k].map((c, i) => [c, t.cmd[k][i]]) }));
-const contactBase = l('/contact');
 ---
 <Base
   title={t.title}
@@ -221,12 +185,12 @@ const contactBase = l('/contact');
     productSchema({
       name: 'OPUS-Inertial-R-L Miniature Rugged IMU / VRU', sku: 'OP020-016-11-L',
       description: t.schema, image: '/og/og-r-l.jpg', path: l('/inertial-sensing/type-r/opus-inertial-r-l'),
-      properties: [['Dimensions', '30 × 30 × 10 mm'], ['Weight', '13 g'], ['Gyroscope range', '±4000 °/s'], ['Gyroscope bias stability', '3 °/h'], ['Accelerometer range', '±15 g'], ['Output data rate', 'Up to 1000 Hz'], ['Interface', 'RS422'], ['Input voltage', '4.5 V – 5.5 V'], ['Power consumption', '220 mW typ.'], ['Enclosure', 'Anodized aluminium']],
+      properties: [['Dimensions', '30 × 30 × 10 mm'], ['Weight', '13 g'], ['Gyroscope range', '±4000 °/s'], ['Gyroscope bias stability', '3 °/h'], ['Accelerometer range', '±15 g'], ['Output data rate', 'Up to 1000 Hz'], ['Interface', 'UART (USB / RS422 on request)'], ['Input voltage', '4.5 V – 5.5 V'], ['Power consumption', '220 mW typ.'], ['Enclosure', 'Anodized aluminium']],
     }),
     faqSchema(t.faqs),
   ]}
 >
-  <PageHero eyebrow={t.eyebrow} title={t.h1} lead={t.lead} crumbs={crumbs} image={rlBlack} imageAlt={t.heroAlt}>
+  <PageHero eyebrow={t.eyebrow} title={t.h1} lead={t.lead} note={t.note} crumbs={crumbs} image={rlBlack} imageAlt={t.heroAlt} readout="attitude">
     <div class="btn-row mt-1">
       <a href={l('/contact?topic=rfq&product=OPUS-Inertial-R-L#rfq')} class="btn btn--accent">{u.rfq} <Icon name="arrow" /></a>
       <a href="/docs/EN_PS_OPUS-Inertial-R-L_REV1.0.1.pdf" class="btn btn--ghost-dark" target="_blank" rel="noopener"><Icon name="download" /> {t.psBtn}</a>
@@ -237,7 +201,7 @@ const contactBase = l('/contact');
     <div class="container"><ul>{tabIds.map((id, i) => <li><a href={`#${id}`}>{t.tabs[i]}</a></li>)}</ul></div>
   </nav>
 
-  <section class="section" id="overview" aria-labelledby="ov-h">
+  <section class="section section--kpi" id="overview" aria-labelledby="ov-h">
     <div class="container">
       <div class="kpis" data-reveal>
         <div class="kpi"><div class="kpi__v">±4000<small>°/s</small></div><div class="kpi__l">{t.kpi[0]}</div></div>
@@ -250,7 +214,6 @@ const contactBase = l('/contact');
           <p class="eyebrow">{t.ovEyebrow}</p>
           <h2 id="ov-h" class="h1" set:html={t.ovH} />
           <p class="lead">{t.ov1}</p>
-          <p class="lead">{t.ov2}</p>
         </div>
         <div class="grid grid-2">
           <div class="card"><h3 class="h3">{t.keyH}</h3><ul class="check-list mt-2 sm">{t.key.map((x) => <li>{x}</li>)}</ul></div>
@@ -262,18 +225,15 @@ const contactBase = l('/contact');
 
   <section class="section section--alt" id="specs" aria-labelledby="specs-h">
     <div class="container">
-      <div class="section-head"><p class="eyebrow">{t.sEyebrow}</p><h2 id="specs-h" class="h1">{t.sH}</h2></div>
+      <div class="section-head"><h2 id="specs-h" class="eyebrow">{t.sEyebrow}</h2></div>
       <h3 class="h3 mb">{t.imuH}</h3>
       <SpecTable caption={t.imuH} head={[t.spec, t.accel, t.gyro, t.baro]}
         rows={[
           [t.imuRows[0], '±15 g', '±4000 °/s', '300 – 1250 mbar'],
-          [t.imuRows[1], '0.5 %FS', '0.01 %FS', '—'],
-          [t.imuRows[2], '50 µg', '3 °/h', '—'],
-          [t.imuRows[3], '0.03 m/s/√h', '< 0.25 °/√h', '—'],
-          [t.imuRows[4], '< 150 µg/√Hz', '0.005 °/s/√Hz', '—'],
-          [t.imuRows[5], '400 Hz', '500 Hz', '—'],
-          [t.imuRows[6], '2000 Hz', '2000 Hz', '50 Hz'],
-          [t.imuRows[7], t.upTo1k, t.upTo1k, '—'],
+          [t.imuRows[1], '50 µg', '3 °/h', '—'],
+          [t.imuRows[2], '&lt; 150 µg/√Hz', '0.005 °/s/√Hz', '—'],
+          [t.imuRows[3], '2000 Hz', '2000 Hz', '50 Hz'],
+          [t.imuRows[4], t.upTo1k, t.upTo1k, '—'],
         ]} />
 
       <div class="grid grid-2 mt-4">
@@ -282,7 +242,7 @@ const contactBase = l('/contact');
           <div class="table-wrap">
             <table class="spec-table outputs">
               <caption class="sr-only">{t.outH}</caption>
-              <thead><tr><th scope="col">{t.outCol}</th><th scope="col">RL-I</th><th scope="col">RL-V</th></tr></thead>
+              <thead><tr><th scope="col">{t.outCol}</th><th scope="col">R-L-I</th><th scope="col">R-L-V</th></tr></thead>
               <tbody>
                 {t.outs.map((k, i) => (
                   <tr><th scope="row">{k}</th><td>{outMatrix[i] ? <span class="dot-yes" aria-label={t.yes}></span> : <span class="muted">—</span>}</td><td><span class="dot-yes" aria-label={t.yes}></span></td></tr>
@@ -305,25 +265,11 @@ const contactBase = l('/contact');
     </div>
   </section>
 
-  <section class="section" id="mechanical" aria-labelledby="mech-h">
-    <div class="container">
-      <div class="section-head"><p class="eyebrow" set:html={t.mEyebrow} /><h2 id="mech-h" class="h1">{t.mH}</h2><p class="lead">{t.mLead}</p></div>
-      <div class="mech">
-        <figure class="frame"><Image src={mech} alt={t.mechAlt} widths={[600, 900]} sizes="(max-width: 900px) 92vw, 700px" /><figcaption class="muted">{t.mechCap}</figcaption></figure>
-        <div class="mech__side">
-          <figure class="frame"><Image src={frame} alt={t.frameAlt} widths={[297]} sizes="300px" /><figcaption class="muted">{t.frameCap}</figcaption></figure>
-          <figure class="frame dark"><Image src={rlFront} alt={t.frontAlt} widths={[300]} sizes="300px" /></figure>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="section section--dark" id="firmware" aria-labelledby="fw-h">
     <div class="bg-grid"></div>
     <div class="container" style="position:relative">
       <div class="section-head">
-        <p class="eyebrow">{t.fwEyebrow}</p>
-        <h2 id="fw-h" class="h1" set:html={t.fwH} />
+        <h2 id="fw-h" class="eyebrow">{t.fwEyebrow}</h2>
         <p class="lead" set:html={t.fwLead} />
       </div>
       <div class="cmds">
@@ -335,35 +281,6 @@ const contactBase = l('/contact');
         ))}
       </div>
 
-      <div class="grid grid-2 mt-6">
-        <div>
-          <h3 class="h3 mb">{t.lpfH}</h3>
-          <div class="table-wrap dark-table">
-            <table class="spec-table">
-              <caption class="sr-only">{t.lpfCap}</caption>
-              <thead><tr><th scope="col">{t.cmdCol}</th><th scope="col">{t.delay}</th><th scope="col">{t.cutoff}</th></tr></thead>
-              <tbody>
-                {[['$SETGYROLPF,0', '700 µs', '1000 Hz'], ['$SETGYROLPF,1', '2900 µs', '100 Hz'], ['$SETGYROLPF,2', '2000 µs', '150 Hz'], ['$SETGYROLPF,3', '1650 µs', '200 Hz'], ['$SETGYROLPF,4', '1400 µs', '250 Hz'], ['$SETGYROLPF,5', '1100 µs', '400 Hz']].map(([a, b, c]) => <tr><th scope="row" class="mono">{a}</th><td>{b}</td><td>{c}</td></tr>)}
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <div>
-          <h3 class="h3 mb">{t.pktH}</h3>
-          <div class="table-wrap dark-table">
-            <table class="spec-table">
-              <caption class="sr-only">{t.pktCap}</caption>
-              <thead><tr><th scope="col">{t.type}</th><th scope="col">{t.header}</th><th scope="col">{t.body}</th><th scope="col">{t.bytes}</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">IMU</th><td class="mono">0x00000001</td><td>{t.pkt[0]}</td><td>32</td></tr>
-                <tr><th scope="row">ΔQ</th><td class="mono">0x00000005</td><td>{t.pkt[1]}</td><td>20</td></tr>
-                <tr><th scope="row">ΔV</th><td class="mono">0x00000006</td><td>{t.pkt[2]}</td><td>16</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="footnote" style="color:var(--on-dark-3)">{t.pktNote} <span class="mono">$IMU,gx,gy,gz,ax,ay,az,temp</span>.</p>
-        </div>
-      </div>
       <div class="btn-row mt-4">
         <a href="/docs/EN_FI_OPUS-Inertial-R-L_REV1.0.pdf" class="btn btn--light" target="_blank" rel="noopener"><Icon name="download" /> {t.fiBtn}</a>
       </div>
@@ -373,29 +290,7 @@ const contactBase = l('/contact');
   <section class="section" id="order" aria-labelledby="order-h">
     <div class="container">
       <div class="section-head"><p class="eyebrow">{t.oEyebrow}</p><h2 id="order-h" class="h1">{t.oH}</h2><p class="lead" set:html={t.oLead} /></div>
-      <div class="order" data-order data-contact={contactBase} data-std-title={t.stdTitle}>
-        <div class="order__code mono" aria-live="polite">
-          <span>OP020-016-11</span><i>-</i><span data-out-grade>L</span><i>-</i><span data-out-fn>I</span>
-        </div>
-        <div class="order__opts">
-          <fieldset>
-            <legend>{t.grade}</legend>
-            <label><input type="radio" name="grade" value="L" checked /> <span><b>L</b> {t.lite}</span></label>
-            <label><input type="radio" name="grade" value="" /> <span><b>—</b> {t.standard}</span></label>
-            <label><input type="radio" name="grade" value="EH" /> <span><b>EH</b> {t.eh}</span></label>
-          </fieldset>
-          <fieldset>
-            <legend>{t.fn}</legend>
-            <label><input type="radio" name="fn" value="I" checked /> <span><b>I</b> IMU</span></label>
-            <label><input type="radio" name="fn" value="V" /> <span><b>V</b> VRU</span></label>
-            <label data-not-lite><input type="radio" name="fn" value="A" /> <span><b>A</b> AHRS <small>{t.na}</small></span></label>
-            <label data-not-lite><input type="radio" name="fn" value="N" /> <span><b>N</b> {t.ins} <small>{t.na}</small></span></label>
-          </fieldset>
-        </div>
-        <div class="order__cta">
-          <a class="btn btn--accent" data-order-link href={`${contactBase}?topic=rfq&product=OP020-016-11-L-I#rfq`}>{t.oBtn} <Icon name="arrow" /></a>
-        </div>
-      </div>
+      <OrderBuilder grade="L" />
     </div>
   </section>
 
@@ -410,8 +305,6 @@ const contactBase = l('/contact');
         ] },
         { title: t.gSw, docs: [
           { title: t.docs[3], kind: t.swKind },
-          { title: t.docs[4], kind: 'SDK', note: u.res.comingSoon },
-          { title: t.docs[5], kind: 'PDF', href: '/docs/OPUS-Embedded_Solutions-Overview_2026.pdf' },
         ] },
       ]} />
     </div>
@@ -419,7 +312,7 @@ const contactBase = l('/contact');
 
   <section class="section" id="faq" aria-labelledby="faq-h">
     <div class="container narrow">
-      <div class="section-head"><p class="eyebrow">{t.tabs[6]}</p><h2 id="faq-h" class="h1">{t.faqH}</h2></div>
+      <div class="section-head"><p class="eyebrow">{t.tabs[5]}</p><h2 id="faq-h" class="h1">{t.faqH}</h2></div>
       <div class="faq">
         {t.faqs.map((f) => <details><summary>{f.q}<Icon name="chevron" size={18} /></summary><p>{f.a}</p></details>)}
       </div>
@@ -433,13 +326,6 @@ const contactBase = l('/contact');
   .check-list.sm { font-size: 0.9rem; gap: 0.55rem; }
   .outputs td { text-align: center; }
   .outputs thead th:not(:first-child) { text-align: center; }
-  .mech { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.5rem; }
-  .mech__side { display: grid; gap: 1.5rem; }
-  .mech figure { margin: 0; display: grid; gap: 0.75rem; align-content: center; justify-items: center; }
-  .mech figcaption { font-size: 0.8rem; }
-  .mech .frame.dark { background: radial-gradient(70% 70% at 50% 45%, #1c2230, #0a0c11); border-color: #1d2230; }
-  @media (max-width: 900px) { .mech { grid-template-columns: 1fr; } }
-
   .section--dark code { color: #cfe0ff; background: rgba(255,255,255,0.06); padding: 0.05em 0.35em; border-radius: 5px; font-size: 0.88em; }
   .cmds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1rem; }
   .cmds__group { border: 1px solid var(--line-dark); border-radius: var(--radius-lg); padding: 1.25rem 1.4rem; background: rgba(255,255,255,0.02); }
@@ -448,49 +334,5 @@ const contactBase = l('/contact');
   .cmds dl > div { padding: 0.7rem 0; border-top: 1px solid var(--line-dark); }
   .cmds dt { font-size: 0.82rem; color: #fff; word-break: break-word; }
   .cmds dd { font-size: 0.85rem; color: var(--on-dark-3); margin-top: 0.2rem; }
-  .dark-table { background: rgba(255,255,255,0.02); border-color: var(--line-dark); }
-  .dark-table .spec-table thead th { background: rgba(255,255,255,0.04); color: var(--on-dark-3); border-color: var(--line-dark); }
-  .dark-table .spec-table th, .dark-table .spec-table td { border-color: var(--line-dark); color: var(--on-dark); }
-  .dark-table .spec-table tbody th { color: var(--on-dark-2); }
-  .dark-table .spec-table tbody tr:hover { background: rgba(255,255,255,0.03); }
-
-  .order { border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; background: var(--paper); }
-  .order__code { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; padding: clamp(1.25rem, 1rem + 2vw, 2.25rem); font-size: clamp(1.3rem, 0.9rem + 2vw, 2.4rem); font-weight: 600; letter-spacing: -0.02em; background: var(--ink); color: #fff; }
-  .order__code span { padding: 0.2em 0.5em; border-radius: 10px; background: rgba(255,255,255,0.06); border: 1px solid var(--line-dark-2); min-width: 1.6em; text-align: center; transition: background .3s; }
-  .order__code span[data-out-grade], .order__code span[data-out-fn] { background: rgba(61,107,255,0.2); border-color: rgba(122,162,255,0.45); color: #cfe0ff; }
-  .order__code i { font-style: normal; color: var(--on-dark-3); }
-  .order__opts { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; padding: clamp(1.25rem, 1rem + 2vw, 2.25rem); }
-  @media (max-width: 700px) { .order__opts { grid-template-columns: 1fr; } }
-  fieldset { border: 0; padding: 0; display: grid; gap: 0.5rem; }
-  legend { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.6rem; }
-  fieldset label { display: flex; align-items: center; gap: 0.75rem; padding: 0.8rem 1rem; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; transition: border-color .2s, background .2s; font-size: 0.92rem; }
-  fieldset label:hover { border-color: var(--line-2); }
-  fieldset label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
-  fieldset label:has(input:disabled) { opacity: 0.45; cursor: not-allowed; }
-  fieldset input { accent-color: var(--accent); width: 18px; height: 18px; }
-  fieldset b { font-family: var(--font-mono); display: inline-block; min-width: 2.2em; }
-  fieldset small { color: var(--muted); }
-  .order__cta { padding: 0 clamp(1.25rem, 1rem + 2vw, 2.25rem) clamp(1.25rem, 1rem + 2vw, 2.25rem); }
 </style>
 
-<script>
-  const root = document.querySelector<HTMLElement>('[data-order]');
-  if (root) {
-    const g = root.querySelector('[data-out-grade]') as HTMLElement;
-    const f = root.querySelector('[data-out-fn]') as HTMLElement;
-    const link = root.querySelector('[data-order-link]') as HTMLAnchorElement;
-    const notLite = root.querySelectorAll<HTMLInputElement>('[data-not-lite] input');
-    const update = () => {
-      const grade = (root.querySelector('input[name=grade]:checked') as HTMLInputElement).value;
-      notLite.forEach((i) => (i.disabled = grade === 'L'));
-      let fnInput = root.querySelector('input[name=fn]:checked') as HTMLInputElement;
-      if (fnInput.disabled) { (root.querySelector('input[name=fn][value=I]') as HTMLInputElement).checked = true; fnInput = root.querySelector('input[name=fn]:checked') as HTMLInputElement; }
-      g.textContent = grade || '·'; g.title = grade ? '' : (root.dataset.stdTitle || '');
-      f.textContent = fnInput.value;
-      const code = ['OP020-016-11', grade, fnInput.value].filter(Boolean).join('-');
-      link.href = `${root.dataset.contact}?topic=rfq&product=${encodeURIComponent(code)}#rfq`;
-    };
-    root.addEventListener('change', update);
-    update();
-  }
-</script>

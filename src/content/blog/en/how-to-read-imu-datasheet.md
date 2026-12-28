@@ -13,7 +13,7 @@ cover: ../../../assets/blog/cover-imu-datasheet.jpg
 coverAlt: "Allan deviation plot of a MEMS gyroscope showing the angle random walk slope, the bias instability minimum and the rate random walk slope"
 links:
   - { title: "OPUS-Inertial-R-L specifications", href: "/inertial-sensing/type-r/opus-inertial-r-l#specs" }
-  - { title: "Type-P / P28-EH specifications", href: "/inertial-sensing/type-p#p28-eh" }
+  - { title: "Type-P / P28-EH specifications", href: "/inertial-sensing/type-p/opus-inertial-p28-eh#specs" }
   - { title: "Type-G specifications", href: "/inertial-sensing/type-g#specs" }
   - { title: "Datasheets & downloads", href: "/resources" }
 faq:

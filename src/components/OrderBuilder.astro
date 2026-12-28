@@ -1,0 +1,76 @@
+---
+// Type-R part number builder (OP020-016-11-<grade>-<function>).
+import Icon from './Icon.astro';
+import { getLang, useL } from '../i18n';
+const lang = getLang(Astro.url);
+const l = useL(lang);
+interface Props { grade?: 'L' | 'EH' }
+const { grade = 'L' } = Astro.props;
+const T = {
+  en: { grade: 'Grade', lite: 'Lite', eh: 'Extended range, high performance', fn: 'Function', na: '(N/A in L grade)', btn: 'Request quote for this part' },
+  tr: { grade: 'Sınıf', lite: 'Lite', eh: 'Geniş aralık, yüksek performans', fn: 'Fonksiyon', na: '(L sınıfında yok)', btn: 'Bu parça için teklif isteyin' },
+  de: { grade: 'Klasse', lite: 'Lite', eh: 'Erweiterter Bereich, High-Performance', fn: 'Funktion', na: '(nicht in L-Klasse)', btn: 'Angebot für diese Teilenummer anfordern' },
+};
+const t = T[lang];
+const fn = grade === 'L' ? 'I' : 'A';
+const contactBase = l('/contact');
+---
+<div class="order" data-order data-contact={contactBase}>
+  <div class="order__code mono" aria-live="polite">
+    <span>OP020-016-11</span><i>-</i><span data-out-grade>{grade}</span><i>-</i><span data-out-fn>{fn}</span>
+  </div>
+  <div class="order__opts">
+    <fieldset>
+      <legend>{t.grade}</legend>
+      <label><input type="radio" name="grade" value="L" checked={grade === 'L'} /> <span><b>L</b> {t.lite}</span></label>
+      <label><input type="radio" name="grade" value="EH" checked={grade === 'EH'} /> <span><b>EH</b> {t.eh}</span></label>
+    </fieldset>
+    <fieldset>
+      <legend>{t.fn}</legend>
+      <label><input type="radio" name="fn" value="I" checked={fn === 'I'} /> <span><b>I</b> IMU</span></label>
+      <label><input type="radio" name="fn" value="V" /> <span><b>V</b> VRU</span></label>
+      <label data-not-lite><input type="radio" name="fn" value="A" checked={fn === 'A'} /> <span><b>A</b> AHRS <small>{t.na}</small></span></label>
+    </fieldset>
+  </div>
+  <div class="order__cta">
+    <a class="btn btn--accent" data-order-link href={`${contactBase}?topic=rfq&product=OP020-016-11-${grade}-${fn}#rfq`}>{t.btn} <Icon name="arrow" /></a>
+  </div>
+</div>
+<style>
+  .order { border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; background: var(--paper); }
+  .order__code { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; padding: clamp(1.25rem, 1rem + 2vw, 2.25rem); font-size: clamp(1.3rem, 0.9rem + 2vw, 2.4rem); font-weight: 600; letter-spacing: -0.02em; background: var(--ink); color: #fff; }
+  .order__code span { padding: 0.2em 0.5em; border-radius: 10px; background: rgba(255,255,255,0.06); border: 1px solid var(--line-dark-2); min-width: 1.6em; text-align: center; transition: background .3s; }
+  .order__code span[data-out-grade], .order__code span[data-out-fn] { background: rgba(61,107,255,0.2); border-color: rgba(122,162,255,0.45); color: #cfe0ff; }
+  .order__code i { font-style: normal; color: var(--on-dark-3); }
+  .order__opts { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; padding: clamp(1.25rem, 1rem + 2vw, 2.25rem); }
+  @media (max-width: 700px) { .order__opts { grid-template-columns: 1fr; } }
+  fieldset { border: 0; padding: 0; display: grid; gap: 0.5rem; }
+  legend { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.6rem; }
+  fieldset label { display: flex; align-items: center; gap: 0.75rem; padding: 0.8rem 1rem; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; transition: border-color .2s, background .2s; font-size: 0.92rem; }
+  fieldset label:hover { border-color: var(--line-2); }
+  fieldset label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+  fieldset label:has(input:disabled) { opacity: 0.45; cursor: not-allowed; }
+  fieldset input { accent-color: var(--accent); width: 18px; height: 18px; }
+  fieldset b { font-family: var(--font-mono); display: inline-block; min-width: 2.2em; }
+  fieldset small { color: var(--muted); }
+  .order__cta { padding: 0 clamp(1.25rem, 1rem + 2vw, 2.25rem) clamp(1.25rem, 1rem + 2vw, 2.25rem); }
+</style>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-order]');
+  if (root) {
+    const g = root.querySelector('[data-out-grade]') as HTMLElement;
+    const f = root.querySelector('[data-out-fn]') as HTMLElement;
+    const link = root.querySelector('[data-order-link]') as HTMLAnchorElement;
+    const checked = (name: string) => root.querySelector(`input[name=${name}]:checked`) as HTMLInputElement;
+    const update = () => {
+      const grade = checked('grade').value;
+      root.querySelectorAll<HTMLInputElement>('[data-not-lite] input').forEach((i) => (i.disabled = grade === 'L'));
+      if (checked('fn').disabled) (root.querySelector('input[name=fn][value=I]') as HTMLInputElement).checked = true;
+      g.textContent = grade;
+      f.textContent = checked('fn').value;
+      link.href = `${root.dataset.contact}?topic=rfq&product=${encodeURIComponent(`OP020-016-11-${grade}-${f.textContent}`)}#rfq`;
+    };
+    root.addEventListener('change', update);
+    update();
+  }
+</script>

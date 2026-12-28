@@ -11,58 +11,50 @@ import { productSchema, faqSchema } from '../../../data/schema';
 import { getLang, useL, langPaths } from '../../../i18n';
 import { ui } from '../../../i18n/ui';
 import g from '../../../assets/products/g-module.png';
-import drone from '../../../assets/misc/scenario-drone.png';
 
 export function getStaticPaths() { return langPaths(); }
 const lang = getLang(Astro.url);
 const l = useL(lang);
 const u = ui(lang);
 
-const CMD = ['$SETOUTCONF,<protocol>,<type>', '$SETODR,<if>,<hs>,<ls>', '$SETLEVERARM,<x>,<y>,<z>', '$GETLEVERARM', '$SETGYROCF,<0|1>', '$SETMAGUSE / $SETACCELUSE', '$GETSTATEINFO', '$GETCALINFO'];
+const CMD = ['$SETOUTCONF,<protocol>,<type>', '$SETODR,<if>,<hs>,<ls>', '$SETLEVERARM,<x>,<y>,<z>', '$GETLEVERARM', '$GETSTATEINFO', '$GETCALINFO'];
 
 const T = {
   en: {
     title: 'OPUS-Inertial-G Rugged GNSS-INS (OP020-016-G)',
     desc: 'OPUS-Inertial-G: the smallest plug & play GNSS/INS. On-board GNSS, ±50 g / ±4000 °/s IMU, magnetometer and barometer in 31 × 31.5 × 10.5 mm, 17 g. 250 Hz INS, MAVLink, 4.5–30 V.',
     eyebrow: 'Type-G · Low-SWaP rugged GNSS-INS', h1: 'GNSS, IMU and barometer.<br /><em>One rugged navigator.</em>',
-    lead: 'OPUS-Inertial-G is the smallest plug & play GNSS/INS device in the industry. An on-board GNSS receiver, a ±50 g / ±4000 °/s IMU, a magnetometer and a barometer feed our EKF engine, which outputs position, velocity and attitude over MAVLink or the OPUS protocol.',
+    lead: 'OPUS-Inertial-G is the smallest plug & play GNSS/INS device in the industry. The devices include an on-board GNSS receiver, a high-performance IMU, a magnetometer and a barometer. Thanks to our proprietary INS filtering and dead-reckoning algorithm, they can output position, velocity and attitude when GNSS signals are lost. In addition to our ASCII and binary formats, the OPUS-Inertial-G series supports MAVLink, too.',
     alt: 'OPUS-Inertial-G rugged GNSS-INS module', psBtn: 'Product specification',
     tabs: ['Overview', 'Specifications', 'Firmware interface', 'Downloads', 'FAQ'],
     kpi: ['Accelerometer range', 'Gyroscope range', 'INS navigation output', 'Total weight'],
-    fEyebrow: 'Overview', fH: 'Navigation that keeps going.',
-    ov: 'The G series packs USB and UART (CAN FD on request) into a ≈ 31 mm square aluminium housing that takes 4.5 V to 30 V straight from the vehicle bus. At 250 mW it suits small unmanned platforms where every gram and milliwatt counts.',
-    features: ['Calibrated and filtered inertial measurements', 'Roll, pitch and heading from the on-board EKF', 'Up to 500 Hz measurement and attitude output', 'Up to 250 Hz integrated GNSS/INS position', 'On-board GNSS receiver plus external GNSS input', 'Δθ / ΔV coning and sculling integrals', '250 mW at 5 V, 4.5–30 V input', 'MAVLink, NMEA 0183 (in development) and OPUS protocol'],
-    appH: 'Applications', apps: ['UAVs and autopilots', 'UGVs and robotics', 'Guidance systems', 'Riding through GNSS outages', 'Defense platforms'],
-    outH: 'Data outputs', outs: ['Compensated acceleration and angular rate', 'Magnetic field, pressure, temperature', 'Euler angles, quaternion, rotation matrix', 'INS position and velocity (NED)', 'Onboard GNSS and external GNSS input'],
+    fEyebrow: 'Overview', fH: 'Built for GNSS-challenged environments.',
+    ov: 'Type-G modules communicate via USB / UART (CAN upon request) and are housed in a compact, ≈ 31 mm square aluminum enclosure. With a wide input voltage range of 4.5–30 V and a power consumption of 250 mW, they are well suited for unmanned platforms where low SWaP is a key requirement.',
+    features: ['Calibrated and filtered inertial measurements', 'Roll, pitch and heading from the on-board EKF', 'Up to 500 Hz measurement and attitude output', 'Up to 250 Hz integrated GNSS/INS position', 'Δθ / ΔV coning and sculling integrals', '250 mW at 5 V, 4.5–30 V input', 'MAVLink compatible'],
+    appH: 'Applications', apps: ['UAVs', 'Robotics', 'UGVs', 'Guidance Systems', 'GNSS Outages', 'Defense'],
+    outH: 'Data outputs', outs: ['Compensated IMU', 'Pressure Altitude', 'Orientation', 'INS Position and Velocity'],
     sEyebrow: 'Specifications', sH: 'Technical specifications.',
     sensH: 'Sensor specifications', spec: 'Specification', accel: 'Accelerometer', gyro: 'Gyroscope', mag: 'Magnetometer', baro: 'Barometer',
-    sRows: ['Range', 'Non-linearity', 'Bias stability', 'Random walk', 'Noise density', 'Bandwidth', 'Sampling rate', 'Output rate'],
-    upTo: 'Up to 500 Hz',
+    sRows: ['Range', 'Bias stability', 'Noise density', 'Bandwidth', 'Sampling rate'],
     ahrsH: 'AHRS performance', ahrs: [['Pitch / roll (static)', '0.5°'], ['Heading (magnetic)', '1°'], ['Measurement & attitude rate', 'Up to 500 Hz']],
     altH: 'Pressure altimeter', alt: [['Altitude range', '0 – 9,000 m'], ['Resolution', '0.01 mbar'], ['Relative accuracy', '±0.05 mbar']],
-    intH: 'Integration &amp; operating conditions', int: [['Input voltage', '4.5 V ≤ Vin ≤ 30 V'], ['Power consumption', '250 mW typ.'], ['Operating temperature', 'TBD'], ['Temperature compensation', 'Full working range'], ['Interfaces', 'CAN FD, UART, USB 2.0'], ['Output data rate', 'Up to 500 Hz measurement / AHRS<br />Up to 250 Hz INS attitude &amp; navigation'], ['Protocols', 'OPUS, MAVLink, NMEA 0183*'], ['SDK', 'C/C++ API for embedded targets*']],
+    intH: 'Integration &amp; operating conditions', int: [['Input voltage', '4.5 V ≤ Vin ≤ 30 V'], ['Power consumption', '250 mW typ.'], ['Operating temperature', 'TBD'], ['Temperature compensation', 'Full working range'], ['Interfaces', 'UART, USB, CAN (upon request)'], ['Output data rate', 'Up to 500 Hz measurement / AHRS<br />Up to 250 Hz INS attitude &amp; navigation'], ['Protocols', 'OPUS, MAVLink, NMEA 0183*']],
     phyH: 'Physical', phy: [['Dimensions', '31 × 31.5 × 10.5 mm'], ['Weight', '17 g'], ['Enclosure', 'Anodized aluminium'], ['Power / data connector', 'Harwin G125-MH10605M4P'], ['RF connector', 'MMCX male'], ['Order code', 'OP020-016-G']],
     sFoot: '* In development. Some outputs are hardware-ready and arrive with upcoming firmware releases. Values from Product Specification REV2.2; subject to change without notice.',
-    fwEyebrow: 'Firmware interface', fwH: 'Three protocols, <span class="text-metal">one serial line.</span>',
+    fwEyebrow: 'Firmware interface',
     fwLead: 'USB and UART run at 921600 baud, 8N1 by default. Every setting is made in the human-readable ASCII protocol; the data stream itself can be ASCII, high-speed binary or MAVLink.',
-    cmd: ['Pick the protocol (0 ASCII, 1 binary, 2 MAVLink) and a bit field for navigation, ΔV, ΔQ, quaternion, rotation matrix, Euler and IMU.', 'Output rate ≈ 512 / n Hz, set separately for binary and ASCII.', 'GNSS antenna position relative to the INS, in millimetres.', 'Read back the stored lever arm.', 'Gyro-based noise filter. Leave it off in GNSS/INS mode.', 'Magnetometer and accelerometer aiding. Apply in AHRS mode only.', 'Active ODR, protocol, calibration and filter status.', 'Calibration status of each sensor.'],
-    mavH: 'MAVLink out of the box', mav: 'Send <code>$SETOUTCONF,2,0</code> and the module streams a fixed MAVLink set that most autopilots read without extra drivers:', mavRows: [['HEARTBEAT', '1 Hz'], ['SCALED_IMU', '256 Hz'], ['ATTITUDE', '10 Hz'], ['GLOBAL_POSITION_INT', '5 Hz']],
-    laH: 'Lever arm, by example', la: 'The GNSS receiver reports where the antenna is; the INS reports where the sensor is. Tell the module the offset between them. With the antenna mounted 280 mm behind the unit along −x:',
-    pktH: 'Binary packets', type: 'Type', header: 'Header', body: 'Payload', bytes: 'Bytes',
-    pkt: ['Gyro, magnetometer, accelerometer, temperature', 'Roll, pitch, yaw', 'R11 … R33', 'Qw, Qx, Qy, Qz', 'posN/E/D, velN/E/D (origin = first valid fix)'],
+    cmd: ['Pick the protocol (0 ASCII, 1 binary, 2 MAVLink) and a bit field for navigation, ΔV, ΔQ, quaternion, rotation matrix, Euler and IMU.', 'Output rate ≈ 512 / n Hz, set separately for binary and ASCII.', 'GNSS antenna position relative to the INS, in millimetres.', 'Read back the stored lever arm.', 'Active ODR, protocol, calibration and filter status.', 'Calibration status of each sensor.'],
+    mavH: 'MAVLink', mav: 'Send <code>$SETOUTCONF,2,0</code> and the module streams below MAVLink messages:', mavRows: [['HEARTBEAT', '1 Hz'], ['SCALED_IMU', '256 Hz'], ['ATTITUDE', '10 Hz'], ['GLOBAL_POSITION_INT', '5 Hz']],
+    laH: 'Lever Arm', la: 'For proper output, set the GNSS antenna offset from the INS module. With the antenna mounted 280 mm behind the unit along −x:',
     fiBtn: 'Firmware interface (FI)',
-    scEyebrow: 'Example scenario', scH: 'From autopilot to <span class="text-metal">GPS-denied flight.</span>',
-    scLead: 'Use Type-G as the navigation core of a UAV autopilot, pair it with a camera for visual-aided navigation and let the INS carry the solution through GNSS outages.',
-    scList: ['UAV navigation / autopilot', 'Visual-aided navigation', 'GPS-denied navigation'],
-    scAlt: 'UAV and guided platform example scenario for OPUS navigation sensors',
-    dlEyebrow: 'Downloads', dlH: 'Documentation.', docs: ['Product Specification (PS)', 'Firmware Interface (FI)', 'Inertial Sensing Solutions Overview 2026', '3D STEP model', 'OPUS Device Manager'], sw: 'Software', gSw: 'Mechanical & software',
+    dlEyebrow: 'Downloads', dlH: 'Documentation.', docs: ['Product Specification (PS)', 'Firmware Interface (FI)', '3D STEP model', 'OPUS Device Manager'], sw: 'Software', gSw: 'Mechanical & software',
     faqH: 'Frequently asked questions.',
     faqs: [
-      { q: 'What is OPUS-Inertial-G?', a: 'OPUS-Inertial-G (order code OP020-016-G) is a rugged GNSS-aided inertial navigation system. It combines an on-board GNSS receiver, a ±50 g accelerometer, a ±4000 °/s gyroscope, a magnetometer and a barometer in a 31 × 31.5 × 10.5 mm, 17 g aluminium enclosure, and outputs position, velocity and attitude at up to 250 Hz.' },
-      { q: 'Does it work with PX4 or ArduPilot?', a: 'The module outputs standard MAVLink messages (HEARTBEAT, SCALED_IMU, ATTITUDE, GLOBAL_POSITION_INT) after a single configuration command, so it can feed autopilots that accept MAVLink input. Contact our technical team for integration notes on a specific stack.' },
-      { q: 'What happens during a GNSS outage?', a: 'The INS keeps propagating position and velocity from the IMU, so the solution continues when satellites are lost and is corrected again once a valid fix returns. Drift during the outage depends on its length and on vehicle dynamics.' },
-      { q: 'Which supply voltage does it need?', a: 'Anything from 4.5 V to 30 V. Typical consumption is 250 mW, so it can run straight from a 2S–6S battery bus without a separate regulator.' },
-      { q: 'Why do I need to set the lever arm?', a: 'The GNSS receiver measures the antenna position, not the sensor position. Entering the antenna offset in millimetres with $SETLEVERARM lets the EKF remove that error, especially in turns.' },
+      { q: 'What are the main advantages of OPUS-Inertial-G?', a: 'Type-G rugged GNSS/INS devices integrate an onboard GNSS receiver, a high-range accelerometer, a high-range, low-bias gyroscope, a magnetometer, and a barometer in a compact 31 × 31.5 × 10.5 mm package. Designed for low SWaP, the devices provide position, velocity, and attitude outputs at rates up to 250 Hz, with low inertial drift during GNSS outages. They are an ideal choice for applications requiring a compact, reliable, and cost-effective GNSS/INS solution.' },
+      { q: 'Do they work with PX4 or ArduPilot?', a: 'Type-G modules can stream standard MAVLink messages (HEARTBEAT, SCALED_IMU, ATTITUDE, and GLOBAL_POSITION_INT) with a single configuration command, enabling integration with MAVLink-compatible autopilots. Contact our technical team for stack-specific integration guidance.' },
+      { q: 'What happens during a GNSS outage?', a: 'The INS continues to provide position and velocity estimates with low drift using our proprietary INS filtering and dead reckoning algorithms. The navigation solution remains available even when GNSS signals are lost and is corrected once a valid GNSS fix is recovered. Position drift during the outage depends on its duration and vehicle dynamics.' },
+      { q: 'Why do I need to set the lever arm?', a: 'The GNSS receiver measures the position of the GNSS antenna rather than the INS module. Specifying the antenna offset in millimetres using the $SETLEVERARM command allows the EKF to compensate for this offset, improving navigation accuracy, particularly during turns and rotational manoeuvres.' },
+      { q: 'Do Type-G modules provide Anti-Jam?', a: 'Not by default. Type-G modules are supplied with a standard GNSS antenna but can also be delivered with compatible Controlled Reception Pattern Antennas (CRPAs) upon request to enhance resistance to GNSS jamming.' },
     ],
     schema: 'Smallest plug & play GNSS/INS: on-board GNSS, ±50 g accelerometer, ±4000 °/s gyroscope, magnetometer and barometer in a 31 × 31.5 × 10.5 mm, 17 g enclosure. Up to 500 Hz attitude, 250 Hz INS, 250 mW, 4.5–30 V, MAVLink.',
     ctaT: 'Integrating Type-G into an autopilot?', ctaX: 'Send us your platform and interface details. Our engineers reply with integration notes and lead times.',
@@ -71,44 +63,37 @@ const T = {
     title: 'OPUS-Inertial-G Dayanıklı GNSS-INS (OP020-016-G)',
     desc: 'OPUS-Inertial-G: en küçük tak-çalıştır GNSS/INS. 31 × 31,5 × 10,5 mm ve 17 g’da dahili GNSS, ±50 g / ±4000 °/s IMU, manyetometre ve barometre. 250 Hz INS, MAVLink, 4,5–30 V.',
     eyebrow: 'Type-G · Düşük SWaP dayanıklı GNSS-INS', h1: 'GNSS, IMU ve barometre.<br /><em>Tek bir dayanıklı navigatör.</em>',
-    lead: 'OPUS-Inertial-G, sektördeki en küçük tak-çalıştır GNSS/INS cihazıdır. Dahili GNSS alıcısı, ±50 g / ±4000 °/s IMU, manyetometre ve barometre EKF motorumuzu besler; konum, hız ve yönelim MAVLink veya OPUS protokolüyle çıkar.',
+    lead: 'OPUS-Inertial-G, sektördeki en küçük tak-çalıştır GNSS/INS cihazıdır. Cihazlarda dahili GNSS alıcısı, yüksek performanslı IMU, manyetometre ve barometre bulunur. Özgün INS filtreleme ve dead-reckoning algoritmamız sayesinde GNSS sinyali kaybolduğunda da konum, hız ve yönelim verebilir. OPUS-Inertial-G serisi, ASCII ve ikili formatlarımıza ek olarak MAVLink’i de destekler.',
     alt: 'OPUS-Inertial-G dayanıklı GNSS-INS modülü', psBtn: 'Ürün spesifikasyonu',
     tabs: ['Genel bakış', 'Teknik özellikler', 'Firmware arayüzü', 'İndirmeler', 'SSS'],
     kpi: ['İvmeölçer aralığı', 'Jiroskop aralığı', 'INS navigasyon çıkışı', 'Toplam ağırlık'],
-    fEyebrow: 'Genel bakış', fH: 'Durmayan navigasyon.',
-    ov: 'G serisi, USB ve UART’ı (talep üzerine CAN FD) yaklaşık 31 mm’lik kare alüminyum gövdeye sığdırır ve 4,5 V ile 30 V arasını doğrudan araç hattından alır. 250 mW tüketimiyle her gramın ve miliwattın önemli olduğu küçük insansız platformlara uygundur.',
-    features: ['Kalibre edilmiş ve filtrelenmiş ataletsel ölçümler', 'Dahili EKF’den roll, pitch ve heading', '500 Hz’e kadar ölçüm ve yönelim çıkışı', '250 Hz’e kadar entegre GNSS/INS konum', 'Dahili GNSS alıcısı ve harici GNSS girişi', 'Δθ / ΔV coning ve sculling integralleri', '5 V’ta 250 mW, 4,5–30 V giriş', 'MAVLink, NMEA 0183 (geliştirmede) ve OPUS protokolü'],
-    appH: 'Uygulamalar', apps: ['İHA’lar ve otopilotlar', 'İKA’lar ve robotik', 'Güdüm sistemleri', 'GNSS kesintilerinde kesintisiz çözüm', 'Savunma platformları'],
-    outH: 'Veri çıkışları', outs: ['Kompanze ivme ve açısal hız', 'Manyetik alan, basınç, sıcaklık', 'Euler açıları, kuaterniyon, rotasyon matrisi', 'INS konum ve hız (NED)', 'Dahili GNSS ve harici GNSS girişi'],
+    fEyebrow: 'Genel bakış', fH: 'GNSS’in zorlandığı ortamlar için tasarlandı.',
+    ov: 'Type-G modüller USB / UART (talep üzerine CAN) üzerinden haberleşir ve yaklaşık 31 mm’lik kompakt, kare alüminyum gövdede sunulur. 4,5–30 V geniş giriş gerilimi aralığı ve 250 mW güç tüketimiyle, düşük SWaP’ın temel gereksinim olduğu insansız platformlara çok uygundur.',
+    features: ['Kalibre edilmiş ve filtrelenmiş ataletsel ölçümler', 'Dahili EKF’den roll, pitch ve heading', '500 Hz’e kadar ölçüm ve yönelim çıkışı', '250 Hz’e kadar entegre GNSS/INS konum', 'Δθ / ΔV coning ve sculling integralleri', '5 V’ta 250 mW, 4,5–30 V giriş', 'MAVLink uyumlu'],
+    appH: 'Uygulamalar', apps: ['İHA’lar', 'Robotik', 'İKA’lar', 'Güdüm sistemleri', 'GNSS kesintileri', 'Savunma'],
+    outH: 'Veri çıkışları', outs: ['Kompanze IMU', 'Basınç irtifası', 'Yönelim', 'INS konum ve hız'],
     sEyebrow: 'Teknik özellikler', sH: 'Teknik özellikler.',
     sensH: 'Sensör özellikleri', spec: 'Özellik', accel: 'İvmeölçer', gyro: 'Jiroskop', mag: 'Manyetometre', baro: 'Barometre',
-    sRows: ['Ölçüm aralığı', 'Doğrusal olmama', 'Bias kararlılığı', 'Rastgele yürüyüş', 'Gürültü yoğunluğu', 'Bant genişliği', 'Örnekleme hızı', 'Çıkış hızı'],
-    upTo: '500 Hz’e kadar',
+    sRows: ['Ölçüm aralığı', 'Bias kararlılığı', 'Gürültü yoğunluğu', 'Bant genişliği', 'Örnekleme hızı'],
     ahrsH: 'AHRS performansı', ahrs: [['Pitch / roll (statik)', '0,5°'], ['Heading (manyetik)', '1°'], ['Ölçüm ve yönelim hızı', '500 Hz’e kadar']],
     altH: 'Basınç altimetresi', alt: [['İrtifa aralığı', '0 – 9.000 m'], ['Çözünürlük', '0,01 mbar'], ['Bağıl doğruluk', '±0,05 mbar']],
-    intH: 'Entegrasyon ve çalışma koşulları', int: [['Giriş gerilimi', '4,5 V ≤ Vin ≤ 30 V'], ['Güç tüketimi', 'tipik 250 mW'], ['Çalışma sıcaklığı', 'Belirlenecek'], ['Sıcaklık kompanzasyonu', 'Tüm çalışma aralığı'], ['Arayüzler', 'CAN FD, UART, USB 2.0'], ['Veri çıkış hızı', '500 Hz’e kadar ölçüm / AHRS<br />250 Hz’e kadar INS yönelim ve navigasyon'], ['Protokoller', 'OPUS, MAVLink, NMEA 0183*'], ['SDK', 'Gömülü sistemler için C/C++ API*']],
+    intH: 'Entegrasyon ve çalışma koşulları', int: [['Giriş gerilimi', '4,5 V ≤ Vin ≤ 30 V'], ['Güç tüketimi', 'tipik 250 mW'], ['Çalışma sıcaklığı', 'Belirlenecek'], ['Sıcaklık kompanzasyonu', 'Tüm çalışma aralığı'], ['Arayüzler', 'UART, USB, CAN (talep üzerine)'], ['Veri çıkış hızı', '500 Hz’e kadar ölçüm / AHRS<br />250 Hz’e kadar INS yönelim ve navigasyon'], ['Protokoller', 'OPUS, MAVLink, NMEA 0183*']],
     phyH: 'Fiziksel', phy: [['Boyutlar', '31 × 31,5 × 10,5 mm'], ['Ağırlık', '17 g'], ['Gövde', 'Eloksallı alüminyum'], ['Güç / veri konnektörü', 'Harwin G125-MH10605M4P'], ['RF konnektörü', 'MMCX erkek'], ['Sipariş kodu', 'OP020-016-G']],
     sFoot: '* Geliştirme aşamasında. Bazı çıkışlar donanım olarak hazırdır ve sonraki firmware sürümleriyle gelecektir. Değerler Ürün Spesifikasyonu REV2.2’den alınmıştır; önceden haber verilmeksizin değişebilir.',
-    fwEyebrow: 'Firmware arayüzü', fwH: 'Üç protokol, <span class="text-metal">tek seri hat.</span>',
+    fwEyebrow: 'Firmware arayüzü',
     fwLead: 'USB ve UART varsayılan olarak 921600 baud, 8N1 çalışır. Tüm ayarlar okunabilir ASCII protokolüyle yapılır; veri akışı ise ASCII, yüksek hızlı ikili veya MAVLink olabilir.',
-    cmd: ['Protokolü seçin (0 ASCII, 1 ikili, 2 MAVLink) ve navigasyon, ΔV, ΔQ, kuaterniyon, rotasyon matrisi, Euler ve IMU için bit alanını girin.', 'Çıkış hızı ≈ 512 / n Hz; ikili ve ASCII için ayrı ayrı ayarlanır.', 'GNSS anteninin INS’e göre konumu, milimetre cinsinden.', 'Kayıtlı lever arm değerini okur.', 'Jiroskop tabanlı gürültü filtresi. GNSS/INS modunda kapalı tutun.', 'Manyetometre ve ivmeölçer desteği. Yalnızca AHRS modunda kullanın.', 'Aktif ODR, protokol, kalibrasyon ve filtre durumu.', 'Her sensörün kalibrasyon durumu.'],
-    mavH: 'Kutudan çıktığı gibi MAVLink', mav: '<code>$SETOUTCONF,2,0</code> komutunu gönderin; modül çoğu otopilotun ek sürücü gerektirmeden okuduğu sabit bir MAVLink seti yayınlar:', mavRows: [['HEARTBEAT', '1 Hz'], ['SCALED_IMU', '256 Hz'], ['ATTITUDE', '10 Hz'], ['GLOBAL_POSITION_INT', '5 Hz']],
-    laH: 'Örnekle lever arm', la: 'GNSS alıcısı antenin, INS ise sensörün konumunu verir. Aradaki farkı modüle bildirmeniz gerekir. Anten, ünitenin 280 mm gerisinde −x yönünde ise:',
-    pktH: 'İkili paketler', type: 'Tip', header: 'Başlık', body: 'İçerik', bytes: 'Bayt',
-    pkt: ['Jiroskop, manyetometre, ivmeölçer, sıcaklık', 'Roll, pitch, yaw', 'R11 … R33', 'Qw, Qx, Qy, Qz', 'posN/E/D, velN/E/D (orijin = ilk geçerli fix)'],
+    cmd: ['Protokolü seçin (0 ASCII, 1 ikili, 2 MAVLink) ve navigasyon, ΔV, ΔQ, kuaterniyon, rotasyon matrisi, Euler ve IMU için bit alanını girin.', 'Çıkış hızı ≈ 512 / n Hz; ikili ve ASCII için ayrı ayrı ayarlanır.', 'GNSS anteninin INS’e göre konumu, milimetre cinsinden.', 'Kayıtlı lever arm değerini okur.', 'Aktif ODR, protokol, kalibrasyon ve filtre durumu.', 'Her sensörün kalibrasyon durumu.'],
+    mavH: 'MAVLink', mav: '<code>$SETOUTCONF,2,0</code> komutunu gönderin; modül aşağıdaki MAVLink mesajlarını yayınlar:', mavRows: [['HEARTBEAT', '1 Hz'], ['SCALED_IMU', '256 Hz'], ['ATTITUDE', '10 Hz'], ['GLOBAL_POSITION_INT', '5 Hz']],
+    laH: 'Lever Arm', la: 'Doğru çıkış için GNSS anteninin INS modülüne göre ofsetini girin. Anten, ünitenin 280 mm gerisinde −x yönünde ise:',
     fiBtn: 'Firmware arayüzü (FI)',
-    scEyebrow: 'Örnek senaryo', scH: 'Otopilottan <span class="text-metal">GPS’siz uçuşa.</span>',
-    scLead: 'Type-G’yi bir İHA otopilotunun navigasyon çekirdeği olarak kullanın, görsel destekli navigasyon için kamerayla eşleştirin ve GNSS kesintilerinde çözümü INS’e bırakın.',
-    scList: ['İHA navigasyonu / otopilot', 'Görsel destekli navigasyon', 'GPS’siz navigasyon'],
-    scAlt: 'OPUS navigasyon sensörleri için İHA ve güdümlü platform örnek senaryosu',
-    dlEyebrow: 'İndirmeler', dlH: 'Dokümantasyon.', docs: ['Ürün Spesifikasyonu (PS)', 'Firmware Arayüzü (FI)', 'Ataletsel Algılama Çözümlerine Genel Bakış 2026', '3B STEP modeli', 'OPUS Device Manager'], sw: 'Yazılım', gSw: 'Mekanik ve yazılım',
+    dlEyebrow: 'İndirmeler', dlH: 'Dokümantasyon.', docs: ['Ürün Spesifikasyonu (PS)', 'Firmware Arayüzü (FI)', '3B STEP modeli', 'OPUS Device Manager'], sw: 'Yazılım', gSw: 'Mekanik ve yazılım',
     faqH: 'Sıkça sorulan sorular.',
     faqs: [
-      { q: 'OPUS-Inertial-G nedir?', a: 'OPUS-Inertial-G (sipariş kodu OP020-016-G), GNSS destekli dayanıklı bir ataletsel navigasyon sistemidir. Dahili GNSS alıcısı, ±50 g ivmeölçer, ±4000 °/s jiroskop, manyetometre ve barometreyi 31 × 31,5 × 10,5 mm ölçülerinde, 17 g’lık alüminyum gövdede birleştirir; konum, hız ve yönelimi 250 Hz’e kadar verir.' },
-      { q: 'PX4 veya ArduPilot ile çalışır mı?', a: 'Modül tek bir yapılandırma komutundan sonra standart MAVLink mesajları (HEARTBEAT, SCALED_IMU, ATTITUDE, GLOBAL_POSITION_INT) üretir; bu nedenle MAVLink girişi kabul eden otopilotları besleyebilir. Belirli bir yazılım yığını için entegrasyon notlarını teknik ekibimizden isteyebilirsiniz.' },
-      { q: 'GNSS kesildiğinde ne olur?', a: 'INS, konum ve hızı IMU verisiyle yaymaya devam eder; uydular kaybolsa da çözüm sürer ve geçerli fix geri geldiğinde yeniden düzeltilir. Kesinti sırasındaki kayma, kesintinin süresine ve aracın dinamiğine bağlıdır.' },
-      { q: 'Hangi besleme gerilimi gerekir?', a: '4,5 V ile 30 V arası herhangi bir değer. Tipik tüketim 250 mW olduğundan ayrı regülatöre gerek kalmadan 2S–6S batarya hattından çalışabilir.' },
-      { q: 'Lever arm neden ayarlanmalı?', a: 'GNSS alıcısı sensörün değil antenin konumunu ölçer. Anten ofsetini $SETLEVERARM ile milimetre cinsinden girmek, özellikle dönüşlerde EKF’in bu hatayı gidermesini sağlar.' },
+      { q: 'OPUS-Inertial-G’nin başlıca avantajları nelerdir?', a: 'Type-G dayanıklı GNSS/INS cihazları; dahili GNSS alıcısı, geniş aralıklı ivmeölçer, geniş aralıklı ve düşük bias’lı jiroskop, manyetometre ve barometreyi 31 × 31,5 × 10,5 mm’lik kompakt bir gövdede birleştirir. Düşük SWaP için tasarlanan cihazlar, GNSS kesintilerinde düşük ataletsel kaymayla 250 Hz’e kadar konum, hız ve yönelim çıkışı verir. Kompakt, güvenilir ve uygun maliyetli bir GNSS/INS çözümü gereken uygulamalar için ideal seçimdir.' },
+      { q: 'PX4 veya ArduPilot ile çalışır mı?', a: 'Type-G modüller tek bir yapılandırma komutuyla standart MAVLink mesajları (HEARTBEAT, SCALED_IMU, ATTITUDE ve GLOBAL_POSITION_INT) yayınlayabilir; böylece MAVLink uyumlu otopilotlarla entegre edilebilir. Kullandığınız yazılıma özel entegrasyon desteği için teknik ekibimizle iletişime geçin.' },
+      { q: 'GNSS kesintisinde ne olur?', a: 'INS, özgün INS filtreleme ve dead-reckoning algoritmalarımızla konum ve hızı düşük kaymayla kestirmeye devam eder. GNSS sinyali kaybolsa da navigasyon çözümü sürer ve geçerli bir GNSS fix’i geri geldiğinde düzeltilir. Kesinti sırasındaki konum kayması, kesintinin süresine ve aracın dinamiğine bağlıdır.' },
+      { q: 'Lever arm’ı neden ayarlamam gerekiyor?', a: 'GNSS alıcısı INS modülünün değil, GNSS anteninin konumunu ölçer. Anten ofsetini $SETLEVERARM komutuyla milimetre cinsinden girdiğinizde EKF bu farkı telafi eder; özellikle dönüşlerde ve rotasyonel manevralarda navigasyon doğruluğu artar.' },
+      { q: 'Type-G modüllerde Anti-Jam var mı?', a: 'Varsayılan olarak yoktur. Type-G modüller standart GNSS anteniyle gelir; ancak GNSS karıştırmasına karşı direnci artırmak için talep üzerine uyumlu CRPA (Controlled Reception Pattern Antenna) antenlerle de teslim edilebilir.' },
     ],
     schema: 'En küçük tak-çalıştır GNSS/INS: 31 × 31,5 × 10,5 mm, 17 g gövdede dahili GNSS, ±50 g ivmeölçer, ±4000 °/s jiroskop, manyetometre ve barometre. 500 Hz’e kadar yönelim, 250 Hz INS, 250 mW, 4,5–30 V, MAVLink.',
     ctaT: 'Type-G’yi bir otopilota mı entegre ediyorsunuz?', ctaX: 'Platform ve arayüz bilgilerinizi gönderin; mühendislerimiz entegrasyon notları ve teslim süresiyle dönüş yapsın.',
@@ -117,44 +102,37 @@ const T = {
     title: 'OPUS-Inertial-G Robustes GNSS-INS (OP020-016-G)',
     desc: 'OPUS-Inertial-G: das kleinste Plug-&-Play-GNSS/INS. Integriertes GNSS, ±50 g / ±4000 °/s IMU, Magnetometer und Barometer auf 31 × 31,5 × 10,5 mm, 17 g. 250 Hz INS, MAVLink, 4,5–30 V.',
     eyebrow: 'Type-G · Robustes Low-SWaP-GNSS-INS', h1: 'GNSS, IMU und Barometer.<br /><em>Ein robuster Navigator.</em>',
-    lead: 'OPUS-Inertial-G ist das kleinste Plug-&-Play-GNSS/INS der Branche. Ein integrierter GNSS-Empfänger, eine ±50 g / ±4000 °/s IMU, ein Magnetometer und ein Barometer speisen unsere EKF-Engine, die Position, Geschwindigkeit und Lage über MAVLink oder das OPUS-Protokoll ausgibt.',
+    lead: 'OPUS-Inertial-G ist das kleinste Plug-&-Play-GNSS/INS der Branche. Die Geräte enthalten einen integrierten GNSS-Empfänger, eine High-Performance-IMU, ein Magnetometer und ein Barometer. Dank unserer eigenen INS-Filterung und Koppelnavigation geben sie Position, Geschwindigkeit und Lage auch bei GNSS-Ausfall aus. Neben unserem ASCII- und Binärformat unterstützt die OPUS-Inertial-G-Serie auch MAVLink.',
     alt: 'Robustes GNSS-INS-Modul OPUS-Inertial-G', psBtn: 'Produktdatenblatt',
     tabs: ['Überblick', 'Technische Daten', 'Firmware-Schnittstelle', 'Downloads', 'FAQ'],
     kpi: ['Beschleunigungsbereich', 'Gyroskopbereich', 'INS-Navigationsausgabe', 'Gesamtgewicht'],
-    fEyebrow: 'Überblick', fH: 'Navigation, die weiterläuft.',
-    ov: 'Die G-Serie bringt USB und UART (CAN FD auf Anfrage) in einem ca. 31 mm großen quadratischen Aluminiumgehäuse unter und nimmt 4,5 V bis 30 V direkt vom Bordnetz. Mit 250 mW passt sie zu kleinen unbemannten Plattformen, bei denen jedes Gramm und jedes Milliwatt zählt.',
-    features: ['Kalibrierte und gefilterte Inertialmessungen', 'Roll, Pitch und Heading aus dem integrierten EKF', 'Bis zu 500 Hz Mess- und Lageausgabe', 'Bis zu 250 Hz integrierte GNSS/INS-Position', 'Integrierter GNSS-Empfänger plus externer GNSS-Eingang', 'Δθ- / ΔV-Coning- und Sculling-Integrale', '250 mW bei 5 V, 4,5–30 V Eingang', 'MAVLink, NMEA 0183 (in Entwicklung) und OPUS-Protokoll'],
-    appH: 'Anwendungen', apps: ['UAVs und Autopiloten', 'UGVs und Robotik', 'Lenksysteme', 'Überbrückung von GNSS-Ausfällen', 'Verteidigungsplattformen'],
-    outH: 'Datenausgaben', outs: ['Kompensierte Beschleunigung und Drehrate', 'Magnetfeld, Druck, Temperatur', 'Euler-Winkel, Quaternion, Rotationsmatrix', 'INS-Position und -Geschwindigkeit (NED)', 'Integriertes GNSS und externer GNSS-Eingang'],
+    fEyebrow: 'Überblick', fH: 'Gebaut für Umgebungen mit eingeschränktem GNSS.',
+    ov: 'Type-G-Module kommunizieren über USB / UART (CAN auf Anfrage) und sitzen in einem kompakten, ca. 31 mm großen quadratischen Aluminiumgehäuse. Mit einem weiten Eingangsspannungsbereich von 4,5–30 V und 250 mW Leistungsaufnahme eignen sie sich gut für unbemannte Plattformen, bei denen niedriges SWaP entscheidend ist.',
+    features: ['Kalibrierte und gefilterte Inertialmessungen', 'Roll, Pitch und Heading aus dem integrierten EKF', 'Bis zu 500 Hz Mess- und Lageausgabe', 'Bis zu 250 Hz integrierte GNSS/INS-Position', 'Δθ- / ΔV-Coning- und Sculling-Integrale', '250 mW bei 5 V, 4,5–30 V Eingang', 'MAVLink-kompatibel'],
+    appH: 'Anwendungen', apps: ['UAVs', 'Robotik', 'UGVs', 'Lenksysteme', 'GNSS-Ausfälle', 'Verteidigung'],
+    outH: 'Datenausgaben', outs: ['Kompensierte IMU-Daten', 'Druckhöhe', 'Orientierung', 'INS-Position und -Geschwindigkeit'],
     sEyebrow: 'Technische Daten', sH: 'Technische Daten.',
     sensH: 'Sensordaten', spec: 'Kenngröße', accel: 'Beschleunigung', gyro: 'Gyroskop', mag: 'Magnetometer', baro: 'Barometer',
-    sRows: ['Messbereich', 'Nichtlinearität', 'Bias-Stabilität', 'Random Walk', 'Rauschdichte', 'Bandbreite', 'Abtastrate', 'Ausgaberate'],
-    upTo: 'Bis zu 500 Hz',
+    sRows: ['Messbereich', 'Bias-Stabilität', 'Rauschdichte', 'Bandbreite', 'Abtastrate'],
     ahrsH: 'AHRS-Performance', ahrs: [['Pitch / Roll (statisch)', '0,5°'], ['Heading (magnetisch)', '1°'], ['Mess- & Lagerate', 'Bis zu 500 Hz']],
     altH: 'Druckhöhenmesser', alt: [['Höhenbereich', '0 – 9.000 m'], ['Auflösung', '0,01 mbar'], ['Relative Genauigkeit', '±0,05 mbar']],
-    intH: 'Integration &amp; Betriebsbedingungen', int: [['Eingangsspannung', '4,5 V ≤ Vin ≤ 30 V'], ['Leistungsaufnahme', 'typ. 250 mW'], ['Betriebstemperatur', 'TBD'], ['Temperaturkompensation', 'Gesamter Arbeitsbereich'], ['Schnittstellen', 'CAN FD, UART, USB 2.0'], ['Ausgaberate', 'Bis zu 500 Hz Messung / AHRS<br />Bis zu 250 Hz INS-Lage &amp; Navigation'], ['Protokolle', 'OPUS, MAVLink, NMEA 0183*'], ['SDK', 'C/C++-API für Embedded-Systeme*']],
+    intH: 'Integration &amp; Betriebsbedingungen', int: [['Eingangsspannung', '4,5 V ≤ Vin ≤ 30 V'], ['Leistungsaufnahme', 'typ. 250 mW'], ['Betriebstemperatur', 'TBD'], ['Temperaturkompensation', 'Gesamter Arbeitsbereich'], ['Schnittstellen', 'UART, USB, CAN (auf Anfrage)'], ['Ausgaberate', 'Bis zu 500 Hz Messung / AHRS<br />Bis zu 250 Hz INS-Lage &amp; Navigation'], ['Protokolle', 'OPUS, MAVLink, NMEA 0183*']],
     phyH: 'Mechanik', phy: [['Abmessungen', '31 × 31,5 × 10,5 mm'], ['Gewicht', '17 g'], ['Gehäuse', 'Eloxiertes Aluminium'], ['Strom- / Datenstecker', 'Harwin G125-MH10605M4P'], ['HF-Anschluss', 'MMCX male'], ['Bestellcode', 'OP020-016-G']],
     sFoot: '* In Entwicklung. Einige Ausgaben sind hardwareseitig vorbereitet und folgen mit kommenden Firmware-Versionen. Werte gemäß Produktdatenblatt REV2.2; Änderungen vorbehalten.',
-    fwEyebrow: 'Firmware-Schnittstelle', fwH: 'Drei Protokolle, <span class="text-metal">eine serielle Leitung.</span>',
+    fwEyebrow: 'Firmware-Schnittstelle',
     fwLead: 'USB und UART laufen standardmäßig mit 921600 Baud, 8N1. Konfiguriert wird im lesbaren ASCII-Protokoll; der Datenstrom selbst kann ASCII, schnelles Binärformat oder MAVLink sein.',
-    cmd: ['Protokoll wählen (0 ASCII, 1 binär, 2 MAVLink) plus Bitfeld für Navigation, ΔV, ΔQ, Quaternion, Rotationsmatrix, Euler und IMU.', 'Ausgaberate ≈ 512 / n Hz, getrennt für Binär und ASCII.', 'Position der GNSS-Antenne relativ zum INS in Millimetern.', 'Gespeicherten Hebelarm auslesen.', 'Gyroskopbasierter Rauschfilter. Im GNSS/INS-Modus ausgeschaltet lassen.', 'Magnetometer- und Beschleunigungsstützung. Nur im AHRS-Modus verwenden.', 'Aktive ODR, Protokoll, Kalibrier- und Filterstatus.', 'Kalibrierstatus jedes Sensors.'],
-    mavH: 'MAVLink ab Werk', mav: 'Nach <code>$SETOUTCONF,2,0</code> sendet das Modul einen festen MAVLink-Satz, den die meisten Autopiloten ohne zusätzliche Treiber lesen:', mavRows: [['HEARTBEAT', '1 Hz'], ['SCALED_IMU', '256 Hz'], ['ATTITUDE', '10 Hz'], ['GLOBAL_POSITION_INT', '5 Hz']],
-    laH: 'Hebelarm am Beispiel', la: 'Der GNSS-Empfänger misst die Antennenposition, das INS die Sensorposition. Den Versatz dazwischen müssen Sie dem Modul mitteilen. Sitzt die Antenne 280 mm hinter der Einheit in −x-Richtung:',
-    pktH: 'Binärpakete', type: 'Typ', header: 'Header', body: 'Nutzdaten', bytes: 'Bytes',
-    pkt: ['Gyro, Magnetometer, Beschleunigung, Temperatur', 'Roll, Pitch, Yaw', 'R11 … R33', 'Qw, Qx, Qy, Qz', 'posN/E/D, velN/E/D (Ursprung = erster gültiger Fix)'],
+    cmd: ['Protokoll wählen (0 ASCII, 1 binär, 2 MAVLink) plus Bitfeld für Navigation, ΔV, ΔQ, Quaternion, Rotationsmatrix, Euler und IMU.', 'Ausgaberate ≈ 512 / n Hz, getrennt für Binär und ASCII.', 'Position der GNSS-Antenne relativ zum INS in Millimetern.', 'Gespeicherten Hebelarm auslesen.', 'Aktive ODR, Protokoll, Kalibrier- und Filterstatus.', 'Kalibrierstatus jedes Sensors.'],
+    mavH: 'MAVLink', mav: 'Senden Sie <code>$SETOUTCONF,2,0</code>, und das Modul gibt die folgenden MAVLink-Nachrichten aus:', mavRows: [['HEARTBEAT', '1 Hz'], ['SCALED_IMU', '256 Hz'], ['ATTITUDE', '10 Hz'], ['GLOBAL_POSITION_INT', '5 Hz']],
+    laH: 'Hebelarm (Lever Arm)', la: 'Für korrekte Ausgaben geben Sie den Versatz der GNSS-Antenne zum INS-Modul an. Sitzt die Antenne 280 mm hinter der Einheit in −x-Richtung:',
     fiBtn: 'Firmware-Schnittstelle (FI)',
-    scEyebrow: 'Beispielszenario', scH: 'Vom Autopiloten zum <span class="text-metal">Flug ohne GPS.</span>',
-    scLead: 'Nutzen Sie Type-G als Navigationskern eines UAV-Autopiloten, kombinieren Sie es mit einer Kamera für visuell gestützte Navigation und überbrücken Sie GNSS-Ausfälle mit dem INS.',
-    scList: ['UAV-Navigation / Autopilot', 'Visuell gestützte Navigation', 'Navigation ohne GPS'],
-    scAlt: 'Beispielszenario mit UAV und gelenkter Plattform für OPUS-Navigationssensoren',
-    dlEyebrow: 'Downloads', dlH: 'Dokumentation.', docs: ['Produktdatenblatt (PS)', 'Firmware-Schnittstelle (FI)', 'Lösungsübersicht Inertialsensorik 2026', '3D-STEP-Modell', 'OPUS Device Manager'], sw: 'Software', gSw: 'Mechanik & Software',
+    dlEyebrow: 'Downloads', dlH: 'Dokumentation.', docs: ['Produktdatenblatt (PS)', 'Firmware-Schnittstelle (FI)', '3D-STEP-Modell', 'OPUS Device Manager'], sw: 'Software', gSw: 'Mechanik & Software',
     faqH: 'Häufig gestellte Fragen.',
     faqs: [
-      { q: 'Was ist OPUS-Inertial-G?', a: 'OPUS-Inertial-G (Bestellcode OP020-016-G) ist ein robustes GNSS-gestütztes Inertialnavigationssystem. Es vereint GNSS-Empfänger, ±50-g-Beschleunigungssensor, ±4000-°/s-Gyroskop, Magnetometer und Barometer in einem 31 × 31,5 × 10,5 mm großen, 17 g leichten Aluminiumgehäuse und liefert Position, Geschwindigkeit und Lage mit bis zu 250 Hz.' },
-      { q: 'Funktioniert es mit PX4 oder ArduPilot?', a: 'Nach einem einzigen Konfigurationsbefehl gibt das Modul Standard-MAVLink-Nachrichten aus (HEARTBEAT, SCALED_IMU, ATTITUDE, GLOBAL_POSITION_INT) und kann damit Autopiloten mit MAVLink-Eingang versorgen. Integrationshinweise für einen bestimmten Stack erhalten Sie von unserem Technik-Team.' },
-      { q: 'Was passiert bei einem GNSS-Ausfall?', a: 'Das INS rechnet Position und Geschwindigkeit aus den IMU-Daten weiter. Die Lösung läuft also auch ohne Satelliten weiter und wird korrigiert, sobald wieder ein gültiger Fix vorliegt. Die Drift hängt von der Dauer des Ausfalls und der Fahrzeugdynamik ab.' },
-      { q: 'Welche Versorgungsspannung wird benötigt?', a: 'Alles zwischen 4,5 V und 30 V. Bei typisch 250 mW läuft das Modul direkt an einem 2S–6S-Akkubus ohne separaten Regler.' },
-      { q: 'Warum muss der Hebelarm eingestellt werden?', a: 'Der GNSS-Empfänger misst die Antennen-, nicht die Sensorposition. Mit $SETLEVERARM tragen Sie den Versatz in Millimetern ein, damit der EKF diesen Fehler vor allem in Kurven herausrechnet.' },
+      { q: 'Was sind die wichtigsten Vorteile von OPUS-Inertial-G?', a: 'Die robusten Type-G-GNSS/INS-Geräte vereinen GNSS-Empfänger, Beschleunigungssensor mit großem Messbereich, Gyroskop mit großem Messbereich und geringem Bias, Magnetometer und Barometer in einem kompakten Gehäuse von 31 × 31,5 × 10,5 mm. Sie sind auf niedriges SWaP ausgelegt und liefern Position, Geschwindigkeit und Lage mit bis zu 250 Hz bei geringer Inertialdrift während GNSS-Ausfällen. Damit eignen sie sich ideal für Anwendungen, die eine kompakte, zuverlässige und kosteneffiziente GNSS/INS-Lösung benötigen.' },
+      { q: 'Funktionieren sie mit PX4 oder ArduPilot?', a: 'Type-G-Module können mit einem einzigen Konfigurationsbefehl Standard-MAVLink-Nachrichten (HEARTBEAT, SCALED_IMU, ATTITUDE und GLOBAL_POSITION_INT) ausgeben und lassen sich so in MAVLink-kompatible Autopiloten integrieren. Hinweise zu Ihrem Software-Stack erhalten Sie von unserem Technik-Team.' },
+      { q: 'Was passiert bei einem GNSS-Ausfall?', a: 'Das INS schätzt Position und Geschwindigkeit dank unserer eigenen INS-Filterung und Koppelnavigation mit geringer Drift weiter. Die Navigationslösung bleibt auch ohne GNSS-Signal verfügbar und wird korrigiert, sobald wieder ein gültiger GNSS-Fix vorliegt. Die Positionsdrift hängt von der Dauer des Ausfalls und der Fahrzeugdynamik ab.' },
+      { q: 'Warum muss ich den Hebelarm einstellen?', a: 'Der GNSS-Empfänger misst die Position der GNSS-Antenne, nicht die des INS-Moduls. Wenn Sie den Antennenversatz mit $SETLEVERARM in Millimetern angeben, kann der EKF ihn ausgleichen. Das verbessert die Navigationsgenauigkeit, besonders in Kurven und bei Drehmanövern.' },
+      { q: 'Bieten Type-G-Module Anti-Jam?', a: 'Standardmäßig nicht. Type-G-Module werden mit einer Standard-GNSS-Antenne geliefert, sind auf Anfrage aber auch mit kompatiblen CRPA-Antennen (Controlled Reception Pattern Antenna) erhältlich, um die Störfestigkeit gegenüber GNSS-Jamming zu erhöhen.' },
     ],
     schema: 'Kleinstes Plug-&-Play-GNSS/INS: integriertes GNSS, ±50-g-Beschleunigungssensor, ±4000-°/s-Gyroskop, Magnetometer und Barometer in 31 × 31,5 × 10,5 mm, 17 g. Bis zu 500 Hz Lage, 250 Hz INS, 250 mW, 4,5–30 V, MAVLink.',
     ctaT: 'Type-G in einen Autopiloten integrieren?', ctaX: 'Schicken Sie uns Plattform- und Schnittstellendetails. Unsere Ingenieure melden sich mit Integrationshinweisen und Lieferzeiten.',
@@ -163,7 +141,6 @@ const T = {
 const t = T[lang];
 const crumbs = [{ name: u.nav.inertial, href: '/inertial-sensing' }, { name: 'Type-G', href: '/inertial-sensing/type-g' }];
 const tabIds = ['overview', 'specs', 'firmware', 'resources', 'faq'];
-const PKT = [['IMU', '0x00000001', 44], ['ORI', '0x00000002', 16], ['ROT', '0x00000003', 40], ['QUAT', '0x00000004', 20], ['INS', '0x00000008', 28]];
 ---
 <Base
   title={t.title}
@@ -174,12 +151,12 @@ const PKT = [['IMU', '0x00000001', 44], ['ORI', '0x00000002', 16], ['ROT', '0x00
   schema={[
     productSchema({
       name: 'OPUS-Inertial-G Rugged GNSS-INS', sku: 'OP020-016-G', category: 'Inertial Navigation Systems', description: t.schema, image: '/og/og-default.jpg', path: l('/inertial-sensing/type-g'),
-      properties: [['Dimensions', '31 × 31.5 × 10.5 mm'], ['Weight', '17 g'], ['Accelerometer range', '±50 g'], ['Accelerometer bias stability', '< 20 µg'], ['Gyroscope range', '±4000 °/s'], ['Gyroscope bias stability', '3 °/h'], ['Magnetometer range', '±16 G'], ['Barometer range', '300 – 1200 mbar'], ['Attitude output', 'Up to 500 Hz'], ['INS navigation output', 'Up to 250 Hz'], ['Input voltage', '4.5 – 30 V'], ['Power consumption', '250 mW typ.'], ['Interfaces', 'CAN FD, UART, USB 2.0'], ['Protocols', 'OPUS, MAVLink']],
+      properties: [['Dimensions', '31 × 31.5 × 10.5 mm'], ['Weight', '17 g'], ['Accelerometer range', '±50 g'], ['Accelerometer bias stability', '< 20 µg'], ['Gyroscope range', '±4000 °/s'], ['Gyroscope bias stability', '3 °/h'], ['Magnetometer range', '±16 G'], ['Barometer range', '300 – 1200 mbar'], ['Attitude output', 'Up to 500 Hz'], ['INS navigation output', 'Up to 250 Hz'], ['Input voltage', '4.5 – 30 V'], ['Power consumption', '250 mW typ.'], ['Interfaces', 'UART, USB, CAN (upon request)'], ['Protocols', 'OPUS, MAVLink']],
     }),
     faqSchema(t.faqs),
   ]}
 >
-  <PageHero eyebrow={t.eyebrow} title={t.h1} lead={t.lead} crumbs={crumbs} image={g} imageAlt={t.alt}>
+  <PageHero eyebrow={t.eyebrow} title={t.h1} lead={t.lead} crumbs={crumbs} image={g} imageAlt={t.alt} readout="nav">
     <div class="btn-row mt-1">
       <a href={l('/contact?topic=rfq&product=OP020-016-G#rfq')} class="btn btn--accent">{u.rfq} <Icon name="arrow" /></a>
       <a href="/docs/EN_PS_OPUS-Inertial-G_REV2.2.pdf" class="btn btn--ghost-dark" target="_blank" rel="noopener"><Icon name="download" /> {t.psBtn}</a>
@@ -190,7 +167,7 @@ const PKT = [['IMU', '0x00000001', 44], ['ORI', '0x00000002', 16], ['ROT', '0x00
     <div class="container"><ul>{tabIds.map((id, i) => <li><a href={`#${id}`}>{t.tabs[i]}</a></li>)}</ul></div>
   </nav>
 
-  <section class="section" id="overview" aria-labelledby="ov-h">
+  <section class="section section--kpi" id="overview" aria-labelledby="ov-h">
     <div class="container">
       <div class="kpis" data-reveal>
         <div class="kpi"><div class="kpi__v">±50<small>g</small></div><div class="kpi__l">{t.kpi[0]}</div></div>
@@ -220,13 +197,10 @@ const PKT = [['IMU', '0x00000001', 44], ['ORI', '0x00000002', 16], ['ROT', '0x00
       <SpecTable caption={t.sensH} head={[t.spec, t.accel, t.gyro, t.mag, t.baro]}
         rows={[
           [t.sRows[0], '±50 g', '±4000 °/s', '±16 G', '300 – 1200 mbar'],
-          [t.sRows[1], '0.2 %FS (&lt; 25 g)', '0.01 %FS', '0.25 %FS', '—'],
-          [t.sRows[2], '&lt; 20 µg', '3 °/h', '—', '—'],
-          [t.sRows[3], '0.03 m/s/√h', '&lt; 0.25 °/√h', '—', '—'],
-          [t.sRows[4], '&lt; 90 µg/√Hz', '0.005 °/s/√Hz', '1.5 mG RMS', '—'],
-          [t.sRows[5], '500 Hz', '500 Hz', '—', '—'],
-          [t.sRows[6], '2000 Hz', '2000 Hz', '100 Hz', '—'],
-          [t.sRows[7], t.upTo, t.upTo, '—', '—'],
+          [t.sRows[1], '&lt; 20 µg', '3 °/h', '—', '—'],
+          [t.sRows[2], '&lt; 90 µg/√Hz', '0.005 °/s/√Hz', '1.5 mG RMS', '—'],
+          [t.sRows[3], '500 Hz', '500 Hz', '—', '—'],
+          [t.sRows[4], '2000 Hz', '2000 Hz', '100 Hz', '—'],
         ]} />
       <div class="grid grid-2 mt-4">
         <div><h3 class="h3 mb">{t.ahrsH}</h3><SpecTable rows={t.ahrs} /></div>
@@ -244,8 +218,7 @@ const PKT = [['IMU', '0x00000001', 44], ['ORI', '0x00000002', 16], ['ROT', '0x00
     <div class="bg-grid"></div>
     <div class="container" style="position:relative">
       <div class="section-head">
-        <p class="eyebrow">{t.fwEyebrow}</p>
-        <h2 id="fw-h" class="h1" set:html={t.fwH} />
+        <h2 id="fw-h" class="eyebrow">{t.fwEyebrow}</h2>
         <p class="lead">{t.fwLead}</p>
       </div>
       <div class="cmds">
@@ -256,39 +229,19 @@ const PKT = [['IMU', '0x00000001', 44], ['ORI', '0x00000002', 16], ['ROT', '0x00
           <h3 class="h3">{t.mavH}</h3>
           <p set:html={t.mav} />
           <div class="table-wrap dark-table"><table class="spec-table"><caption class="sr-only">{t.mavH}</caption><tbody>{t.mavRows.map(([m, r]) => <tr><th scope="row" class="mono">{m}</th><td>{r}</td></tr>)}</tbody></table></div>
-          <h3 class="h3 mt-3">{t.laH}</h3>
+        </div>
+        <div class="stack" style="--stack:1rem">
+          <h3 class="h3">{t.laH}</h3>
           <p>{t.la}</p>
           <pre class="code"><code>H&gt; $SETLEVERARM,-280,0,0
 M&gt; $OK
 H&gt; $GETLEVERARM
 M&gt; $LEVERARM,-280,0,0</code></pre>
-        </div>
-        <div>
-          <h3 class="h3 mb">{t.pktH}</h3>
-          <div class="table-wrap dark-table">
-            <table class="spec-table">
-              <caption class="sr-only">{t.pktH}</caption>
-              <thead><tr><th scope="col">{t.type}</th><th scope="col">{t.header}</th><th scope="col">{t.body}</th><th scope="col">{t.bytes}</th></tr></thead>
-              <tbody>{PKT.map(([n, h, b], i) => <tr><th scope="row">{n}</th><td class="mono">{h}</td><td>{t.pkt[i]}</td><td>{b}</td></tr>)}</tbody>
-            </table>
-          </div>
           <div class="btn-row mt-3">
             <a href="/docs/EN_FI_OPUS-Inertial-G_REV2.1.pdf" class="btn btn--light" target="_blank" rel="noopener"><Icon name="download" /> {t.fiBtn}</a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container split">
-      <div class="stack" style="--stack:1.25rem">
-        <p class="eyebrow">{t.scEyebrow}</p>
-        <h2 class="h1" set:html={t.scH} />
-        <p class="lead">{t.scLead}</p>
-        <ul class="check-list">{t.scList.map((x) => <li>{x}</li>)}</ul>
-      </div>
-      <div class="frame dark-frame"><Image src={drone} alt={t.scAlt} widths={[400, 760]} sizes="(max-width: 900px) 92vw, 520px" /></div>
     </div>
   </section>
 
@@ -299,11 +252,10 @@ M&gt; $LEVERARM,-280,0,0</code></pre>
         { title: 'OPUS-Inertial-G', docs: [
           { title: t.docs[0], kind: 'PDF', size: 'REV 2.2', href: '/docs/EN_PS_OPUS-Inertial-G_REV2.2.pdf' },
           { title: t.docs[1], kind: 'PDF', size: 'REV 2.1', href: '/docs/EN_FI_OPUS-Inertial-G_REV2.1.pdf' },
-          { title: t.docs[2], kind: 'PDF', href: '/docs/OPUS-Embedded_Solutions-Overview_2026.pdf' },
         ] },
         { title: t.gSw, docs: [
-          { title: t.docs[3], kind: 'STEP' },
-          { title: t.docs[4], kind: t.sw },
+          { title: t.docs[2], kind: 'STEP' },
+          { title: t.docs[3], kind: t.sw },
         ] },
       ]} />
     </div>
@@ -324,7 +276,6 @@ M&gt; $LEVERARM,-280,0,0</code></pre>
 <style>
   .check-list.sm { font-size: 0.9rem; gap: 0.55rem; }
   .align-start { align-items: start; }
-  .dark-frame { background: radial-gradient(70% 70% at 50% 45%, #1c2230, #0a0c11); border-color: var(--line-dark); }
   .section--dark :global(code) { color: #cfe0ff; background: rgba(255,255,255,0.06); padding: 0.05em 0.35em; border-radius: 5px; font-size: 0.88em; }
   .section--dark p { color: var(--on-dark-2); }
   .cmds { border: 1px solid var(--line-dark); border-radius: var(--radius-lg); padding: 0.5rem 1.4rem; background: rgba(255,255,255,0.02); }
@@ -335,7 +286,6 @@ M&gt; $LEVERARM,-280,0,0</code></pre>
   pre.code { margin: 0; padding: 1rem 1.2rem; border-radius: 12px; border: 1px solid var(--line-dark); background: #05070b; overflow-x: auto; }
   pre.code code { background: none; padding: 0; color: #cfe0ff; font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.7; }
   .dark-table { background: rgba(255,255,255,0.02); border-color: var(--line-dark); }
-  .dark-table .spec-table thead th { background: rgba(255,255,255,0.04); color: var(--on-dark-3); border-color: var(--line-dark); }
   .dark-table .spec-table th, .dark-table .spec-table td { border-color: var(--line-dark); color: var(--on-dark); }
   .dark-table .spec-table tbody th { color: var(--on-dark-2); }
 </style>

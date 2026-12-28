@@ -13,7 +13,7 @@ cover: ../../../assets/blog/cover-imu-datasheet.jpg
 coverAlt: "Allan-Deviation-Diagramm eines MEMS-Gyroskops mit Angle-Random-Walk-Steigung, Bias-Instabilitätsminimum und Rate-Random-Walk-Steigung"
 links:
   - { title: "Technische Daten OPUS-Inertial-R-L", href: "/inertial-sensing/type-r/opus-inertial-r-l#specs" }
-  - { title: "Technische Daten Type-P / P28-EH", href: "/inertial-sensing/type-p#p28-eh" }
+  - { title: "Technische Daten Type-P / P28-EH", href: "/inertial-sensing/type-p/opus-inertial-p28-eh#specs" }
   - { title: "Technische Daten Type-G", href: "/inertial-sensing/type-g#specs" }
   - { title: "Datenblätter & Downloads", href: "/resources" }
 faq:

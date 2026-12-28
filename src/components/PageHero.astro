@@ -3,6 +3,7 @@ import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import { getLang, useL } from '../i18n';
 import { ui } from '../i18n/ui';
+import Readout from './Readout.astro';
 const lang = getLang(Astro.url);
 const l = useL(lang);
 const t = ui(lang);
@@ -10,8 +11,10 @@ interface Crumb { name: string; href: string }
 interface Props {
   eyebrow?: string; title: string; lead?: string; crumbs?: Crumb[];
   image?: ImageMetadata; imageAlt?: string; compact?: boolean;
+  /** Small print under the lead, e.g. what an asterisk means. */ note?: string;
+  /** Live roll / pitch (and position) readout over the image. */ readout?: 'attitude' | 'nav';
 }
-const { eyebrow, title, lead, crumbs, image, imageAlt = '', compact } = Astro.props;
+const { eyebrow, title, lead, crumbs, image, imageAlt = '', compact, note, readout } = Astro.props;
 ---
 <section class:list={['page-hero', { 'page-hero--compact': compact }]}>
   <div class="bg-grid"></div><div class="bg-glow"></div>
@@ -29,17 +32,20 @@ const { eyebrow, title, lead, crumbs, image, imageAlt = '', compact } = Astro.pr
         {eyebrow && <p class="eyebrow">{eyebrow}</p>}
         <h1 class="h1" set:html={title} />
         {lead && <p class="lead">{lead}</p>}
+        {note && <p class="page-hero__note">{note}</p>}
         <slot />
       </div>
       {image && (
         <div class="page-hero__visual">
           <Image src={image} alt={imageAlt} widths={[360, 560, 800]} sizes="(max-width: 900px) 80vw, 480px" loading="eager" fetchpriority="high" />
+          {readout && <Readout mode={readout} />}
         </div>
       )}
     </div>
   </div>
 </section>
 <style>
+  .page-hero__note { font-size: 0.8rem; color: var(--on-dark-3); }
   .page-hero--compact { padding-bottom: clamp(2.5rem, 2rem + 2vw, 4rem); }
   h1 :global(em) { font-style: normal; background: var(--metal); -webkit-background-clip: text; background-clip: text; color: transparent; }
 </style>

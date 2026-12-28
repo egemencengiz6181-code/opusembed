@@ -1,0 +1,30 @@
+---
+// Animated attitude readout shown under a product image. Decorative, so hidden from assistive tech.
+interface Props { mode?: 'attitude' | 'nav' }
+const { mode = 'attitude' } = Astro.props;
+---
+<div class="readout mono" data-readout-live aria-hidden="true">
+  <span>ROLL / PITCH: <b data-live-r>+0.00°</b> / <b data-live-p>+0.00°</b></span>
+  {mode === 'nav' && <><span>LAT / LON: <b>39.9964°</b> / <b>32.7523°</b></span><span>ODR: <b>250 Hz</b></span></>}
+</div>
+<style>
+  .readout { position: absolute; z-index: 3; bottom: -1.75rem; left: 50%; transform: translateX(-50%); width: max-content; max-width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem 1.1rem; font-size: 0.7rem; color: var(--on-dark-3); padding: 0.6rem 0.9rem; border-radius: 10px; background: rgba(13,16,22,0.7); border: 1px solid var(--line-dark-2); backdrop-filter: blur(10px); }
+  .readout span { white-space: nowrap; }
+  .readout b { color: var(--signal); font-weight: 500; font-variant-numeric: tabular-nums; }
+</style>
+<script>
+  const box = document.querySelector<HTMLElement>('[data-readout-live]');
+  if (box) {
+    const r = box.querySelector<HTMLElement>('[data-live-r]')!;
+    const p = box.querySelector<HTMLElement>('[data-live-p]')!;
+    const fmt = (v: number) => `${v >= 0 ? '+' : ''}${v.toFixed(2)}°`;
+    let t = 0;
+    const tick = () => {
+      t += 0.05;
+      r.textContent = fmt(3.2 * Math.sin(t * 0.9) + 0.6 * Math.sin(t * 3.1));
+      p.textContent = fmt(2.1 * Math.cos(t * 0.7) + 0.4 * Math.sin(t * 2.3));
+    };
+    tick();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(tick, 100);
+  }
+</script>

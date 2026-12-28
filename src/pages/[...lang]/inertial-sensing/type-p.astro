@@ -2,20 +2,15 @@
 import { Image } from 'astro:assets';
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
-import SpecTable from '../../../components/SpecTable.astro';
-import Resources from '../../../components/Resources.astro';
 import CtaBand from '../../../components/CtaBand.astro';
 import Icon from '../../../components/Icon.astro';
-import { productSchema, faqSchema } from '../../../data/schema';
+import { faqSchema } from '../../../data/schema';
 import { getLang, useL, langPaths } from '../../../i18n';
 import { ui } from '../../../i18n/ui';
+import { SITE } from '../../../data/site';
 import p20 from '../../../assets/products/p20-module.png';
 import p28 from '../../../assets/products/p28-module.png';
-import p28ehKit from '../../../assets/products/p28eh-devkit.png';
-import p20Kit from '../../../assets/products/p20-devkit.png';
-import p28Kit from '../../../assets/products/p28-devkit.png';
-import panel from '../../../assets/products/p28-panel.png';
-import block from '../../../assets/misc/block-p20.png';
+import block from '../../../assets/misc/block-p28-eh.png';
 
 export function getStaticPaths() { return langPaths(); }
 const lang = getLang(Astro.url);
@@ -24,195 +19,81 @@ const u = ui(lang);
 
 const T = {
   en: {
-    title: 'Type-P SMD IMU & AHRS — P20, P28, P28-EH',
+    title: 'Type-P SMD IMU, AHRS & INS — P20, P28, P28-EH',
     desc: 'OPUS-Inertial-P SMD IMU / AHRS: 10 × 10 mm P20 at 50 mW, P28, and P28-EH with ±50 g, ±4000 °/s, 16 µg bias and 0.4° roll/pitch. UART, SPI, I²C. Dev kits.',
-    eyebrow: 'Type-P · SMD IMU / AHRS', h1: 'Small and powerful.<br /><em>SMD IMU &amp; AHRS.</em>',
-    lead: 'OPUS-Inertial-P devices combine a 3D accelerometer, gyroscope and magnetometer with our calibration, filtering and proprietary EKF engine — precise inertial measurement and attitude for low-power applications.',
+    eyebrow: 'Type-P · SMD IMU / AHRS / INS*', h1: 'Small and powerful.<br /><em>SMD IMU &amp; AHRS &amp; INS.</em>',
+    lead: 'OPUS-Inertial-P devices combine a 3D accelerometer, gyroscope and magnetometer with proprietary calibration and EKF engine. Devices output precise inertial measurement (IMU) and attitude (AHRS) data with very low power budget. P28-EH-N* models additionally include INS filtering algorithm to output integrated position (INS) data.',
+    note: '* P28-EH-N is under development.',
     heroAlt: 'OPUS-Inertial-P20 10 × 10 mm SMD IMU module',
-    tabs: ['Models', 'Features', 'Specifications', 'Dev kits', 'Resources', 'FAQ'],
-    mEyebrow: 'Models', mH: 'Three footprints. One philosophy.', mLead: 'All types support I²C, UART and SPI and reach up to 1 kHz of precise measurement and attitude data.', typ: 'typ.',
-    models: [
-      'The tiniest IMU / AHRS of the family. Ideal for wearables, handheld devices and micro-UAVs.',
-      'Small IMU / AHRS reaching up to 1 kHz of compensated measurement and attitude data.',
-      'Low noise / bias and extended range (±4000 °/s, ±50 g) for highly dynamic platforms.',
-    ],
-    fEyebrow: 'Features', fH: 'Everything you need, <span class="text-metal">nothing you don’t.</span>',
-    features: ['Roll / pitch 0.5°, yaw 1°', 'Up to 1 kHz data output (ODR)', 'Compensated inertial measurements', 'Δθ, ΔV vector outputs', 'Easy calibration', 'Rich interface options', 'Low-power architecture', 'Low noise / bias option (P28-EH)', 'Extended range option (P28-EH)', 'Solderable or PLCC-socket compatible'],
-    blockAlt: 'OPUS-Inertial-P20 block diagram: sensors, calibration, OPUS proprietary EKF engine and flexible host interface',
-    sEyebrow: 'Specifications', pn: 'Part numbers', pnI: 'IMU', pnA: 'AHRS / IMU', pnDK: 'development kit',
-    sensors: 'Sensors', spec: 'Specification', accel: 'Accelerometer', gyro: 'Gyroscope', mag: 'Magnetometer',
-    sRows: ['Range', 'Non-linearity', 'Noise density', 'Bandwidth', 'Sampling rate'],
-    perf: 'Performance', elec: 'Electrical', mech: 'Mechanical',
-    perfRows: [['Measurement output', 'Up to 800 Hz'], ['Roll / pitch', '0.5°'], ['Magnetic heading', '1°'], ['EKF output', 'Up to 800 Hz (AHRS)']],
-    elecRows: [['VDDA, VDDIO', '1.8 V or 3.3 V'], ['Power', '50 mW typ.'], ['Interfaces', 'UART, SPI, I²C'], ['Defaults', 'UART 921600 · SPI 10 MHz · I²C 400 kHz'], ['GPIO', 'SYNCIN, Reset']],
-    mechRows: [['Size', '≈ 10 × 10 × 1.6 mm'], ['Weight', '≈ 2 g'], ['Mounting', 'SMD or PLCC socket'], ['CAD data', 'Available']],
-    sFoot: 'P20 values from the P20 product specification. The P28 (standard) specification is available on request from our technical team.',
-    dkEyebrow: 'Development kits', dkH: 'Evaluate in minutes, not weeks.', dkLead: 'Socketed development boards with USB let you stream data into OPUS Device Manager straight out of the box, then drop the same module onto your own PCB.',
-    dk: [['P20 Dev. Kit', 'OPUS-Inertial-P20-DK', 'OPUS-Inertial-P20 development kit with two P20 modules'], ['P28 Dev. Kit', 'USB-C, socketed module', 'OPUS-Inertial-P28 development kit'], ['Production panels', 'Ready for volume assembly', 'Panel of OPUS-Inertial-P28 SMD modules']],
-    rEyebrow: 'Resources', rH: 'Documentation &amp; CAD.', gDocs: 'General documentation', gMech: 'Mechanical & software',
-    docs: ['Solutions Overview 2026', 'Product Specification (PS)', 'Firmware Interface (FI)', "Developer's Kit User Manual", 'Package library P20 (Altium Designer)', '3D STEP files', 'Reference schematics', 'OPUS Device Manager'], sw: 'Software', lib: 'Library',
+    tabs: ['Variants', 'Features', 'FAQ'],
+    vH: 'Three types. One philosophy.', vLead: 'All types support I²C, UART and SPI and reach high-speed measurement and attitude data with low power budget.', typ: 'typ.', explore: 'Explore', module: 'SMD module',
+    models: ['The tiniest IMU / AHRS of the family. Ideal for wearables, handheld devices and micro-UAVs.', 'Small IMU / AHRS reaching up to 1 kHz of compensated measurement and attitude data.', 'Low noise / bias and extended range (±4000 °/s, ±50 g) for demanding environments.'],
+    fH: 'Precise measurement <span class="text-metal">meets simplicity.</span>',
+    features: ['Roll / Pitch 0.5°, Heading 1°', 'Up to 1 kHz data output (ODR)', 'Δθ, ΔV vector outputs', 'Easy magnetic calibration', 'I²C / SPI / UART interfaces', 'Low-power architecture', 'Low noise / bias option (P28-EH)', 'Extended range option (P28-EH)', 'OPUSDeviceManager support', 'Compensated inertial measurements'],
+    blockAlt: 'OPUS-Inertial-P28-EH block diagram: sensors, calibration, sensor fusion engine, INS filter engine and host interfaces',
     faqH: 'Frequently asked questions.',
     faqs: [
-      { q: 'What is the difference between P28 and P28-EH?', a: 'Both share the ~12 × 12 mm PLCC-28 footprint. P28-EH widens the ranges to ±50 g and ±4000 °/s, lowers accelerometer bias stability to 16 µg and reaches 0.4° static / 0.6° dynamic pitch and roll, at 80 mW typical and −40 to +85 °C.' },
-      { q: 'What is the OPUS-Inertial-P20?', a: 'The OPUS-Inertial-P20 is a 10 × 10 mm surface-mount IMU / AHRS that combines a 3D accelerometer, gyroscope and magnetometer with OPUS calibration, filtering and a proprietary EKF. It delivers 0.5° roll / pitch and 1° heading at up to 800 Hz while consuming about 50 mW.' },
-      { q: 'Which interfaces do Type-P sensors support?', a: 'All Type-P models support UART, SPI and I²C. Defaults are UART 921600 baud, SPI 10 MHz and I²C 400 kHz, with SYNCIN and reset inputs.' },
+      { q: 'What is the difference between OPUS-Inertial-P28 and OPUS-Inertial-P28-EH?', a: 'Both models share the approximately 12 × 12 mm PLCC-28 footprint. The P28-EH extends the measurement ranges to ±50 g and ±4000 °/s, while offering improved bias stability and enhanced IMU and AHRS performance. An INS-enabled variant, the P28-EH-N, is currently under development and will be released soon.' },
+      { q: 'Which interfaces do Type-P sensors support?', a: 'All Type-P models support UART, SPI and I²C.' },
       { q: 'Is a development kit available?', a: 'Yes. Development kits are available for P20, P28 and P28-EH, with a USB connection and socketed module so you can evaluate the sensor before designing it into your PCB.' },
-      { q: 'Can Type-P be used as an INS?', a: 'An -N model with INS filtering, up to 250 Hz position output and external sensor / GNSS support is under development. Contact our team for availability.' },
+      { q: 'Can Type-P be used as an INS?', a: 'The P28-EH-N variant features INS filtering with position outputs at rates up to 250 Hz using external GNSS position data received via NMEA 0183. This variant is currently under development. Contact our team for availability.' },
+      { q: 'Can I connect an external sensor?', a: 'The P28-EH supports an external barometer via its auxiliary SPI port, allowing barometer measurements to be synchronized with IMU/AHRS outputs. Currently, only the BMP390 is supported, with automatic temperature compensation handled by the module. With the upcoming P28-EH-N variant, barometric measurements will also be integrated into the EKF to aid position estimation.' },
     ],
-    schema: ['10 × 10 mm SMD IMU / AHRS with 0.5° roll / pitch, 1° heading, up to 800 Hz output and 50 mW typical consumption.', '12 × 12 mm SMD IMU / AHRS with up to 1 kHz compensated measurement and attitude output, 80 mW typical.', '12 × 12 mm SMD IMU / AHRS with lower noise / bias and extended ±4000 °/s, ±50 g range.'],
   },
   tr: {
-    title: 'Type-P SMD IMU ve AHRS — P20, P28, P28-EH',
+    title: 'Type-P SMD IMU, AHRS ve INS — P20, P28, P28-EH',
     desc: 'OPUS-Inertial-P SMD IMU / AHRS: 50 mW’ta 10 × 10 mm P20, P28 ve ±50 g, ±4000 °/s, 16 µg bias, 0,4° roll/pitch sunan P28-EH. UART, SPI, I²C. Geliştirme kitleri.',
-    eyebrow: 'Type-P · SMD IMU / AHRS', h1: 'Küçük ve güçlü.<br /><em>SMD IMU &amp; AHRS.</em>',
-    lead: 'OPUS-Inertial-P cihazları 3B ivmeölçer, jiroskop ve manyetometreyi kalibrasyon, filtreleme ve özgün EKF motorumuzla birleştirir — düşük güçlü uygulamalar için hassas ataletsel ölçüm ve yönelim.',
+    eyebrow: 'Type-P · SMD IMU / AHRS / INS*', h1: 'Küçük ve güçlü.<br /><em>SMD IMU &amp; AHRS &amp; INS.</em>',
+    lead: 'OPUS-Inertial-P cihazları 3B ivmeölçer, jiroskop ve manyetometreyi özgün kalibrasyon ve EKF motoruyla birleştirir. Cihazlar çok düşük güç bütçesiyle hassas ataletsel ölçüm (IMU) ve yönelim (AHRS) verisi sunar. P28-EH-N* modelleri ek olarak entegre konum (INS) verisi üreten INS filtreleme algoritmasını içerir.',
+    note: '* P28-EH-N geliştirme aşamasındadır.',
     heroAlt: 'OPUS-Inertial-P20 10 × 10 mm SMD IMU modülü',
-    tabs: ['Modeller', 'Özellikler', 'Teknik Özellikler', 'Geliştirme kitleri', 'Kaynaklar', 'SSS'],
-    mEyebrow: 'Modeller', mH: 'Üç ayak izi. Tek felsefe.', mLead: 'Tüm modeller I²C, UART ve SPI destekler; 1 kHz’e kadar hassas ölçüm ve yönelim verisi sunar.', typ: 'tipik',
-    models: [
-      'Ailenin en küçük IMU / AHRS’i. Giyilebilir cihazlar, el tipi cihazlar ve mikro İHA’lar için ideal.',
-      '1 kHz’e kadar kompanze ölçüm ve yönelim verisi sunan küçük IMU / AHRS.',
-      'Yüksek dinamikli platformlar için düşük gürültü / bias ve genişletilmiş aralık (±4000 °/s, ±50 g).',
-    ],
-    fEyebrow: 'Özellikler', fH: 'İhtiyacınız olan her şey, <span class="text-metal">fazlası değil.</span>',
-    features: ['Roll / pitch 0,5°, yaw 1°', '1 kHz’e kadar veri çıkışı (ODR)', 'Kompanze ataletsel ölçümler', 'Δθ, ΔV vektör çıkışları', 'Kolay kalibrasyon', 'Zengin arayüz seçenekleri', 'Düşük güç mimarisi', 'Düşük gürültü / bias seçeneği (P28-EH)', 'Geniş aralık seçeneği (P28-EH)', 'Lehimlenebilir veya PLCC soket uyumlu'],
-    blockAlt: 'OPUS-Inertial-P20 blok diyagramı: sensörler, kalibrasyon, OPUS EKF motoru ve esnek host arayüzü',
-    sEyebrow: 'Teknik özellikler', pn: 'Parça numaraları', pnI: 'IMU', pnA: 'AHRS / IMU', pnDK: 'geliştirme kiti',
-    sensors: 'Sensörler', spec: 'Özellik', accel: 'İvmeölçer', gyro: 'Jiroskop', mag: 'Manyetometre',
-    sRows: ['Ölçüm aralığı', 'Doğrusalsızlık', 'Gürültü yoğunluğu', 'Bant genişliği', 'Örnekleme hızı'],
-    perf: 'Performans', elec: 'Elektriksel', mech: 'Mekanik',
-    perfRows: [['Ölçüm çıkışı', '800 Hz’e kadar'], ['Roll / pitch', '0,5°'], ['Manyetik heading', '1°'], ['EKF çıkışı', '800 Hz’e kadar (AHRS)']],
-    elecRows: [['VDDA, VDDIO', '1,8 V veya 3,3 V'], ['Güç', 'tipik 50 mW'], ['Arayüzler', 'UART, SPI, I²C'], ['Varsayılanlar', 'UART 921600 · SPI 10 MHz · I²C 400 kHz'], ['GPIO', 'SYNCIN, Reset']],
-    mechRows: [['Boyut', '≈ 10 × 10 × 1,6 mm'], ['Ağırlık', '≈ 2 g'], ['Montaj', 'SMD veya PLCC soket'], ['CAD verisi', 'Mevcut']],
-    sFoot: 'P20 değerleri P20 ürün spesifikasyonundan alınmıştır. Standart P28 spesifikasyonunu teknik ekibimizden talep edebilirsiniz.',
-    dkEyebrow: 'Geliştirme kitleri', dkH: 'Haftalar değil, dakikalar içinde değerlendirin.', dkLead: 'USB’li ve soketli geliştirme kartları sayesinde veriyi kutudan çıktığı anda OPUS Device Manager’a aktarın, ardından aynı modülü kendi kartınıza yerleştirin.',
-    dk: [['P20 Geliştirme Kiti', 'OPUS-Inertial-P20-DK', 'İki P20 modülüyle OPUS-Inertial-P20 geliştirme kiti'], ['P28 Geliştirme Kiti', 'USB-C, soketli modül', 'OPUS-Inertial-P28 geliştirme kiti'], ['Üretim panelleri', 'Seri montaja hazır', 'OPUS-Inertial-P28 SMD modül paneli']],
-    rEyebrow: 'Kaynaklar', rH: 'Dokümantasyon &amp; CAD.', gDocs: 'Genel dokümantasyon', gMech: 'Mekanik & yazılım',
-    docs: ['Çözümlere Genel Bakış 2026', 'Ürün Spesifikasyonu (PS)', 'Firmware Arayüzü (FI)', 'Geliştirme Kiti Kullanım Kılavuzu', 'P20 paket kütüphanesi (Altium Designer)', '3B STEP dosyaları', 'Referans şemalar', 'OPUS Device Manager'], sw: 'Yazılım', lib: 'Kütüphane',
+    tabs: ['Versiyonlar', 'Özellikler', 'SSS'],
+    vH: 'Üç tip. Tek felsefe.', vLead: 'Tüm tipler I²C, UART ve SPI destekler; düşük güç bütçesiyle yüksek hızlı ölçüm ve yönelim verisi sunar.', typ: 'tipik', explore: 'Keşfedin:', module: 'SMD modülü',
+    models: ['Ailenin en küçük IMU / AHRS’i. Giyilebilir cihazlar, el tipi cihazlar ve mikro İHA’lar için ideal.', '1 kHz’e kadar kompanze ölçüm ve yönelim verisi sunan küçük IMU / AHRS.', 'Zorlu ortamlar için düşük gürültü / bias ve genişletilmiş aralık (±4000 °/s, ±50 g).'],
+    fH: 'Hassas ölçüm <span class="text-metal">sadelikle buluşuyor.</span>',
+    features: ['Roll / Pitch 0,5°, Heading 1°', '1 kHz’e kadar veri çıkışı (ODR)', 'Δθ, ΔV vektör çıkışları', 'Kolay manyetik kalibrasyon', 'I²C / SPI / UART arayüzleri', 'Düşük güç mimarisi', 'Düşük gürültü / bias seçeneği (P28-EH)', 'Geniş aralık seçeneği (P28-EH)', 'OPUSDeviceManager desteği', 'Kompanze ataletsel ölçümler'],
+    blockAlt: 'OPUS-Inertial-P28-EH blok diyagramı: sensörler, kalibrasyon, sensör füzyon motoru, INS filtre motoru ve host arayüzleri',
     faqH: 'Sıkça sorulan sorular.',
     faqs: [
-      { q: 'P28 ile P28-EH arasındaki fark nedir?', a: 'İkisi de ~12 × 12 mm PLCC-28 ayak izini paylaşır. P28-EH ölçüm aralığını ±50 g ve ±4000 °/s’ye çıkarır, ivmeölçer bias kararlılığını 16 µg’a indirir ve 0,4° statik / 0,6° dinamik pitch-roll doğruluğuna ulaşır; tipik 80 mW tüketir, −40 ile +85 °C arasında çalışır.' },
-      { q: 'OPUS-Inertial-P20 nedir?', a: 'OPUS-Inertial-P20; 3B ivmeölçer, jiroskop ve manyetometreyi OPUS kalibrasyonu, filtrelemesi ve özgün EKF ile birleştiren 10 × 10 mm yüzey montaj IMU / AHRS’tir. Yaklaşık 50 mW tüketimle 800 Hz’e kadar 0,5° roll / pitch ve 1° heading sunar.' },
-      { q: 'Type-P sensörleri hangi arayüzleri destekler?', a: 'Tüm Type-P modelleri UART, SPI ve I²C destekler. Varsayılanlar UART 921600 baud, SPI 10 MHz ve I²C 400 kHz’dir; SYNCIN ve reset girişleri bulunur.' },
+      { q: 'OPUS-Inertial-P28 ile OPUS-Inertial-P28-EH arasındaki fark nedir?', a: 'Her iki model de yaklaşık 12 × 12 mm PLCC-28 ayak izini paylaşır. P28-EH ölçüm aralığını ±50 g ve ±4000 °/s’ye genişletir; daha iyi bias kararlılığı ile gelişmiş IMU ve AHRS performansı sunar. INS özellikli P28-EH-N versiyonu geliştirme aşamasındadır ve yakında yayınlanacaktır.' },
+      { q: 'Type-P sensörleri hangi arayüzleri destekler?', a: 'Tüm Type-P modelleri UART, SPI ve I²C destekler.' },
       { q: 'Geliştirme kiti var mı?', a: 'Evet. P20, P28 ve P28-EH için USB bağlantılı ve soketli modüllü geliştirme kitleri mevcuttur; sensörü kartınıza entegre etmeden önce değerlendirebilirsiniz.' },
-      { q: 'Type-P INS olarak kullanılabilir mi?', a: 'INS filtreleme, 250 Hz’e kadar konum çıkışı ve harici sensör / GNSS desteği sunan bir -N modeli geliştirme aşamasındadır. Temin durumu için ekibimizle iletişime geçin.' },
+      { q: 'Type-P INS olarak kullanılabilir mi?', a: 'P28-EH-N versiyonu, NMEA 0183 üzerinden alınan harici GNSS konum verisiyle INS filtreleme yapar ve 250 Hz’e kadar konum çıkışı verir. Bu versiyon geliştirme aşamasındadır. Temin durumu için ekibimizle iletişime geçin.' },
+      { q: 'Harici sensör bağlayabilir miyim?', a: 'P28-EH, yardımcı SPI portu üzerinden harici barometreyi destekler; barometre ölçümleri IMU/AHRS çıkışlarıyla senkronize edilir. Şu an yalnızca BMP390 desteklenir ve sıcaklık kompanzasyonunu modül otomatik yapar. Yakında çıkacak P28-EH-N versiyonunda barometre ölçümleri, konum kestirimini desteklemek için EKF’e de dahil edilecektir.' },
     ],
-    schema: ['0,5° roll / pitch, 1° heading, 800 Hz’e kadar çıkış ve tipik 50 mW tüketimli 10 × 10 mm SMD IMU / AHRS.', '1 kHz’e kadar kompanze ölçüm ve yönelim çıkışlı, tipik 80 mW tüketimli 12 × 12 mm SMD IMU / AHRS.', 'Düşük gürültü / bias ve ±4000 °/s, ±50 g genişletilmiş aralıklı 12 × 12 mm SMD IMU / AHRS.'],
   },
   de: {
-    title: 'Type-P SMD-IMU & AHRS — P20, P28, P28-EH',
+    title: 'Type-P SMD-IMU, AHRS & INS — P20, P28, P28-EH',
     desc: 'OPUS-Inertial-P SMD-IMU / AHRS: P20 mit 10 × 10 mm bei 50 mW, P28 und P28-EH mit ±50 g, ±4000 °/s, 16 µg Bias und 0,4° Roll/Pitch. UART, SPI, I²C. Entwicklungskits.',
-    eyebrow: 'Type-P · SMD-IMU / AHRS', h1: 'Klein und leistungsstark.<br /><em>SMD-IMU &amp; AHRS.</em>',
-    lead: 'OPUS-Inertial-P-Geräte kombinieren 3D-Beschleunigungssensor, Gyroskop und Magnetometer mit unserer Kalibrierung, Filterung und eigenen EKF-Engine – präzise Inertialmessung und Lagebestimmung für Low-Power-Anwendungen.',
+    eyebrow: 'Type-P · SMD-IMU / AHRS / INS*', h1: 'Klein und leistungsstark.<br /><em>SMD-IMU &amp; AHRS &amp; INS.</em>',
+    lead: 'OPUS-Inertial-P-Geräte kombinieren 3D-Beschleunigungssensor, Gyroskop und Magnetometer mit eigener Kalibrierung und EKF-Engine. Sie liefern präzise Inertialmess- (IMU) und Lagedaten (AHRS) bei sehr geringem Leistungsbudget. P28-EH-N*-Modelle enthalten zusätzlich einen INS-Filteralgorithmus für integrierte Positionsdaten (INS).',
+    note: '* P28-EH-N ist in Entwicklung.',
     heroAlt: 'OPUS-Inertial-P20 SMD-IMU-Modul mit 10 × 10 mm',
-    tabs: ['Modelle', 'Merkmale', 'Technische Daten', 'Entwicklungskits', 'Downloads', 'FAQ'],
-    mEyebrow: 'Modelle', mH: 'Drei Bauformen. Eine Philosophie.', mLead: 'Alle Modelle unterstützen I²C, UART und SPI und liefern bis zu 1 kHz präzise Mess- und Lagedaten.', typ: 'typ.',
-    models: [
-      'Die kleinste IMU / AHRS der Familie. Ideal für Wearables, Handgeräte und Mikro-UAVs.',
-      'Kompakte IMU / AHRS mit bis zu 1 kHz kompensierten Mess- und Lagedaten.',
-      'Geringes Rauschen / Bias und erweiterter Messbereich (±4000 °/s, ±50 g) für hochdynamische Plattformen.',
-    ],
-    fEyebrow: 'Merkmale', fH: 'Alles, was Sie brauchen. <span class="text-metal">Nichts, was Sie nicht brauchen.</span>',
-    features: ['Roll / Pitch 0,5°, Yaw 1°', 'Bis zu 1 kHz Ausgaberate (ODR)', 'Kompensierte Inertialmessungen', 'Δθ-, ΔV-Vektorausgaben', 'Einfache Kalibrierung', 'Vielfältige Schnittstellen', 'Low-Power-Architektur', 'Rauscharme Option (P28-EH)', 'Erweiterter Messbereich (P28-EH)', 'Lötbar oder PLCC-Sockel-kompatibel'],
-    blockAlt: 'Blockdiagramm OPUS-Inertial-P20: Sensoren, Kalibrierung, OPUS-EKF-Engine und flexible Host-Schnittstelle',
-    sEyebrow: 'Technische Daten', pn: 'Teilenummern', pnI: 'IMU', pnA: 'AHRS / IMU', pnDK: 'Entwicklungskit',
-    sensors: 'Sensoren', spec: 'Merkmal', accel: 'Beschleunigungssensor', gyro: 'Gyroskop', mag: 'Magnetometer',
-    sRows: ['Messbereich', 'Nichtlinearität', 'Rauschdichte', 'Bandbreite', 'Abtastrate'],
-    perf: 'Leistung', elec: 'Elektrisch', mech: 'Mechanisch',
-    perfRows: [['Messausgabe', 'Bis zu 800 Hz'], ['Roll / Pitch', '0,5°'], ['Magnetisches Heading', '1°'], ['EKF-Ausgabe', 'Bis zu 800 Hz (AHRS)']],
-    elecRows: [['VDDA, VDDIO', '1,8 V oder 3,3 V'], ['Leistung', '50 mW typ.'], ['Schnittstellen', 'UART, SPI, I²C'], ['Standardwerte', 'UART 921600 · SPI 10 MHz · I²C 400 kHz'], ['GPIO', 'SYNCIN, Reset']],
-    mechRows: [['Größe', '≈ 10 × 10 × 1,6 mm'], ['Gewicht', '≈ 2 g'], ['Montage', 'SMD oder PLCC-Sockel'], ['CAD-Daten', 'Verfügbar']],
-    sFoot: 'P20-Werte gemäß P20-Produktdatenblatt. Das Datenblatt des Standard-P28 erhalten Sie auf Anfrage von unserem Technik-Team.',
-    dkEyebrow: 'Entwicklungskits', dkH: 'Evaluieren in Minuten statt Wochen.', dkLead: 'Gesockelte Entwicklungsboards mit USB streamen Daten direkt in den OPUS Device Manager – anschließend setzen Sie dasselbe Modul auf Ihre eigene Platine.',
-    dk: [['P20 Dev-Kit', 'OPUS-Inertial-P20-DK', 'OPUS-Inertial-P20 Entwicklungskit mit zwei P20-Modulen'], ['P28 Dev-Kit', 'USB-C, gesockeltes Modul', 'OPUS-Inertial-P28 Entwicklungskit'], ['Fertigungsnutzen', 'Bereit für die Serienbestückung', 'Nutzen mit OPUS-Inertial-P28 SMD-Modulen']],
-    rEyebrow: 'Downloads', rH: 'Dokumentation &amp; CAD.', gDocs: 'Allgemeine Dokumentation', gMech: 'Mechanik & Software',
-    docs: ['Lösungsübersicht 2026', 'Produktdatenblatt (PS)', 'Firmware-Schnittstelle (FI)', 'Benutzerhandbuch Entwicklungskit', 'Bauteilbibliothek P20 (Altium Designer)', '3D-STEP-Dateien', 'Referenzschaltpläne', 'OPUS Device Manager'], sw: 'Software', lib: 'Bibliothek',
+    tabs: ['Varianten', 'Merkmale', 'FAQ'],
+    vH: 'Drei Typen. Eine Philosophie.', vLead: 'Alle Typen unterstützen I²C, UART und SPI und liefern schnelle Mess- und Lagedaten bei geringem Leistungsbudget.', typ: 'typ.', explore: 'Entdecken:', module: 'SMD-Modul',
+    models: ['Die kleinste IMU / AHRS der Familie. Ideal für Wearables, Handgeräte und Mikro-UAVs.', 'Kompakte IMU / AHRS mit bis zu 1 kHz kompensierten Mess- und Lagedaten.', 'Geringes Rauschen / Bias und erweiterter Messbereich (±4000 °/s, ±50 g) für anspruchsvolle Umgebungen.'],
+    fH: 'Präzise Messung <span class="text-metal">trifft Einfachheit.</span>',
+    features: ['Roll / Pitch 0,5°, Heading 1°', 'Bis zu 1 kHz Ausgaberate (ODR)', 'Δθ-, ΔV-Vektorausgaben', 'Einfache Magnetkalibrierung', 'I²C- / SPI- / UART-Schnittstellen', 'Low-Power-Architektur', 'Rauscharme Option (P28-EH)', 'Erweiterter Messbereich (P28-EH)', 'OPUSDeviceManager-Unterstützung', 'Kompensierte Inertialmessungen'],
+    blockAlt: 'Blockdiagramm OPUS-Inertial-P28-EH: Sensoren, Kalibrierung, Sensorfusions-Engine, INS-Filter-Engine und Host-Schnittstellen',
     faqH: 'Häufig gestellte Fragen.',
     faqs: [
-      { q: 'Worin unterscheiden sich P28 und P28-EH?', a: 'Beide nutzen den ~12 × 12 mm PLCC-28-Footprint. P28-EH erweitert die Bereiche auf ±50 g und ±4000 °/s, senkt die Bias-Stabilität des Beschleunigungssensors auf 16 µg und erreicht 0,4° statisch / 0,6° dynamisch bei Pitch und Roll – bei typisch 80 mW und −40 bis +85 °C.' },
-      { q: 'Was ist die OPUS-Inertial-P20?', a: 'Die OPUS-Inertial-P20 ist eine 10 × 10 mm SMD-IMU / AHRS, die 3D-Beschleunigungssensor, Gyroskop und Magnetometer mit OPUS-Kalibrierung, Filterung und eigenem EKF kombiniert. Sie liefert 0,5° Roll / Pitch und 1° Heading mit bis zu 800 Hz bei rund 50 mW.' },
-      { q: 'Welche Schnittstellen unterstützen Type-P-Sensoren?', a: 'Alle Type-P-Modelle unterstützen UART, SPI und I²C. Standardwerte: UART 921600 Baud, SPI 10 MHz und I²C 400 kHz, mit SYNCIN- und Reset-Eingang.' },
+      { q: 'Worin unterscheiden sich OPUS-Inertial-P28 und OPUS-Inertial-P28-EH?', a: 'Beide Modelle nutzen den etwa 12 × 12 mm großen PLCC-28-Footprint. Die P28-EH erweitert die Messbereiche auf ±50 g und ±4000 °/s und bietet eine bessere Bias-Stabilität sowie höhere IMU- und AHRS-Performance. Die INS-Variante P28-EH-N ist derzeit in Entwicklung und erscheint in Kürze.' },
+      { q: 'Welche Schnittstellen unterstützen Type-P-Sensoren?', a: 'Alle Type-P-Modelle unterstützen UART, SPI und I²C.' },
       { q: 'Gibt es ein Entwicklungskit?', a: 'Ja. Für P20, P28 und P28-EH gibt es Entwicklungskits mit USB-Anschluss und gesockeltem Modul, damit Sie den Sensor vor dem Platinendesign evaluieren können.' },
-      { q: 'Kann Type-P als INS eingesetzt werden?', a: 'Ein -N-Modell mit INS-Filterung, bis zu 250 Hz Positionsausgabe und Unterstützung externer Sensoren / GNSS ist in Entwicklung. Fragen Sie unser Team nach der Verfügbarkeit.' },
+      { q: 'Kann Type-P als INS eingesetzt werden?', a: 'Die Variante P28-EH-N bietet INS-Filterung mit Positionsausgabe bis zu 250 Hz auf Basis externer GNSS-Positionsdaten über NMEA 0183. Diese Variante ist derzeit in Entwicklung. Fragen Sie unser Team nach der Verfügbarkeit.' },
+      { q: 'Kann ich einen externen Sensor anschließen?', a: 'Die P28-EH unterstützt über ihren Hilfs-SPI-Port ein externes Barometer, dessen Messwerte mit den IMU/AHRS-Ausgaben synchronisiert werden. Derzeit wird nur das BMP390 unterstützt; die Temperaturkompensation übernimmt das Modul automatisch. Bei der kommenden Variante P28-EH-N fließen die Barometerdaten zusätzlich in den EKF ein, um die Positionsschätzung zu stützen.' },
     ],
-    schema: ['10 × 10 mm SMD-IMU / AHRS mit 0,5° Roll / Pitch, 1° Heading, bis zu 800 Hz Ausgabe und typisch 50 mW.', '12 × 12 mm SMD-IMU / AHRS mit bis zu 1 kHz kompensierter Mess- und Lageausgabe, typisch 80 mW.', '12 × 12 mm SMD-IMU / AHRS mit geringerem Rauschen / Bias und erweitertem Bereich von ±4000 °/s, ±50 g.'],
   },
 };
 const t = T[lang];
-const path = l('/inertial-sensing/type-p');
+// The P28-EH shares the P28 module's PCB layout, so both use the same module photo.
 const models = [
-  { img: p20, name: 'P20', size: '10 × 10 mm', power: '50 mW' },
-  { img: p28, name: 'P28', size: '12 × 12 mm', power: '80 mW' },
-  { img: p28ehKit, name: 'P28-EH', size: '12 × 12 mm', power: '80 mW' },
+  { img: p20, name: 'P20', size: '10 × 10 mm', power: '50 mW', fn: 'IMU / AHRS', href: '/inertial-sensing/type-p/opus-inertial-p20' },
+  { img: p28, name: 'P28', size: '12 × 12 mm', power: '80 mW', fn: 'IMU / AHRS', href: '/inertial-sensing/type-p/opus-inertial-p28' },
+  { img: p28, name: 'P28-EH', size: '12 × 12 mm', power: '80 mW', fn: 'IMU / AHRS / INS*', href: '/inertial-sensing/type-p/opus-inertial-p28-eh' },
 ];
-// P28-EH data from EN_PS_OPUS-Inertial-P28-EH REV1.1, EN_DS REV1.1, EN_FI REV1.2, EN_DKUG REV1.2
-const EH = {
-  en: {
-    lead: 'Extended range, high performance. Same ~12 × 12 mm footprint as P28, with a ±50 g accelerometer, a ±4000 °/s gyroscope and tighter bias and noise figures.',
-    order: 'Order codes', ordCol: 'Order code', detail: 'Description',
-    codes: ['SMD IMU, extended range, high performance', 'IMU development kit', 'SMD AHRS, extended range, high performance', 'AHRS development kit', 'SMD INS (GNSS-aided, in development)', 'INS development kit (in development)'],
-    sensRows: ['Range', 'Non-linearity', 'Bias stability', 'Random walk', 'Noise density', 'Bandwidth', 'Sampling rate', 'Output rate'],
-    upTo: 'Up to 1000 Hz (IMU or AHRS)',
-    ahrs: 'AHRS performance', ahrsRows: [['Pitch / roll (static)', '0.4°'], ['Pitch / roll (dynamic)', '0.6°'], ['Heading (magnetic)', '1°'], ['Measurement & attitude rate', 'Up to 1000 Hz']],
-    elecRows: [['VDDA', '3.3 V'], ['VDDIO', '1.8 V or 3.3 V'], ['Power', '80 mW typ.'], ['Operating temperature', '−40 °C to +85 °C'], ['Interfaces', 'UART, I²C, SPI'], ['External sensor port', 'SPI (e.g. BMP390 barometer)']],
-    mechRows: [['Size', '≈ 12.1 × 12.1 × 1.6 mm'], ['Weight', '≈ 1 g'], ['Mounting', 'SMD or PLCC-28 socket'], ['CAD data', 'Altium Designer library'], ['Reference schematic', 'Available']],
-    fwH: 'Integration notes',
-    fw: [
-      'UART default 921600 baud, 8N1. ODR is set as ≈ 1024 / n Hz, from 1 Hz to 1 kHz.',
-      'I²C up to 1 MHz. Four addresses (0x10–0x13) selected with the ADD pins; external 4.7 kΩ pull-ups required.',
-      'IFSEL pins choose the host interface at power-up. I²C is the default.',
-      'Auxiliary SPI port reads an external BMP390 barometer (<code>$SETAUX,BMP390</code>) and adds an AUX packet to the stream.',
-      'Register map for I²C / SPI: orientation from 0x18, IMU data from 0x24, filter settings at 0xE0–0xE7.',
-    ],
-    dkH: 'P28-EH development kit', dk: ['45 × 45 mm board with USB-C', 'SW1 sets the VDD_D logic level (1.8 V / 3.3 V)', 'SW2 selects power source and UART path', 'SW3 sets IFSEL (UART / SPI / I²C)', 'Header access to UART, SPI, I²C and the auxiliary sensor port', '1 m USB-C cable included'],
-    psBtn: 'P28-EH product specification',
-  },
-  tr: {
-    lead: 'Genişletilmiş aralık, yüksek performans. P28 ile aynı ~12 × 12 mm ayak izi; ±50 g ivmeölçer, ±4000 °/s jiroskop ve daha düşük bias ve gürültü değerleri.',
-    order: 'Sipariş kodları', ordCol: 'Sipariş kodu', detail: 'Açıklama',
-    codes: ['SMD IMU, genişletilmiş aralık, yüksek performans', 'IMU geliştirme kiti', 'SMD AHRS, genişletilmiş aralık, yüksek performans', 'AHRS geliştirme kiti', 'SMD INS (GNSS destekli, geliştirme aşamasında)', 'INS geliştirme kiti (geliştirme aşamasında)'],
-    sensRows: ['Ölçüm aralığı', 'Doğrusal olmama', 'Bias kararlılığı', 'Rastgele yürüyüş', 'Gürültü yoğunluğu', 'Bant genişliği', 'Örnekleme hızı', 'Çıkış hızı'],
-    upTo: '1000 Hz’e kadar (IMU veya AHRS)',
-    ahrs: 'AHRS performansı', ahrsRows: [['Pitch / roll (statik)', '0,4°'], ['Pitch / roll (dinamik)', '0,6°'], ['Heading (manyetik)', '1°'], ['Ölçüm ve yönelim hızı', '1000 Hz’e kadar']],
-    elecRows: [['VDDA', '3,3 V'], ['VDDIO', '1,8 V veya 3,3 V'], ['Güç', 'tipik 80 mW'], ['Çalışma sıcaklığı', '−40 °C ile +85 °C'], ['Arayüzler', 'UART, I²C, SPI'], ['Harici sensör portu', 'SPI (ör. BMP390 barometre)']],
-    mechRows: [['Boyut', '≈ 12,1 × 12,1 × 1,6 mm'], ['Ağırlık', '≈ 1 g'], ['Montaj', 'SMD veya PLCC-28 soket'], ['CAD verisi', 'Altium Designer kütüphanesi'], ['Referans şema', 'Mevcut']],
-    fwH: 'Entegrasyon notları',
-    fw: [
-      'UART varsayılanı 921600 baud, 8N1. ODR ≈ 1024 / n Hz olarak ayarlanır; 1 Hz ile 1 kHz arası.',
-      'I²C 1 MHz’e kadar. ADD pinleriyle seçilen dört adres (0x10–0x13); harici 4,7 kΩ pull-up gerekir.',
-      'IFSEL pinleri açılışta host arayüzünü belirler. Varsayılan I²C’dir.',
-      'Yardımcı SPI portu harici BMP390 barometreyi okur (<code>$SETAUX,BMP390</code>) ve veri akışına AUX paketi ekler.',
-      'I²C / SPI register haritası: yönelim 0x18’den, IMU verisi 0x24’ten başlar; filtre ayarları 0xE0–0xE7.',
-    ],
-    dkH: 'P28-EH geliştirme kiti', dk: ['USB-C’li 45 × 45 mm kart', 'SW1: VDD_D lojik seviyesi (1,8 V / 3,3 V)', 'SW2: güç kaynağı ve UART yolu seçimi', 'SW3: IFSEL (UART / SPI / I²C)', 'UART, SPI, I²C ve yardımcı sensör portuna header erişimi', '1 m USB-C kablo dahil'],
-    psBtn: 'P28-EH ürün spesifikasyonu',
-  },
-  de: {
-    lead: 'Erweiterter Messbereich, hohe Performance. Gleicher ~12 × 12 mm Footprint wie P28, mit ±50 g Beschleunigungssensor, ±4000 °/s Gyroskop und besseren Bias- und Rauschwerten.',
-    order: 'Bestellcodes', ordCol: 'Bestellcode', detail: 'Beschreibung',
-    codes: ['SMD-IMU, erweiterter Bereich, hohe Performance', 'IMU-Entwicklungskit', 'SMD-AHRS, erweiterter Bereich, hohe Performance', 'AHRS-Entwicklungskit', 'SMD-INS (GNSS-gestützt, in Entwicklung)', 'INS-Entwicklungskit (in Entwicklung)'],
-    sensRows: ['Messbereich', 'Nichtlinearität', 'Bias-Stabilität', 'Random Walk', 'Rauschdichte', 'Bandbreite', 'Abtastrate', 'Ausgaberate'],
-    upTo: 'Bis zu 1000 Hz (IMU oder AHRS)',
-    ahrs: 'AHRS-Performance', ahrsRows: [['Pitch / Roll (statisch)', '0,4°'], ['Pitch / Roll (dynamisch)', '0,6°'], ['Heading (magnetisch)', '1°'], ['Mess- & Lagerate', 'Bis zu 1000 Hz']],
-    elecRows: [['VDDA', '3,3 V'], ['VDDIO', '1,8 V oder 3,3 V'], ['Leistung', 'typ. 80 mW'], ['Betriebstemperatur', '−40 °C bis +85 °C'], ['Schnittstellen', 'UART, I²C, SPI'], ['Externer Sensorport', 'SPI (z. B. Barometer BMP390)']],
-    mechRows: [['Größe', '≈ 12,1 × 12,1 × 1,6 mm'], ['Gewicht', '≈ 1 g'], ['Montage', 'SMD oder PLCC-28-Sockel'], ['CAD-Daten', 'Altium-Designer-Bibliothek'], ['Referenzschaltplan', 'Verfügbar']],
-    fwH: 'Hinweise zur Integration',
-    fw: [
-      'UART standardmäßig 921600 Baud, 8N1. Die ODR wird als ≈ 1024 / n Hz eingestellt, von 1 Hz bis 1 kHz.',
-      'I²C bis 1 MHz. Vier Adressen (0x10–0x13) über die ADD-Pins; externe 4,7-kΩ-Pull-ups erforderlich.',
-      'Die IFSEL-Pins wählen die Host-Schnittstelle beim Einschalten. Standard ist I²C.',
-      'Der Hilfs-SPI-Port liest ein externes BMP390-Barometer (<code>$SETAUX,BMP390</code>) und ergänzt den Datenstrom um ein AUX-Paket.',
-      'Registerkarte für I²C / SPI: Lage ab 0x18, IMU-Daten ab 0x24, Filtereinstellungen bei 0xE0–0xE7.',
-    ],
-    dkH: 'P28-EH-Entwicklungskit', dk: ['45 × 45 mm Platine mit USB-C', 'SW1 setzt den VDD_D-Logikpegel (1,8 V / 3,3 V)', 'SW2 wählt Stromquelle und UART-Pfad', 'SW3 setzt IFSEL (UART / SPI / I²C)', 'Stiftleisten für UART, SPI, I²C und den Hilfssensor-Port', '1 m USB-C-Kabel im Lieferumfang'],
-    psBtn: 'Produktdatenblatt P28-EH',
-  },
-};
-const eh = EH[lang];
-const ehCodes = ['OP020-007-P28-EH-I', 'OP020-007-P28-EH-I-DK', 'OP020-007-P28-EH-A', 'OP020-007-P28-EH-A-DK', 'OP020-007-P28-EH-N', 'OP020-007-P28-EH-N-DK'];
-const dkImgs = [p20Kit, p28Kit, panel];
 const crumbs = [{ name: u.nav.inertial, href: '/inertial-sensing' }, { name: 'Type-P', href: '/inertial-sensing/type-p' }];
-const tabIds = ['models', 'features', 'specs', 'devkits', 'resources', 'faq'];
+const tabIds = ['variants', 'features', 'faq'];
 ---
 <Base
   title={t.title}
@@ -221,16 +102,14 @@ const tabIds = ['models', 'features', 'specs', 'devkits', 'resources', 'faq'];
   breadcrumbs={crumbs}
   image="/og/og-type-p.jpg"
   schema={[
-    productSchema({ name: 'OPUS-Inertial-P20 SMD IMU / AHRS', sku: 'OPUS-Inertial-P20', description: t.schema[0], image: '/og/og-type-p.jpg', path, properties: [['Size', '10 × 10 × 1.6 mm'], ['Power consumption', '50 mW typ.'], ['Gyroscope range', '±2000 °/s'], ['Accelerometer range', '±16 g'], ['Interfaces', 'UART, SPI, I2C']] }),
-    productSchema({ name: 'OPUS-Inertial-P28 SMD IMU / AHRS', sku: 'OPUS-Inertial-P28', description: t.schema[1], image: '/og/og-type-p.jpg', path }),
-    productSchema({ name: 'OPUS-Inertial-P28-EH SMD IMU / AHRS', sku: 'OP020-007-P28-EH-A', description: t.schema[2], image: '/og/og-type-p.jpg', path, properties: [['Size', '12.1 × 12.1 × 1.6 mm'], ['Weight', '1 g'], ['Accelerometer range', '±50 g'], ['Accelerometer bias stability', '16 µg'], ['Gyroscope range', '±4000 °/s'], ['Gyroscope bias stability', '3 °/h'], ['Power consumption', '80 mW typ.'], ['Operating temperature', '-40 °C to +85 °C'], ['Interfaces', 'UART, I2C, SPI'], ['Output data rate', 'Up to 1000 Hz']] }),
+    { '@context': 'https://schema.org', '@type': 'ItemList', name: 'OPUS-Inertial-P', itemListElement: models.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: `OPUS-Inertial-${m.name}`, url: new URL(l(m.href), SITE.url).href })) },
     faqSchema(t.faqs),
   ]}
 >
-  <PageHero eyebrow={t.eyebrow} title={t.h1} lead={t.lead} crumbs={crumbs} image={p20} imageAlt={t.heroAlt}>
+  <PageHero eyebrow={t.eyebrow} title={t.h1} lead={t.lead} note={t.note} crumbs={crumbs} image={p20} imageAlt={t.heroAlt}>
     <div class="btn-row mt-1">
       <a href={l('/contact?topic=rfq&product=Type-P#rfq')} class="btn btn--accent">{u.rfq} <Icon name="arrow" /></a>
-      <a href="#specs" class="btn btn--ghost-dark">{u.specs}</a>
+      <a href="#variants" class="btn btn--ghost-dark">{t.tabs[0]}</a>
     </div>
   </PageHero>
 
@@ -238,30 +117,34 @@ const tabIds = ['models', 'features', 'specs', 'devkits', 'resources', 'faq'];
     <div class="container"><ul>{tabIds.map((id, i) => <li><a href={`#${id}`}>{t.tabs[i]}</a></li>)}</ul></div>
   </nav>
 
-  <section class="section" id="models" aria-labelledby="models-h">
+  <section class="section" id="variants" aria-labelledby="var-h">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">{t.mEyebrow}</p>
-        <h2 id="models-h" class="h1">{t.mH}</h2>
-        <p class="lead">{t.mLead}</p>
+        <p class="eyebrow">{t.tabs[0]}</p>
+        <h2 id="var-h" class="h1">{t.vH}</h2>
+        <p class="lead">{t.vLead}</p>
       </div>
       <div class="grid grid-3">
         {models.map((m, i) => (
-          <article class="card" data-reveal style={`--d:${i * 0.07}s`}>
-            <div class="stage"><Image src={m.img} alt={`OPUS-Inertial-${m.name}`} widths={[260, 420]} sizes="(max-width: 640px) 85vw, 340px" /></div>
-            <h3 class="mt-3">OPUS-Inertial-{m.name}</h3>
-            <div class="chips mt-1"><span class="chip">{m.size}</span><span class="chip">{m.power} {t.typ}</span></div>
-            <p class="mt-2">{t.models[i]}</p>
-          </article>
+          <a href={l(m.href)} class="card variant" id={m.name === 'P28-EH' ? 'p28-eh' : undefined} data-reveal style={`--d:${i * 0.07}s`}>
+            <div class="stage"><Image src={m.img} alt={`OPUS-Inertial-${m.name} ${t.module}`} widths={[260, 420]} sizes="(max-width: 640px) 85vw, 340px" /></div>
+            <div class="variant__body">
+              <div class="chips"><span class="chip">{m.size}</span><span class="chip">{m.power} {t.typ}</span><span class="chip">{m.fn}</span></div>
+              <h3>OPUS-Inertial-{m.name}</h3>
+              <p>{t.models[i]}</p>
+              <span class="link-arrow">{t.explore} {m.name} <Icon name="arrow" /></span>
+            </div>
+          </a>
         ))}
       </div>
+      <p class="footnote">{t.note}</p>
     </div>
   </section>
 
   <section class="section section--dark" id="features" aria-labelledby="feat-h">
     <div class="container split">
       <div class="stack" style="--stack:1.25rem">
-        <p class="eyebrow">{t.fEyebrow}</p>
+        <p class="eyebrow">{t.tabs[1]}</p>
         <h2 id="feat-h" class="h1" set:html={t.fH} />
         <ul class="check-list cols-2">{t.features.map((f) => <li>{f}</li>)}</ul>
       </div>
@@ -271,127 +154,9 @@ const tabIds = ['models', 'features', 'specs', 'devkits', 'resources', 'faq'];
     </div>
   </section>
 
-  <section class="section" id="specs" aria-labelledby="specs-h">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">{t.sEyebrow}</p>
-        <h2 id="specs-h" class="h1">Type-P20 (OPUS-Inertial-P20)</h2>
-        <p class="lead">{t.pn}: <span class="mono">OPUS-Inertial-P20-I</span> ({t.pnI}), <span class="mono">OPUS-Inertial-P20-A</span> ({t.pnA}), <span class="mono">OPUS-Inertial-P20-DK</span> ({t.pnDK}).</p>
-      </div>
-      <h3 class="h3 mb">{t.sensors}</h3>
-      <SpecTable
-        caption={`OPUS-Inertial-P20 — ${t.sensors}`}
-        head={[t.spec, t.accel, t.gyro, t.mag]}
-        rows={[
-          [t.sRows[0], '±16 g', '±2000 °/s', '±8 G'],
-          [t.sRows[1], '0.5 %FS', '0.1 %FS', '0.25 %FS'],
-          [t.sRows[2], '140 µg/√Hz', '0.005 °/s/√Hz', '1.5 mG RMS'],
-          [t.sRows[3], '250 Hz', '—', '—'],
-          [t.sRows[4], '1000 Hz', '2000 Hz', '100 Hz'],
-        ]}
-      />
-      <div class="grid grid-3 mt-4">
-        <div><h3 class="h3 mb">{t.perf}</h3><SpecTable rows={t.perfRows} /></div>
-        <div><h3 class="h3 mb">{t.elec}</h3><SpecTable rows={t.elecRows} /></div>
-        <div><h3 class="h3 mb">{t.mech}</h3><SpecTable rows={t.mechRows} /></div>
-      </div>
-      <p class="footnote">{t.sFoot}</p>
-
-      <div class="eh-block mt-6" id="p28-eh">
-        <div class="section-head">
-          <h2 class="h1">Type-P28-EH (OPUS-Inertial-P28-EH)</h2>
-          <p class="lead">{eh.lead}</p>
-        </div>
-        <h3 class="h3 mb">{t.sensors}</h3>
-        <SpecTable
-          caption={`OPUS-Inertial-P28-EH — ${t.sensors}`}
-          head={[t.spec, t.accel, t.gyro, t.mag]}
-          rows={[
-            [eh.sensRows[0], '±50 g', '±4000 °/s', '±16 G'],
-            [eh.sensRows[1], '0.2 %FS (&lt; 25 g)', '0.01 %FS', '0.25 %FS'],
-            [eh.sensRows[2], '16 µg', '3 °/h', '—'],
-            [eh.sensRows[3], '0.03 m/s/√h', '&lt; 0.25 °/√h', '—'],
-            [eh.sensRows[4], '&lt; 90 µg/√Hz', '0.005 °/s/√Hz', '1.5 mG RMS'],
-            [eh.sensRows[5], '500 Hz', '500 Hz', '—'],
-            [eh.sensRows[6], '2000 Hz', '2000 Hz', '100 Hz'],
-            [eh.sensRows[7], eh.upTo, eh.upTo, '—'],
-          ]}
-        />
-        <div class="grid grid-3 mt-4">
-          <div><h3 class="h3 mb">{eh.ahrs}</h3><SpecTable rows={eh.ahrsRows} /></div>
-          <div><h3 class="h3 mb">{t.elec}</h3><SpecTable rows={eh.elecRows} /></div>
-          <div><h3 class="h3 mb">{t.mech}</h3><SpecTable rows={eh.mechRows} /></div>
-        </div>
-        <div class="grid grid-2 mt-4">
-          <div>
-            <h3 class="h3 mb">{eh.order}</h3>
-            <SpecTable caption={eh.order} head={[eh.ordCol, eh.detail]} rows={ehCodes.map((c, i) => [`<span class="mono">${c}</span>`, eh.codes[i]])} />
-          </div>
-          <div class="card">
-            <h3 class="h3">{eh.fwH}</h3>
-            <ul class="check-list mt-2 sm">{eh.fw.map((x) => <li set:html={x} />)}</ul>
-          </div>
-        </div>
-        <div class="btn-row mt-3">
-          <a href="/docs/EN_PS_OPUS-Inertial-P28-EH_REV1.1.pdf" class="btn btn--ghost" target="_blank" rel="noopener"><Icon name="download" /> {eh.psBtn}</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--alt" id="devkits" aria-labelledby="dk-h">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">{t.dkEyebrow}</p>
-        <h2 id="dk-h" class="h1">{t.dkH}</h2>
-        <p class="lead">{t.dkLead}</p>
-      </div>
-      <div class="grid grid-3">
-        {t.dk.map(([name, sub, alt], i) => (
-          <figure class="card"><div class="stage"><Image src={dkImgs[i]} alt={alt} widths={[300, 480]} sizes="(max-width: 640px) 85vw, 340px" /></div><figcaption class="mt-2"><strong>{name}</strong><br /><span class="muted">{sub}</span></figcaption></figure>
-        ))}
-      </div>
-      <div class="split mt-6 dk-eh">
-        <div class="stage"><Image src={p28ehKit} alt={eh.dkH} widths={[360, 560]} sizes="(max-width: 900px) 85vw, 480px" /></div>
-        <div class="stack" style="--stack:1rem">
-          <h3 class="h2">{eh.dkH}</h3>
-          <p class="mono muted">OP020-007-P28-EH-I-DK · -A-DK</p>
-          <ul class="check-list">{eh.dk.map((x) => <li>{x}</li>)}</ul>
-          <div class="btn-row"><a href={l(`/contact?topic=documents&doc=${encodeURIComponent(`OPUS-Inertial-P28-EH — ${t.docs[3]}`)}#rfq`)} class="btn btn--ghost">{t.docs[3]} — {u.res.request}</a></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="resources" aria-labelledby="res-h">
-    <div class="container">
-      <div class="section-head"><p class="eyebrow">{t.rEyebrow}</p><h2 id="res-h" class="h1" set:html={t.rH} /></div>
-      <Resources groups={[
-        { title: 'OPUS-Inertial-P28-EH', docs: [
-          { title: t.docs[1], kind: 'PDF', size: 'REV 1.1', href: '/docs/EN_PS_OPUS-Inertial-P28-EH_REV1.1.pdf' },
-          { title: 'Datasheet (DS)', kind: 'PDF', size: 'REV 1.1' },
-          { title: t.docs[2], kind: 'PDF', size: 'REV 1.2', href: '/docs/EN_FI_OPUS-Inertial-P28-EH_REV1.2.pdf' },
-          { title: t.docs[3], kind: 'PDF', size: 'REV 1.2' },
-        ] },
-        { title: t.gDocs, docs: [
-          { title: t.docs[0], kind: 'PDF', href: '/docs/OPUS-Embedded_Solutions-Overview_2026.pdf' },
-          { title: `P20 / P28 — ${t.docs[1]}`, kind: 'PDF' },
-          { title: `P20 / P28 — ${t.docs[2]}`, kind: 'PDF' },
-        ] },
-        { title: t.gMech, docs: [
-          { title: t.docs[4], kind: t.lib },
-          { title: 'P28 / P28-EH (Altium Designer)', kind: t.lib },
-          { title: t.docs[5], kind: 'STEP' },
-          { title: t.docs[6], kind: 'PDF' },
-          { title: t.docs[7], kind: t.sw },
-        ] },
-      ]} />
-    </div>
-  </section>
-
-  <section class="section section--alt" id="faq" aria-labelledby="faq-h">
+  <section class="section" id="faq" aria-labelledby="faq-h">
     <div class="container narrow">
-      <div class="section-head"><p class="eyebrow">{t.tabs[5]}</p><h2 id="faq-h" class="h1">{t.faqH}</h2></div>
+      <div class="section-head"><p class="eyebrow">{t.tabs[2]}</p><h2 id="faq-h" class="h1">{t.faqH}</h2></div>
       <div class="faq">
         {t.faqs.map((f) => <details><summary>{f.q}<Icon name="chevron" size={18} /></summary><p>{f.a}</p></details>)}
       </div>
@@ -401,8 +166,8 @@ const tabIds = ['models', 'features', 'specs', 'devkits', 'resources', 'faq'];
   <CtaBand />
 </Base>
 <style>
-  .check-list.sm { font-size: 0.9rem; gap: 0.55rem; }
-  .eh-block { border-top: 1px solid var(--line); padding-top: clamp(2rem, 1rem + 3vw, 4rem); }
-  .card :global(code) { font-family: var(--font-mono); font-size: 0.85em; background: var(--paper-2); padding: 0.05em 0.35em; border-radius: 5px; }
-  .dk-eh { align-items: center; }
+  .variant { padding: 0.6rem; }
+  .variant__body { padding: 1.25rem 1rem 1rem; display: grid; gap: 0.7rem; align-content: start; flex: 1; }
+  .variant h3 { font-size: 1.3rem; }
+  .variant .link-arrow { margin-top: auto; }
 </style>

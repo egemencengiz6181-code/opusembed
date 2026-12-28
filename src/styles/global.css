@@ -109,6 +109,8 @@ table { border-collapse: collapse; width: 100%; }
 .container { width: 100%; max-width: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
 .section { padding-block: var(--section); position: relative; }
 .section--tight { padding-block: calc(var(--section) * 0.6); }
+/* Pulls the key-figure tiles closer to the hero on product pages */
+.section--kpi { padding-top: clamp(1.5rem, 1rem + 1.5vw, 2.5rem); }
 .section--alt { background: var(--paper-2); }
 .section--dark { background: var(--ink); color: var(--on-dark); }
 .section--dark .lead, .section--dark p { color: var(--on-dark-2); }

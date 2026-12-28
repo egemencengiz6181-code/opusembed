@@ -1,0 +1,8 @@
+---
+import ProductDetail from '../../../../components/ProductDetail.astro';
+import { productPage } from '../../../../data/productPages';
+import { getLang, langPaths } from '../../../../i18n';
+
+export function getStaticPaths() { return langPaths(); }
+---
+<ProductDetail {...productPage('p28', getLang(Astro.url))} />

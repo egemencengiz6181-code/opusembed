@@ -141,7 +141,7 @@ export const PRODUCTS: SelectorProduct[] = [
     form: 'Rugged',
     functions: ['IMU', 'AHRS', 'INS', 'GNSS'],
     interfaces: ['USB', 'UART', 'CAN*'],
-    size: '31 × 31.5 × 10.5 mm',
+    size: '31 × 31 × 10 mm',
     powerMw: 250,
     odrHz: 500,
     gyroRange: '±4000 °/s',
@@ -189,9 +189,9 @@ export const FAMILIES: { id: string; name: string; href: string; image: ImageMet
       de: "Integriertes GNSS, IMU und Barometer mit eigener INS-Filterung. 250 Hz integrierte Positionsausgabe. MAVLink-kompatibel.",
     },
     points: {
-      en: ['31 × 31.5 × 10.5 mm · 17 g', '500 Hz attitude · 250 Hz position', '4.5 – 30 V input'],
-      tr: ['31 × 31,5 × 10,5 mm · 17 g', '500 Hz yönelim · 250 Hz konum', '4,5 – 30 V giriş'],
-      de: ['31 × 31,5 × 10,5 mm · 17 g', '500 Hz Lage · 250 Hz Position', '4,5 – 30 V Eingang'],
+      en: ['31 × 31 × 10 mm · 17 g', '500 Hz attitude · 250 Hz position', '4.5 – 30 V input'],
+      tr: ['31 × 31 × 10 mm · 17 g', '500 Hz yönelim · 250 Hz konum', '4,5 – 30 V giriş'],
+      de: ['31 × 31 × 10 mm · 17 g', '500 Hz Lage · 250 Hz Position', '4,5 – 30 V Eingang'],
     },
   },
 ];

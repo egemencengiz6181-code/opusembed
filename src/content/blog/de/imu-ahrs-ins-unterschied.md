@@ -4,6 +4,7 @@ seoTitle: "IMU vs. AHRS vs. INS: Unterschiede erklärt und die richtige Wahl"
 description: "IMU, VRU, AHRS und INS verständlich erklärt: Was jedes System ausgibt, wo es driftet und wie Sie den passenden Sensor für Drohne, Roboter oder Fahrzeug wählen."
 lang: de
 key: imu-ahrs-ins
+draft: true
 seoSlug: imu-ahrs-ins-unterschied
 category: fundamentals
 date: 2026-11-18

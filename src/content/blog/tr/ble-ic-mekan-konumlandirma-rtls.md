@@ -13,7 +13,7 @@ cover: ../../../assets/misc/indoor-scene.jpg
 coverAlt: "OPUS-Indoor etiketi takan depo çalışanları ve konum yazılımında gösterilen canlı konumları"
 links:
   - { title: "OPUS-Indoor RTLS (Type-E, Type-F)", href: "/indoor-positioning" }
-  - { title: "İç Mekân Konumlandırma genel bakış (PDF)", href: "/docs/OPUS-Embedded_Solutions-Overview-Indoor_2026.pdf" }
+  - { title: "OPUS-Indoor Ürün Spesifikasyonu (PDF)", href: "/docs/EN_PS_OPUS-Indoor-X_REV1.0.pdf" }
   - { title: "Online toplantı planlayın", href: "/online-meetings" }
 faq:
   - q: "BLE ile iç mekân konumlandırma ne kadar hassastır?"

@@ -13,7 +13,7 @@ import rlBlack from '../../../assets/products/r-l-black.png';
 import rPair from '../../../assets/products/r-pair.png';
 import rlHand from '../../../assets/products/r-l-hand.png';
 import rHand from '../../../assets/products/r-blue-hand.png';
-import block from '../../../assets/misc/block-r.png';
+import block from '../../../assets/misc/block-r-l.png';
 
 export function getStaticPaths() { return langPaths(); }
 const lang = getLang(Astro.url);
@@ -34,7 +34,7 @@ const T = {
     fEyebrow: 'Features', fH: 'Simple yet <span class="text-metal">precise.</span>',
     features: ['Up to 1 kHz data output (ODR)', 'Roll / pitch 0.5°, heading 1°', 'Calibrated measurement output', 'Δθ, ΔV vector outputs', 'Wide input range (4.5 – 15 V)', 'Low-power architecture', 'USB, UART, RS232, RS422, CAN*', 'Pressure altimeter (barometer)'],
     fNote: '* Upon request / depending on model.',
-    blockAlt: 'OPUS-Inertial-R and R-EH block diagram with barometer, EKF engine and flexible host interface',
+    blockAlt: 'OPUS-Inertial-R-L block diagram: sensors, calibration, sensor fusion engine and UART host interface',
     slides: 'Type-R product images', diagram: 'Block diagram',
   },
   tr: {
@@ -50,7 +50,7 @@ const T = {
     fEyebrow: 'Özellikler', fH: 'Basit ama <span class="text-metal">hassas.</span>',
     features: ['1 kHz’e kadar veri çıkışı (ODR)', 'Roll / pitch 0,5°, heading 1°', 'Kalibre edilmiş ölçüm çıkışı', 'Δθ, ΔV vektör çıkışları', 'Geniş giriş aralığı (4,5 – 15 V)', 'Düşük güç mimarisi', 'USB, UART, RS232, RS422, CAN*', 'Basınç altimetresi (barometre)'],
     fNote: '* Talep üzerine / modele bağlı.',
-    blockAlt: 'Barometre, EKF motoru ve esnek host arayüzüyle OPUS-Inertial-R ve R-EH blok diyagramı',
+    blockAlt: 'OPUS-Inertial-R-L blok diyagramı: sensörler, kalibrasyon, sensör füzyon motoru ve UART host arayüzü',
     slides: 'Type-R ürün görselleri', diagram: 'Blok diyagramı',
   },
   de: {
@@ -66,7 +66,7 @@ const T = {
     fEyebrow: 'Merkmale', fH: 'Einfach und doch <span class="text-metal">präzise.</span>',
     features: ['Bis zu 1 kHz Ausgaberate (ODR)', 'Roll / Pitch 0,5°, Heading 1°', 'Kalibrierte Messausgabe', 'Δθ-, ΔV-Vektorausgaben', 'Weiter Eingangsbereich (4,5 – 15 V)', 'Low-Power-Architektur', 'USB, UART, RS232, RS422, CAN*', 'Druckhöhenmesser (Barometer)'],
     fNote: '* Auf Anfrage / modellabhängig.',
-    blockAlt: 'Blockdiagramm OPUS-Inertial-R und R-EH mit Barometer, EKF-Engine und flexibler Host-Schnittstelle',
+    blockAlt: 'Blockdiagramm OPUS-Inertial-R-L: Sensoren, Kalibrierung, Sensorfusions-Engine und UART-Host-Schnittstelle',
     slides: 'Type-R Produktbilder', diagram: 'Blockdiagramm',
   },
 };
@@ -135,7 +135,7 @@ const reh = '/inertial-sensing/type-r/opus-inertial-r-eh';
       <Slideshow label={t.slides} slides={[
         { image: rlHand, alt: t.rlAlt, caption: 'OPUS-Inertial-R-L' },
         { image: rHand, alt: t.ehAlt, caption: 'OPUS-Inertial-R-EH' },
-        { image: block, alt: t.blockAlt, caption: t.diagram, full: true },
+        { image: block, alt: t.blockAlt, caption: `OPUS-Inertial-R-L · ${t.diagram}`, full: true },
       ]} />
     </div>
   </section>

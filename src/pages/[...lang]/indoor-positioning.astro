@@ -7,7 +7,7 @@ import Icon from '../../components/Icon.astro';
 import { SITE } from '../../data/site';
 import { getLang, useL, langPaths } from '../../i18n';
 import { ui } from '../../i18n/ui';
-import scene from '../../assets/misc/indoor-scene.jpg';
+import architecture from '../../assets/misc/indoor-architecture.png';
 import system from '../../assets/misc/indoor-system.png';
 
 export function getStaticPaths() { return langPaths(); }
@@ -25,14 +25,14 @@ const T = {
     lead: 'OPUS-Indoor is a cost-efficient RTLS. Each tag fuses BLE RSSI positioning with IMU-based dead reckoning, so you get usable accuracy without an expensive anchor grid. Type-F adds mobile air-quality sensing for early-warning and evacuation use.',
     proto: "OPUS-Indoor is currently a prototype product group. Specifications may change; contact us for availability and pilot projects.",
     info: 'Request information', meet: 'Request a meeting',
-    sceneAlt: 'OPUS-Indoor tags tracking workers in a warehouse, visualised in OPUSLocatorSoftware',
+    archAlt: 'OPUS-Indoor system architecture: OPUS-Indoor-E / F sensors, RTLS gateway with BLE and PoE, and OPUSLocatorSoftware',
     sEyebrow: 'System', sH: 'Tags, anchors and software — working as one.',
     sLead: 'Type-E and Type-F tags send BLE RSSI and inertial data through gateways to OPUSLocatorSoftware, which turns them into live positions, air-quality readings and location-based alerts.',
     sList: ['Significant location-based metrics', 'Highly adaptable to application needs', 'Environmental features and warning options', 'Increase facility productivity'],
     sysAlt: 'OPUS-Indoor system example: remote / inertial based smart locating sensors connected to the OPUS Locator Software',
     wEyebrow: 'Where it fits', wH: 'Made for people, assets and vehicles.',
     uses: [['Industrial facilities', 'Equipment, personnel and air quality'], ['Logistics & warehouses', 'Asset and vehicle tracking'], ['Hospitals', 'Staff, patients and medical equipment'], ['Hotels', 'Staff safety and asset location'], ['Medium / large offices', 'Occupancy and indoor air quality']],
-    ovBtn: 'Indoor Positioning overview (PDF)',
+    ovBtn: 'Product Specification (PDF)',
     ctaT: 'Plan your RTLS deployment.', ctaX: 'Share your floor plan and tracking goals — we’ll propose an OPUS-Indoor configuration and pilot.',
     schema: 'Cost-efficient real-time locating system combining BLE RSSI positioning with IMU-based dead reckoning. Type-E for tracking, Type-F with mobile indoor air-quality measurement, managed in OPUSLocatorSoftware.',
   },
@@ -43,14 +43,14 @@ const T = {
     lead: 'OPUS-Indoor uygun maliyetli bir RTLS’dir. Her etiket BLE RSSI konumlandırmayı IMU tabanlı ölü hesapla birleştirir; böylece pahalı bir çapa ağı kurmadan kullanılabilir doğruluk elde edersiniz. Type-F, erken uyarı ve tahliye senaryoları için mobil hava kalitesi ölçümü ekler.',
     proto: "OPUS-Indoor şu anda prototip aşamasında bir ürün grubudur. Teknik özellikler değişebilir; bulunabilirlik ve pilot projeler için bize ulaşın.",
     info: 'Bilgi isteyin', meet: 'Toplantı talep edin',
-    sceneAlt: 'Depoda çalışanları takip eden ve OPUS Locator Software’de görselleştirilen OPUS-Indoor etiketleri',
+    archAlt: 'OPUS-Indoor sistem mimarisi: OPUS-Indoor-E / F sensörleri, BLE ve PoE destekli RTLS gateway ve OPUSLocatorSoftware',
     sEyebrow: 'Sistem', sH: 'Etiketler, çapalar ve yazılım — tek bir bütün.',
     sLead: 'Type-E ve Type-F etiketleri BLE RSSI ve ataletsel verileri gateway’ler üzerinden OPUSLocatorSoftware’e gönderir; yazılım bunları canlı konuma, hava kalitesi değerlerine ve konum tabanlı uyarılara dönüştürür.',
     sList: ['Anlamlı konum tabanlı metrikler', 'Uygulama ihtiyaçlarına yüksek uyarlanabilirlik', 'Çevresel özellikler ve uyarı seçenekleri', 'Tesis verimliliğinde artış'],
     sysAlt: 'OPUS-Indoor sistem örneği: OPUS Locator Software’e bağlı uzaktan / ataletsel tabanlı akıllı konum sensörleri',
     wEyebrow: 'Kullanım alanları', wH: 'İnsanlar, varlıklar ve araçlar için.',
     uses: [['Endüstriyel tesisler', 'Ekipman, personel ve hava kalitesi'], ['Lojistik & depolar', 'Varlık ve araç takibi'], ['Hastaneler', 'Personel, hasta ve tıbbi ekipman'], ['Oteller', 'Personel güvenliği ve varlık konumu'], ['Orta / büyük ofisler', 'Doluluk ve iç mekân hava kalitesi']],
-    ovBtn: 'İç Mekân Konumlandırma genel bakış (PDF)',
+    ovBtn: 'Ürün Spesifikasyonu (PDF)',
     ctaT: 'RTLS kurulumunuzu planlayın.', ctaX: 'Kat planınızı ve takip hedeflerinizi paylaşın — size bir OPUS-Indoor yapılandırması ve pilot uygulama önerelim.',
     schema: 'BLE RSSI konumlandırmayı IMU tabanlı ölü hesapla birleştiren uygun maliyetli gerçek zamanlı konum belirleme sistemi. Takip için Type-E, mobil iç mekân hava kalitesi ölçümlü Type-F; yönetim OPUSLocatorSoftware ile.',
   },
@@ -61,14 +61,14 @@ const T = {
     lead: 'OPUS-Indoor ist ein kosteneffizientes RTLS. Jeder Tag kombiniert BLE-RSSI-Ortung mit IMU-basierter Koppelnavigation – brauchbare Genauigkeit ohne teures Ankernetz. Type-F misst zusätzlich mobil die Luftqualität für Frühwarn- und Evakuierungsszenarien.',
     proto: "OPUS-Indoor ist derzeit eine Prototyp-Produktgruppe. Technische Daten können sich ändern; für Verfügbarkeit und Pilotprojekte kontaktieren Sie uns.",
     info: 'Informationen anfordern', meet: 'Termin anfragen',
-    sceneAlt: 'OPUS-Indoor-Tags orten Mitarbeitende in einem Lager, visualisiert in der OPUS Locator Software',
+    archAlt: 'OPUS-Indoor-Systemarchitektur: OPUS-Indoor-E- / F-Sensoren, RTLS-Gateway mit BLE und PoE sowie OPUSLocatorSoftware',
     sEyebrow: 'System', sH: 'Tags, Anker und Software – perfekt abgestimmt.',
     sLead: 'Type-E- und Type-F-Tags senden BLE-RSSI- und Inertialdaten über Gateways an die OPUSLocatorSoftware, die daraus Live-Positionen, Luftqualitätswerte und standortbezogene Alarme macht.',
     sList: ['Aussagekräftige standortbezogene Kennzahlen', 'Hohe Anpassbarkeit an Ihre Anwendung', 'Umweltfunktionen und Warnoptionen', 'Höhere Produktivität im Betrieb'],
     sysAlt: 'OPUS-Indoor-Systembeispiel: funk- / inertialbasierte Ortungssensoren, verbunden mit der OPUS Locator Software',
     wEyebrow: 'Einsatzbereiche', wH: 'Für Personen, Assets und Fahrzeuge.',
     uses: [['Industrieanlagen', 'Geräte, Personal und Luftqualität'], ['Logistik & Lager', 'Asset- und Fahrzeugortung'], ['Krankenhäuser', 'Personal, Patienten und Medizingeräte'], ['Hotels', 'Mitarbeitersicherheit und Asset-Ortung'], ['Mittlere / große Büros', 'Belegung und Innenraumluftqualität']],
-    ovBtn: 'Übersicht Indoor-Ortung (PDF)',
+    ovBtn: 'Produktdatenblatt (PDF)',
     ctaT: 'Planen Sie Ihre RTLS-Einführung.', ctaX: 'Teilen Sie uns Grundriss und Ortungsziele mit – wir schlagen eine OPUS-Indoor-Konfiguration und ein Pilotprojekt vor.',
     schema: 'Kosteneffizientes Echtzeit-Ortungssystem aus BLE-RSSI-Ortung und IMU-basierter Koppelnavigation. Type-E für Tracking, Type-F mit mobiler Luftqualitätsmessung, verwaltet in der OPUSLocatorSoftware.',
   },
@@ -91,15 +91,19 @@ const crumbs = [{ name: u.nav.indoor, href: '/indoor-positioning' }];
   </PageHero>
 
   <section class="section">
-    <div class="container split">
-      <div class="indoor-img" data-reveal><Image src={scene} alt={t.sceneAlt} widths={[480, 760, 1082]} sizes="(max-width: 900px) 92vw, 600px" /></div>
-      <div class="stack" style="--stack:1.25rem">
-        <p class="eyebrow">{t.sEyebrow}</p>
-        <h2 class="h1">{t.sH}</h2>
-        <p class="lead">{t.sLead}</p>
-        <ul class="check-list">{t.sList.map((x) => <li>{x}</li>)}</ul>
-        <div class="btn-row"><a href="/docs/OPUS-Embedded_Solutions-Overview-Indoor_2026.pdf" class="btn btn--ghost" target="_blank" rel="noopener"><Icon name="download" /> {t.ovBtn}</a></div>
+    <div class="container">
+      <div class="split">
+        <div class="stack" style="--stack:1.25rem">
+          <p class="eyebrow">{t.sEyebrow}</p>
+          <h2 class="h1">{t.sH}</h2>
+          <p class="lead">{t.sLead}</p>
+        </div>
+        <div class="stack" style="--stack:1.5rem">
+          <ul class="check-list">{t.sList.map((x) => <li>{x}</li>)}</ul>
+          <div class="btn-row"><a href="/docs/EN_PS_OPUS-Indoor-X_REV1.0.pdf" class="btn btn--ghost" target="_blank" rel="noopener"><Icon name="download" /> {t.ovBtn}</a></div>
+        </div>
       </div>
+      <div class="indoor-img mt-6" data-reveal><Image src={architecture} alt={t.archAlt} widths={[480, 800, 1120, 1448]} sizes="(max-width: 1240px) 92vw, 1100px" /></div>
     </div>
   </section>
 
@@ -120,7 +124,7 @@ const crumbs = [{ name: u.nav.indoor, href: '/indoor-positioning' }];
 <style>
   .proto { display: flex; gap: 0.6rem; align-items: flex-start; max-width: 62ch; font-size: 0.88rem; color: var(--on-dark-2); }
   .proto :global(svg) { flex: none; margin-top: 3px; color: var(--signal); }
-  .indoor-img { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); }
+  .indoor-img { max-width: 1100px; margin-inline: auto; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); }
   .indoor-img :global(img) { width: 100%; }
   .uses { display: grid; gap: 1.2rem; }
   .use { display: grid; grid-template-columns: auto 1fr; gap: 1rem; }

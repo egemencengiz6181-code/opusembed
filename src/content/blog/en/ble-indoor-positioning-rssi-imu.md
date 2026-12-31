@@ -13,7 +13,7 @@ cover: ../../../assets/misc/indoor-scene.jpg
 coverAlt: "Warehouse workers wearing OPUS-Indoor tags, with their live positions shown in the locator software"
 links:
   - { title: "OPUS-Indoor RTLS (Type-E, Type-F)", href: "/indoor-positioning" }
-  - { title: "Indoor Positioning overview (PDF)", href: "/docs/OPUS-Embedded_Solutions-Overview-Indoor_2026.pdf" }
+  - { title: "OPUS-Indoor Product Specification (PDF)", href: "/docs/EN_PS_OPUS-Indoor-X_REV1.0.pdf" }
   - { title: "Book an online meeting", href: "/online-meetings" }
 faq:
   - q: "How accurate is BLE indoor positioning?"

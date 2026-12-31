@@ -4,6 +4,7 @@ seoTitle: "IMU, AHRS ve INS Farkı Nedir? Doğru Sensörü Seçme Rehberi"
 description: "IMU, VRU, AHRS ve INS sade bir dille: her biri ne verir, nerede kayar ve drone, robot ya da araç projeniz için doğru sensörü nasıl seçersiniz?"
 lang: tr
 key: imu-ahrs-ins
+draft: true
 seoSlug: imu-ahrs-ins-farki
 category: fundamentals
 date: 2026-11-18

@@ -1,6 +1,6 @@
 // Content of the individual product pages rendered by ProductDetail.astro.
 // P20: P20 PS values. P28: catalogue values only (PS on request). P28-EH: EN_PS REV1.1, EN_DS REV1.1, EN_FI REV1.2, EN_DKUG REV1.2.
-// R-EH: published Type-R platform values. The exact -EH sensor figures are still to be confirmed by OPUS (see footnote).
+// R-EH: sensor and AHRS values follow Type-G, mechanical values follow R-L (client review REV2.0).
 import type { ComponentProps } from 'astro/types';
 import type ProductDetail from '../components/ProductDetail.astro';
 import type { Lang } from '../i18n';
@@ -12,7 +12,6 @@ import p28ehKit from '../assets/products/p28eh-devkit.png';
 import rBlue from '../assets/products/r-blue.png';
 import blockP20 from '../assets/misc/block-p20.png';
 import blockEh from '../assets/misc/block-p28-eh.png';
-import blockR from '../assets/misc/block-r.png';
 
 type Page = ComponentProps<typeof ProductDetail>;
 export type ProductPageId = 'p20' | 'p28' | 'p28-eh' | 'r-eh';
@@ -20,9 +19,10 @@ export type ProductPageId = 'p20' | 'p28' | 'p28-eh' | 'r-eh';
 const W = {
   en: {
     sensors: 'Sensor specifications', head: ['Specification', 'Accelerometer', 'Gyroscope', 'Magnetometer'],
-    range: 'Range', nonlin: 'Non-linearity', bias: 'Bias stability', walk: 'Random walk', noise: 'Noise density', bw: 'Bandwidth', sr: 'Sampling rate', or: 'Output rate',
-    perf: 'Performance', elec: 'Electrical', mech: 'Mechanical', rp: 'Roll / pitch', rpS: 'Pitch / roll (static)', rpD: 'Pitch / roll (dynamic)', hdg: 'Magnetic heading', meas: 'Measurement output', att: 'Attitude output',
-    power: 'Power', iface: 'Interfaces', defaults: 'Defaults', size: 'Size', weight: 'Weight', mount: 'Mounting', cad: 'CAD data', avail: 'Available', temp: 'Operating temperature', ext: 'External sensor port', schem: 'Reference schematic', vin: 'Voltage input', material: 'Material', alu: 'Anodized aluminium', conn: 'Connector', alt: 'Altimeter range', altAcc: 'Altimeter rel. accuracy',
+    range: 'Range', nonlin: 'Non-linearity', bias: 'Bias stability', noise: 'Noise density', bw: 'Bandwidth', sr: 'Sampling rate', or: 'Output rate',
+    perf: 'Performance', elec: 'Electrical', mech: 'Mechanical', rp: 'Roll / pitch', rpS: 'Pitch / roll (static)', hdg: 'Magnetic heading', meas: 'Measurement output', att: 'Attitude output',
+    power: 'Power', iface: 'Interfaces', defaults: 'Defaults', size: 'Size', weight: 'Weight', mount: 'Mounting', cad: 'CAD data', avail: 'Available', temp: 'Operating temperature', ext: 'External sensor port', schem: 'Reference schematic', vin: 'Voltage input', encl: 'Enclosure', alu: 'Anodized aluminium', conn: 'Connector', conns: 'Harting 15150122601000 (current)<br />Harwin M80 / G125 Series (future versions)', dims: 'Dimensions',
+    baro: 'Barometer', ahrs: 'AHRS performance', hdgM: 'Heading (magnetic)', rate: 'Measurement & attitude rate', alt: 'Pressure altimeter', altR: 'Altitude range', altRes: 'Resolution', altAcc: 'Relative accuracy',
     to: (x: string) => `Up to ${x}`, typ: (x: string) => `${x} typ.`, or2: 'or', socket: (x: string) => `SMD or ${x} socket`,
     kRp: 'Roll / pitch accuracy', kHdg: 'Magnetic heading accuracy', kOdr: 'Measurement / attitude ODR', kPow: 'Typical power consumption', kAcc: 'Accelerometer range', kGyr: 'Gyroscope range', kSize: 'Footprint',
     gen: 'Documentation', sw: 'Software & CAD', ps: 'Product Specification (PS)', fi: 'Firmware Interface (FI)', ds: 'Datasheet (DS)', dk: "Developer's Kit User Manual", um: 'User Manual', step: '3D STEP files', sch: 'Reference schematics', lib: 'Library', soft: 'Software', altium: 'package library (Altium Designer)',
@@ -30,9 +30,10 @@ const W = {
   },
   tr: {
     sensors: 'Sensör özellikleri', head: ['Özellik', 'İvmeölçer', 'Jiroskop', 'Manyetometre'],
-    range: 'Ölçüm aralığı', nonlin: 'Doğrusal olmama', bias: 'Bias kararlılığı', walk: 'Rastgele yürüyüş', noise: 'Gürültü yoğunluğu', bw: 'Bant genişliği', sr: 'Örnekleme hızı', or: 'Çıkış hızı',
-    perf: 'Performans', elec: 'Elektriksel', mech: 'Mekanik', rp: 'Roll / pitch', rpS: 'Pitch / roll (statik)', rpD: 'Pitch / roll (dinamik)', hdg: 'Manyetik heading', meas: 'Ölçüm çıkışı', att: 'Yönelim çıkışı',
-    power: 'Güç', iface: 'Arayüzler', defaults: 'Varsayılanlar', size: 'Boyut', weight: 'Ağırlık', mount: 'Montaj', cad: 'CAD verisi', avail: 'Mevcut', temp: 'Çalışma sıcaklığı', ext: 'Harici sensör portu', schem: 'Referans şema', vin: 'Giriş gerilimi', material: 'Malzeme', alu: 'Eloksallı alüminyum', conn: 'Konnektör', alt: 'Altimetre aralığı', altAcc: 'Altimetre bağıl doğruluk',
+    range: 'Ölçüm aralığı', nonlin: 'Doğrusal olmama', bias: 'Bias kararlılığı', noise: 'Gürültü yoğunluğu', bw: 'Bant genişliği', sr: 'Örnekleme hızı', or: 'Çıkış hızı',
+    perf: 'Performans', elec: 'Elektriksel', mech: 'Mekanik', rp: 'Roll / pitch', rpS: 'Pitch / roll (statik)', hdg: 'Manyetik heading', meas: 'Ölçüm çıkışı', att: 'Yönelim çıkışı',
+    power: 'Güç', iface: 'Arayüzler', defaults: 'Varsayılanlar', size: 'Boyut', weight: 'Ağırlık', mount: 'Montaj', cad: 'CAD verisi', avail: 'Mevcut', temp: 'Çalışma sıcaklığı', ext: 'Harici sensör portu', schem: 'Referans şema', vin: 'Giriş gerilimi', encl: 'Gövde', alu: 'Eloksallı alüminyum', conn: 'Konnektör', conns: 'Harting 15150122601000 (mevcut)<br />Harwin M80 / G125 serisi (gelecek versiyonlar)', dims: 'Boyutlar',
+    baro: 'Barometre', ahrs: 'AHRS performansı', hdgM: 'Heading (manyetik)', rate: 'Ölçüm ve yönelim hızı', alt: 'Basınç altimetresi', altR: 'İrtifa aralığı', altRes: 'Çözünürlük', altAcc: 'Bağıl doğruluk',
     to: (x: string) => `${x}’e kadar`, typ: (x: string) => `tipik ${x}`, or2: 'veya', socket: (x: string) => `SMD veya ${x} soket`,
     kRp: 'Roll / pitch doğruluğu', kHdg: 'Manyetik heading doğruluğu', kOdr: 'Ölçüm / yönelim ODR', kPow: 'Tipik güç tüketimi', kAcc: 'İvmeölçer aralığı', kGyr: 'Jiroskop aralığı', kSize: 'Ayak izi',
     gen: 'Dokümantasyon', sw: 'Yazılım & CAD', ps: 'Ürün Spesifikasyonu (PS)', fi: 'Firmware Arayüzü (FI)', ds: 'Datasheet (DS)', dk: 'Geliştirme Kiti Kullanım Kılavuzu', um: 'Kullanım Kılavuzu', step: '3B STEP dosyaları', sch: 'Referans şemalar', lib: 'Kütüphane', soft: 'Yazılım', altium: 'paket kütüphanesi (Altium Designer)',
@@ -40,9 +41,10 @@ const W = {
   },
   de: {
     sensors: 'Sensordaten', head: ['Merkmal', 'Beschleunigungssensor', 'Gyroskop', 'Magnetometer'],
-    range: 'Messbereich', nonlin: 'Nichtlinearität', bias: 'Bias-Stabilität', walk: 'Random Walk', noise: 'Rauschdichte', bw: 'Bandbreite', sr: 'Abtastrate', or: 'Ausgaberate',
-    perf: 'Leistung', elec: 'Elektrisch', mech: 'Mechanisch', rp: 'Roll / Pitch', rpS: 'Pitch / Roll (statisch)', rpD: 'Pitch / Roll (dynamisch)', hdg: 'Magnetisches Heading', meas: 'Messausgabe', att: 'Lageausgabe',
-    power: 'Leistungsaufnahme', iface: 'Schnittstellen', defaults: 'Standardwerte', size: 'Größe', weight: 'Gewicht', mount: 'Montage', cad: 'CAD-Daten', avail: 'Verfügbar', temp: 'Betriebstemperatur', ext: 'Externer Sensorport', schem: 'Referenzschaltplan', vin: 'Eingangsspannung', material: 'Material', alu: 'Eloxiertes Aluminium', conn: 'Steckverbinder', alt: 'Höhenmesser-Bereich', altAcc: 'Höhenmesser rel. Genauigkeit',
+    range: 'Messbereich', nonlin: 'Nichtlinearität', bias: 'Bias-Stabilität', noise: 'Rauschdichte', bw: 'Bandbreite', sr: 'Abtastrate', or: 'Ausgaberate',
+    perf: 'Leistung', elec: 'Elektrisch', mech: 'Mechanisch', rp: 'Roll / Pitch', rpS: 'Pitch / Roll (statisch)', hdg: 'Magnetisches Heading', meas: 'Messausgabe', att: 'Lageausgabe',
+    power: 'Leistungsaufnahme', iface: 'Schnittstellen', defaults: 'Standardwerte', size: 'Größe', weight: 'Gewicht', mount: 'Montage', cad: 'CAD-Daten', avail: 'Verfügbar', temp: 'Betriebstemperatur', ext: 'Externer Sensorport', schem: 'Referenzschaltplan', vin: 'Eingangsspannung', encl: 'Gehäuse', alu: 'Eloxiertes Aluminium', conn: 'Steckverbinder', conns: 'Harting 15150122601000 (aktuell)<br />Harwin M80 / G125-Serie (künftige Versionen)', dims: 'Abmessungen',
+    baro: 'Barometer', ahrs: 'AHRS-Performance', hdgM: 'Heading (magnetisch)', rate: 'Mess- & Lagerate', alt: 'Druckhöhenmesser', altR: 'Höhenbereich', altRes: 'Auflösung', altAcc: 'Relative Genauigkeit',
     to: (x: string) => `Bis zu ${x}`, typ: (x: string) => `typ. ${x}`, or2: 'oder', socket: (x: string) => `SMD oder ${x}-Sockel`,
     kRp: 'Roll- / Pitch-Genauigkeit', kHdg: 'Magnetische Heading-Genauigkeit', kOdr: 'Mess- / Lage-ODR', kPow: 'Typische Leistungsaufnahme', kAcc: 'Beschleunigungsbereich', kGyr: 'Gyroskopbereich', kSize: 'Grundfläche',
     gen: 'Dokumentation', sw: 'Software & CAD', ps: 'Produktdatenblatt (PS)', fi: 'Firmware-Schnittstelle (FI)', ds: 'Datasheet (DS)', dk: 'Benutzerhandbuch Entwicklungskit', um: 'Benutzerhandbuch', step: '3D-STEP-Dateien', sch: 'Referenzschaltpläne', lib: 'Bibliothek', soft: 'Software', altium: 'Bauteilbibliothek (Altium Designer)',
@@ -83,11 +85,11 @@ const C = {
       title: 'OPUS-Inertial-P28-EH SMD IMU / AHRS / INS', desc: 'OPUS-Inertial-P28-EH: 12 × 12 mm SMD IMU / AHRS with ±50 g, ±4000 °/s, 16 µg bias stability, 0.4° roll / pitch and up to 1 kHz output at 80 mW.',
       h1: 'Extended range,<br /><em>high performance.</em>', lead: 'Low noise / bias and extended range (±4000 °/s, ±50 g) for demanding environments, in the same 12 × 12 mm footprint as the P28.', note: '* INS (P28-EH-N) is under development.',
       ovH: 'Built for demanding motion.', ov: 'P28-EH models widen the acceleration and rotation ranges and tighten bias stability and noise, for applications with high accuracy requirements and strong linear or angular motion. The -N model adds INS filtering with external GNSS input.',
-      key: ['Roll / Pitch 0.4° static, 0.6° dynamic', 'Up to 1 kHz data output (ODR)', '16 µg / 3 °/h bias stability', 'Δθ, ΔV vector outputs', 'External barometer support (BMP390)', 'I²C / SPI / UART interfaces', 'INS filtering (-N model)*'], apps: ['Indoor / outdoor navigation', 'Mini / micro drones', 'UAVs / UGVs', 'Wearable technology', 'High linear and angular rate systems'],
+      key: ['Roll / Pitch 0.4° (static)', 'Up to 1 kHz data output (ODR)', 'Low bias stability', 'Δθ, ΔV vector outputs', 'External barometer support (BMP390)', 'I²C / SPI / UART interfaces', 'INS filtering (-N model)*'], apps: ['Indoor / outdoor navigation', 'Mini / micro drones', 'UAVs / UGVs', 'Wearable technology', 'High linear and angular rate systems'],
       fwLead: 'Settings are made with readable ASCII commands. Data can be read over UART, I²C or SPI.',
-      fw: ['UART default 921600 baud, 8N1. ODR is set as ≈ 1024 / n Hz, from 1 Hz to 1 kHz.', 'I²C up to 1 MHz. Four addresses (0x10–0x13) selected with the ADD pins; external 4.7 kΩ pull-ups required.', 'IFSEL pins choose the host interface at power-up. I²C is the default.', 'Auxiliary SPI port reads an external BMP390 barometer (<code>$SETAUX,BMP390</code>) and adds an AUX packet to the stream.', 'Register map for I²C / SPI: orientation from 0x18, IMU data from 0x24, filter settings at 0xE0–0xE7.'],
+      fw: ['UART default 921600 baud, 8N1. ODR is set as ≈ 1024 / n Hz, from 1 Hz to 1 kHz.', 'I²C up to 1 MHz. Four addresses (0x10–0x13) selected with the ADD pins; external 4.7 kΩ pull-ups required.', 'IFSEL pins choose the host interface at power-up. I²C is the default.', 'Auxiliary SPI port reads an external BMP390 barometer (<code>$SETAUX,BMP390</code>) and adds an AUX packet to the stream.'],
       dkH: 'P28-EH development kit.', dk: ['45 × 45 mm board with USB-C', 'SW1 sets the VDD_D logic level (1.8 V / 3.3 V)', 'SW2 selects power source and UART path', 'SW3 sets IFSEL (UART / SPI / I²C)', 'Header access to UART, SPI, I²C and the auxiliary sensor port', '1 m USB-C cable included'], block: 'OPUS-Inertial-P28-EH block diagram: sensors, calibration, sensor fusion engine, INS filter engine and host interfaces',
-      ord: 'Product series OP020-007: Inertial sensing family, Type-P models.', codes: ['SMD IMU, extended range, high performance', 'IMU development kit', 'SMD AHRS, extended range, high performance', 'AHRS development kit', 'SMD INS (GNSS-aided, in development)', 'INS development kit (in development)'],
+      ord: 'Product series OP020-007: Inertial sensing family, Type-P models.', codes: ['SMD IMU, extended range, high performance', 'IMU development kit', 'SMD AHRS, extended range, high performance', 'AHRS development kit', 'SMD INS (in development)', 'INS development kit (in development)'],
       faqs: [
         { q: 'Can the P28-EH be used as an INS?', a: 'The P28-EH-N variant features INS filtering with position outputs at rates up to 250 Hz using external GNSS position data received via NMEA 0183. This variant is currently under development. Contact our team for availability.' },
         { q: 'Can I connect an external sensor?', a: 'The P28-EH supports an external barometer via its auxiliary SPI port, allowing barometer measurements to be synchronized with IMU/AHRS outputs. Currently, only the BMP390 is supported, with automatic temperature compensation handled by the module.' },
@@ -95,12 +97,12 @@ const C = {
       ],
     },
     reh: {
-      title: 'OPUS-Inertial-R-EH Rugged IMU / AHRS', desc: 'OPUS-Inertial-R-EH: high-performance rugged IMU / AHRS with magnetometer and barometer in a 30 × 30 × 10 mm anodized-aluminium enclosure. Up to 1 kHz output, 220 mW.',
+      title: 'OPUS-Inertial-R-EH Rugged IMU / AHRS', desc: 'OPUS-Inertial-R-EH: high-performance rugged IMU / AHRS with magnetometer and barometer in a 30 × 30 × 10 mm anodized-aluminium enclosure. Up to 500 Hz output, 220 mW.',
       eyebrow: 'Type-R · OPUS-Inertial-R-EH', h1: 'High-performance<br /><em>rugged IMU / AHRS.</em>', lead: 'High performance IMU / AHRS with magnetometer and barometer in a 30 × 30 mm anodized-aluminium enclosure. The -EH grade adds lower noise / bias, extended range and high-rate multi-output.', alt: 'OPUS-Inertial-R-EH rugged IMU / AHRS in blue anodized aluminium',
-      ovH: 'Full attitude, rugged body.', ov: 'R-EH measures acceleration, angular rate, magnetic field and pressure in one enclosure, and outputs calibrated measurements or full 3D attitude at up to 1 kHz. It is the model to choose when heading and altitude matter as much as roll and pitch.',
-      key: ['Roll / Pitch 0.5°, Heading 1°', 'Up to 1 kHz measurement and attitude', 'On-board magnetometer and barometer', 'High-rate multi-output', 'USB / UART (RS232, CAN on request)', '30 × 30 × 10 mm'], apps: ['UAVs / UGVs', 'Robotics', 'Gimbal / pan-tilt stabilization', 'Guidance systems', 'Navigation'],
-      foot: 'Values published for the Type-R platform. Contact our technical team for the R-EH product specification with the final -EH range, noise and bias figures. CAN and RS232 upon request.',
-      fwLead: 'Every command starts with <code>$</code> and ends with <code>[CR][LF]</code>. USB and UART run at 921600 baud, 8N1. Most commands follow a simple <code>$SET</code> / <code>$GET</code> structure.', block: 'OPUS-Inertial-R and R-EH block diagram with barometer, EKF engine and flexible host interface',
+      ovH: 'Full attitude, rugged body.', ov: 'R-EH measures acceleration, angular rate, magnetic field and pressure in one enclosure, and outputs calibrated measurements or full 3D attitude at up to 500 Hz. It is the model to choose when heading and altitude matter as much as roll and pitch.',
+      key: ['Roll / Pitch 0.5°, Heading 1°', 'Up to 500 Hz measurement and attitude', 'On-board magnetometer and barometer', 'High-rate multi-output', 'USB / UART (RS232, CAN on request)', '30 × 30 × 10 mm'], apps: ['UAVs / UGVs', 'Robotics', 'Gimbal / pan-tilt stabilization', 'Guidance systems', 'Navigation'],
+      foot: 'CAN and RS232 upon request. Contact our technical team for the R-EH product specification. Specifications are subject to change without notice.',
+      fwLead: 'Every command starts with <code>$</code> and ends with <code>[CR][LF]</code>. USB and UART run at 921600 baud, 8N1. Most commands follow a simple <code>$SET</code> / <code>$GET</code> structure.',
       ord: 'Product series OP020-016-11: Inertial sensing family, Type-R models.',
       faqs: [
         { q: 'What is the difference between R-EH and R-L?', a: 'R-EH is a full IMU / AHRS with a magnetometer and a barometer, so it outputs referenced heading and pressure altitude. R-L is a cost-optimized IMU / VRU that outputs roll, pitch and unreferenced yaw.' },
@@ -141,11 +143,11 @@ const C = {
       title: 'OPUS-Inertial-P28-EH SMD IMU / AHRS / INS', desc: 'OPUS-Inertial-P28-EH: ±50 g, ±4000 °/s, 16 µg bias kararlılığı, 0,4° roll / pitch ve 80 mW’ta 1 kHz’e kadar çıkış sunan 12 × 12 mm SMD IMU / AHRS.',
       h1: 'Geniş aralık,<br /><em>yüksek performans.</em>', lead: 'Zorlu ortamlar için düşük gürültü / bias ve genişletilmiş aralık (±4000 °/s, ±50 g); P28 ile aynı 12 × 12 mm ayak izinde.', note: '* INS (P28-EH-N) geliştirme aşamasındadır.',
       ovH: 'Zorlu hareketler için tasarlandı.', ov: 'P28-EH modelleri ivme ve dönüş aralığını genişletir, bias kararlılığını ve gürültüyü iyileştirir. Yüksek doğruluk gerektiren, doğrusal veya açısal hareketin yoğun olduğu uygulamalara uygundur. -N modeli harici GNSS girişiyle INS filtreleme ekler.',
-      key: ['Roll / Pitch 0,4° statik, 0,6° dinamik', '1 kHz’e kadar veri çıkışı (ODR)', '16 µg / 3 °/h bias kararlılığı', 'Δθ, ΔV vektör çıkışları', 'Harici barometre desteği (BMP390)', 'I²C / SPI / UART arayüzleri', 'INS filtreleme (-N modeli)*'], apps: ['İç / dış mekân navigasyonu', 'Mini / mikro dronlar', 'İHA / İKA', 'Giyilebilir teknoloji', 'Yüksek doğrusal ve açısal hızlı sistemler'],
+      key: ['Roll / Pitch 0,4° (statik)', '1 kHz’e kadar veri çıkışı (ODR)', 'Düşük bias kararlılığı', 'Δθ, ΔV vektör çıkışları', 'Harici barometre desteği (BMP390)', 'I²C / SPI / UART arayüzleri', 'INS filtreleme (-N modeli)*'], apps: ['İç / dış mekân navigasyonu', 'Mini / mikro dronlar', 'İHA / İKA', 'Giyilebilir teknoloji', 'Yüksek doğrusal ve açısal hızlı sistemler'],
       fwLead: 'Ayarlar okunabilir ASCII komutlarıyla yapılır. Veri UART, I²C veya SPI üzerinden okunabilir.',
-      fw: ['UART varsayılanı 921600 baud, 8N1. ODR ≈ 1024 / n Hz olarak ayarlanır; 1 Hz ile 1 kHz arası.', 'I²C 1 MHz’e kadar. ADD pinleriyle seçilen dört adres (0x10–0x13); harici 4,7 kΩ pull-up gerekir.', 'IFSEL pinleri açılışta host arayüzünü belirler. Varsayılan I²C’dir.', 'Yardımcı SPI portu harici BMP390 barometreyi okur (<code>$SETAUX,BMP390</code>) ve veri akışına AUX paketi ekler.', 'I²C / SPI register haritası: yönelim 0x18’den, IMU verisi 0x24’ten başlar; filtre ayarları 0xE0–0xE7.'],
+      fw: ['UART varsayılanı 921600 baud, 8N1. ODR ≈ 1024 / n Hz olarak ayarlanır; 1 Hz ile 1 kHz arası.', 'I²C 1 MHz’e kadar. ADD pinleriyle seçilen dört adres (0x10–0x13); harici 4,7 kΩ pull-up gerekir.', 'IFSEL pinleri açılışta host arayüzünü belirler. Varsayılan I²C’dir.', 'Yardımcı SPI portu harici BMP390 barometreyi okur (<code>$SETAUX,BMP390</code>) ve veri akışına AUX paketi ekler.'],
       dkH: 'P28-EH geliştirme kiti.', dk: ['USB-C’li 45 × 45 mm kart', 'SW1: VDD_D lojik seviyesi (1,8 V / 3,3 V)', 'SW2: güç kaynağı ve UART yolu seçimi', 'SW3: IFSEL (UART / SPI / I²C)', 'UART, SPI, I²C ve yardımcı sensör portuna header erişimi', '1 m USB-C kablo dahil'], block: 'OPUS-Inertial-P28-EH blok diyagramı: sensörler, kalibrasyon, sensör füzyon motoru, INS filtre motoru ve host arayüzleri',
-      ord: 'Ürün serisi OP020-007: Ataletsel algılama ailesi, Type-P modelleri.', codes: ['SMD IMU, genişletilmiş aralık, yüksek performans', 'IMU geliştirme kiti', 'SMD AHRS, genişletilmiş aralık, yüksek performans', 'AHRS geliştirme kiti', 'SMD INS (GNSS destekli, geliştirme aşamasında)', 'INS geliştirme kiti (geliştirme aşamasında)'],
+      ord: 'Ürün serisi OP020-007: Ataletsel algılama ailesi, Type-P modelleri.', codes: ['SMD IMU, genişletilmiş aralık, yüksek performans', 'IMU geliştirme kiti', 'SMD AHRS, genişletilmiş aralık, yüksek performans', 'AHRS geliştirme kiti', 'SMD INS (geliştirme aşamasında)', 'INS geliştirme kiti (geliştirme aşamasında)'],
       faqs: [
         { q: 'P28-EH INS olarak kullanılabilir mi?', a: 'P28-EH-N versiyonu, NMEA 0183 üzerinden alınan harici GNSS konum verisiyle INS filtreleme yapar ve 250 Hz’e kadar konum çıkışı verir. Bu versiyon geliştirme aşamasındadır. Temin durumu için ekibimizle iletişime geçin.' },
         { q: 'Harici sensör bağlayabilir miyim?', a: 'P28-EH, yardımcı SPI portu üzerinden harici barometreyi destekler; barometre ölçümleri IMU/AHRS çıkışlarıyla senkronize edilir. Şu an yalnızca BMP390 desteklenir ve sıcaklık kompanzasyonunu modül otomatik yapar.' },
@@ -153,12 +155,12 @@ const C = {
       ],
     },
     reh: {
-      title: 'OPUS-Inertial-R-EH Dayanıklı IMU / AHRS', desc: 'OPUS-Inertial-R-EH: 30 × 30 × 10 mm eloksallı alüminyum gövdede manyetometreli ve barometreli, yüksek performanslı dayanıklı IMU / AHRS. 1 kHz’e kadar çıkış, 220 mW.',
+      title: 'OPUS-Inertial-R-EH Dayanıklı IMU / AHRS', desc: 'OPUS-Inertial-R-EH: 30 × 30 × 10 mm eloksallı alüminyum gövdede manyetometreli ve barometreli, yüksek performanslı dayanıklı IMU / AHRS. 500 Hz’e kadar çıkış, 220 mW.',
       eyebrow: 'Type-R · OPUS-Inertial-R-EH', h1: 'Yüksek performanslı<br /><em>dayanıklı IMU / AHRS.</em>', lead: '30 × 30 mm eloksallı alüminyum gövdede manyetometreli ve barometreli yüksek performanslı IMU / AHRS. -EH sınıfı daha düşük gürültü / bias, genişletilmiş aralık ve yüksek hızlı çoklu çıkış ekler.', alt: 'Mavi eloksallı alüminyum gövdeli OPUS-Inertial-R-EH dayanıklı IMU / AHRS',
-      ovH: 'Dayanıklı gövdede tam yönelim.', ov: 'R-EH; ivme, açısal hız, manyetik alan ve basıncı tek gövdede ölçer, kalibre ölçümleri veya tam 3B yönelimi 1 kHz’e kadar verir. Heading ve irtifanın roll ve pitch kadar önemli olduğu sistemler için doğru modeldir.',
-      key: ['Roll / Pitch 0,5°, Heading 1°', '1 kHz’e kadar ölçüm ve yönelim', 'Dahili manyetometre ve barometre', 'Yüksek hızlı çoklu çıkış', 'USB / UART (talep üzerine RS232, CAN)', '30 × 30 × 10 mm'], apps: ['İHA / İKA', 'Robotik', 'Gimbal / pan-tilt stabilizasyonu', 'Güdüm sistemleri', 'Navigasyon'],
-      foot: 'Type-R platformu için yayımlanan değerlerdir. Nihai -EH aralık, gürültü ve bias değerlerini içeren R-EH ürün spesifikasyonunu teknik ekibimizden isteyebilirsiniz. CAN ve RS232 talep üzerine sunulur.',
-      fwLead: 'Her komut <code>$</code> ile başlar ve <code>[CR][LF]</code> ile biter. USB ve UART 921600 baud, 8N1 ile çalışır. Komutların çoğu basit bir <code>$SET</code> / <code>$GET</code> yapısındadır.', block: 'Barometre, EKF motoru ve esnek host arayüzüyle OPUS-Inertial-R ve R-EH blok diyagramı',
+      ovH: 'Dayanıklı gövdede tam yönelim.', ov: 'R-EH; ivme, açısal hız, manyetik alan ve basıncı tek gövdede ölçer, kalibre ölçümleri veya tam 3B yönelimi 500 Hz’e kadar verir. Heading ve irtifanın roll ve pitch kadar önemli olduğu sistemler için doğru modeldir.',
+      key: ['Roll / Pitch 0,5°, Heading 1°', '500 Hz’e kadar ölçüm ve yönelim', 'Dahili manyetometre ve barometre', 'Yüksek hızlı çoklu çıkış', 'USB / UART (talep üzerine RS232, CAN)', '30 × 30 × 10 mm'], apps: ['İHA / İKA', 'Robotik', 'Gimbal / pan-tilt stabilizasyonu', 'Güdüm sistemleri', 'Navigasyon'],
+      foot: 'CAN ve RS232 talep üzerine sunulur. R-EH ürün spesifikasyonunu teknik ekibimizden isteyebilirsiniz. Teknik özellikler önceden haber verilmeksizin değiştirilebilir.',
+      fwLead: 'Her komut <code>$</code> ile başlar ve <code>[CR][LF]</code> ile biter. USB ve UART 921600 baud, 8N1 ile çalışır. Komutların çoğu basit bir <code>$SET</code> / <code>$GET</code> yapısındadır.',
       ord: 'Ürün serisi OP020-016-11: Ataletsel algılama ailesi, Type-R modelleri.',
       faqs: [
         { q: 'R-EH ile R-L arasındaki fark nedir?', a: 'R-EH, manyetometreli ve barometreli tam bir IMU / AHRS’tir; bu nedenle referanslı heading ve basınç irtifası verir. R-L ise roll, pitch ve referanssız yaw veren, maliyet odaklı bir IMU / VRU’dur.' },
@@ -199,11 +201,11 @@ const C = {
       title: 'OPUS-Inertial-P28-EH SMD-IMU / AHRS / INS', desc: 'OPUS-Inertial-P28-EH: 12 × 12 mm SMD-IMU / AHRS mit ±50 g, ±4000 °/s, 16 µg Bias-Stabilität, 0,4° Roll / Pitch und bis zu 1 kHz Ausgabe bei 80 mW.',
       h1: 'Erweiterter Bereich,<br /><em>hohe Performance.</em>', lead: 'Geringes Rauschen / Bias und erweiterter Messbereich (±4000 °/s, ±50 g) für anspruchsvolle Umgebungen, auf derselben 12 × 12 mm Grundfläche wie die P28.', note: '* INS (P28-EH-N) ist in Entwicklung.',
       ovH: 'Für anspruchsvolle Bewegungen gebaut.', ov: 'P28-EH-Modelle erweitern Beschleunigungs- und Drehratenbereich und verbessern Bias-Stabilität und Rauschen – für Anwendungen mit hohen Genauigkeitsanforderungen und starken Linear- oder Drehbewegungen. Das -N-Modell ergänzt INS-Filterung mit externem GNSS-Eingang.',
-      key: ['Roll / Pitch 0,4° statisch, 0,6° dynamisch', 'Bis zu 1 kHz Ausgaberate (ODR)', '16 µg / 3 °/h Bias-Stabilität', 'Δθ-, ΔV-Vektorausgaben', 'Unterstützung für externes Barometer (BMP390)', 'I²C- / SPI- / UART-Schnittstellen', 'INS-Filterung (-N-Modell)*'], apps: ['Indoor- / Outdoor-Navigation', 'Mini- / Mikrodrohnen', 'UAVs / UGVs', 'Wearables', 'Systeme mit hohen Linear- und Drehraten'],
+      key: ['Roll / Pitch 0,4° (statisch)', 'Bis zu 1 kHz Ausgaberate (ODR)', 'Niedrige Bias-Stabilität', 'Δθ-, ΔV-Vektorausgaben', 'Unterstützung für externes Barometer (BMP390)', 'I²C- / SPI- / UART-Schnittstellen', 'INS-Filterung (-N-Modell)*'], apps: ['Indoor- / Outdoor-Navigation', 'Mini- / Mikrodrohnen', 'UAVs / UGVs', 'Wearables', 'Systeme mit hohen Linear- und Drehraten'],
       fwLead: 'Konfiguriert wird mit lesbaren ASCII-Befehlen. Daten lassen sich über UART, I²C oder SPI auslesen.',
-      fw: ['UART standardmäßig 921600 Baud, 8N1. Die ODR wird als ≈ 1024 / n Hz eingestellt, von 1 Hz bis 1 kHz.', 'I²C bis 1 MHz. Vier Adressen (0x10–0x13) über die ADD-Pins; externe 4,7-kΩ-Pull-ups erforderlich.', 'Die IFSEL-Pins wählen die Host-Schnittstelle beim Einschalten. Standard ist I²C.', 'Der Hilfs-SPI-Port liest ein externes BMP390-Barometer (<code>$SETAUX,BMP390</code>) und ergänzt den Datenstrom um ein AUX-Paket.', 'Registerkarte für I²C / SPI: Lage ab 0x18, IMU-Daten ab 0x24, Filtereinstellungen bei 0xE0–0xE7.'],
+      fw: ['UART standardmäßig 921600 Baud, 8N1. Die ODR wird als ≈ 1024 / n Hz eingestellt, von 1 Hz bis 1 kHz.', 'I²C bis 1 MHz. Vier Adressen (0x10–0x13) über die ADD-Pins; externe 4,7-kΩ-Pull-ups erforderlich.', 'Die IFSEL-Pins wählen die Host-Schnittstelle beim Einschalten. Standard ist I²C.', 'Der Hilfs-SPI-Port liest ein externes BMP390-Barometer (<code>$SETAUX,BMP390</code>) und ergänzt den Datenstrom um ein AUX-Paket.'],
       dkH: 'P28-EH-Entwicklungskit.', dk: ['45 × 45 mm Platine mit USB-C', 'SW1 setzt den VDD_D-Logikpegel (1,8 V / 3,3 V)', 'SW2 wählt Stromquelle und UART-Pfad', 'SW3 setzt IFSEL (UART / SPI / I²C)', 'Stiftleisten für UART, SPI, I²C und den Hilfssensor-Port', '1 m USB-C-Kabel im Lieferumfang'], block: 'Blockdiagramm OPUS-Inertial-P28-EH: Sensoren, Kalibrierung, Sensorfusions-Engine, INS-Filter-Engine und Host-Schnittstellen',
-      ord: 'Produktserie OP020-007: Inertialsensorik-Familie, Type-P-Modelle.', codes: ['SMD-IMU, erweiterter Bereich, hohe Performance', 'IMU-Entwicklungskit', 'SMD-AHRS, erweiterter Bereich, hohe Performance', 'AHRS-Entwicklungskit', 'SMD-INS (GNSS-gestützt, in Entwicklung)', 'INS-Entwicklungskit (in Entwicklung)'],
+      ord: 'Produktserie OP020-007: Inertialsensorik-Familie, Type-P-Modelle.', codes: ['SMD-IMU, erweiterter Bereich, hohe Performance', 'IMU-Entwicklungskit', 'SMD-AHRS, erweiterter Bereich, hohe Performance', 'AHRS-Entwicklungskit', 'SMD-INS (in Entwicklung)', 'INS-Entwicklungskit (in Entwicklung)'],
       faqs: [
         { q: 'Kann die P28-EH als INS eingesetzt werden?', a: 'Die Variante P28-EH-N bietet INS-Filterung mit Positionsausgabe bis zu 250 Hz auf Basis externer GNSS-Positionsdaten über NMEA 0183. Diese Variante ist derzeit in Entwicklung. Fragen Sie unser Team nach der Verfügbarkeit.' },
         { q: 'Kann ich einen externen Sensor anschließen?', a: 'Die P28-EH unterstützt über ihren Hilfs-SPI-Port ein externes Barometer, dessen Messwerte mit den IMU/AHRS-Ausgaben synchronisiert werden. Derzeit wird nur das BMP390 unterstützt; die Temperaturkompensation übernimmt das Modul automatisch.' },
@@ -211,12 +213,12 @@ const C = {
       ],
     },
     reh: {
-      title: 'OPUS-Inertial-R-EH Robuste IMU / AHRS', desc: 'OPUS-Inertial-R-EH: robuste High-Performance-IMU / AHRS mit Magnetometer und Barometer im eloxierten Aluminiumgehäuse, 30 × 30 × 10 mm. Bis zu 1 kHz, 220 mW.',
+      title: 'OPUS-Inertial-R-EH Robuste IMU / AHRS', desc: 'OPUS-Inertial-R-EH: robuste High-Performance-IMU / AHRS mit Magnetometer und Barometer im eloxierten Aluminiumgehäuse, 30 × 30 × 10 mm. Bis zu 500 Hz, 220 mW.',
       eyebrow: 'Type-R · OPUS-Inertial-R-EH', h1: 'Robuste High-Performance-<br /><em>IMU / AHRS.</em>', lead: 'High-Performance-IMU / AHRS mit Magnetometer und Barometer in einem eloxierten 30 × 30 mm Aluminiumgehäuse. Die -EH-Klasse ergänzt geringeres Rauschen / Bias, erweiterten Messbereich und Multi-Output mit hoher Rate.', alt: 'Robuste IMU / AHRS OPUS-Inertial-R-EH in blau eloxiertem Aluminium',
-      ovH: 'Volle Lage im robusten Gehäuse.', ov: 'R-EH misst Beschleunigung, Drehrate, Magnetfeld und Druck in einem Gehäuse und gibt kalibrierte Messwerte oder die volle 3D-Lage mit bis zu 1 kHz aus. Die richtige Wahl, wenn Heading und Höhe ebenso wichtig sind wie Roll und Pitch.',
-      key: ['Roll / Pitch 0,5°, Heading 1°', 'Bis zu 1 kHz Messung und Lage', 'Integriertes Magnetometer und Barometer', 'Multi-Output mit hoher Rate', 'USB / UART (RS232, CAN auf Anfrage)', '30 × 30 × 10 mm'], apps: ['UAVs / UGVs', 'Robotik', 'Gimbal- / Pan-Tilt-Stabilisierung', 'Lenksysteme', 'Navigation'],
-      foot: 'Für die Type-R-Plattform veröffentlichte Werte. Das R-EH-Produktdatenblatt mit den endgültigen -EH-Werten für Bereich, Rauschen und Bias erhalten Sie von unserem Technik-Team. CAN und RS232 auf Anfrage.',
-      fwLead: 'Jeder Befehl beginnt mit <code>$</code> und endet mit <code>[CR][LF]</code>. USB und UART arbeiten mit 921600 Baud, 8N1. Die meisten Befehle folgen einer einfachen <code>$SET</code> / <code>$GET</code>-Struktur.', block: 'Blockdiagramm OPUS-Inertial-R und R-EH mit Barometer, EKF-Engine und flexibler Host-Schnittstelle',
+      ovH: 'Volle Lage im robusten Gehäuse.', ov: 'R-EH misst Beschleunigung, Drehrate, Magnetfeld und Druck in einem Gehäuse und gibt kalibrierte Messwerte oder die volle 3D-Lage mit bis zu 500 Hz aus. Die richtige Wahl, wenn Heading und Höhe ebenso wichtig sind wie Roll und Pitch.',
+      key: ['Roll / Pitch 0,5°, Heading 1°', 'Bis zu 500 Hz Messung und Lage', 'Integriertes Magnetometer und Barometer', 'Multi-Output mit hoher Rate', 'USB / UART (RS232, CAN auf Anfrage)', '30 × 30 × 10 mm'], apps: ['UAVs / UGVs', 'Robotik', 'Gimbal- / Pan-Tilt-Stabilisierung', 'Lenksysteme', 'Navigation'],
+      foot: 'CAN und RS232 auf Anfrage. Das R-EH-Produktdatenblatt erhalten Sie von unserem Technik-Team. Technische Änderungen vorbehalten.',
+      fwLead: 'Jeder Befehl beginnt mit <code>$</code> und endet mit <code>[CR][LF]</code>. USB und UART arbeiten mit 921600 Baud, 8N1. Die meisten Befehle folgen einer einfachen <code>$SET</code> / <code>$GET</code>-Struktur.',
       ord: 'Produktserie OP020-016-11: Inertialsensorik-Familie, Type-R-Modelle.',
       faqs: [
         { q: 'Worin unterscheiden sich R-EH und R-L?', a: 'R-EH ist eine vollständige IMU / AHRS mit Magnetometer und Barometer und liefert daher referenziertes Heading und Druckhöhe. R-L ist eine kostenoptimierte IMU / VRU für Roll, Pitch und unreferenzierten Yaw.' },
@@ -294,11 +296,11 @@ export function productPage(id: ProductPageId, lang: Lang): Page {
       kpis: [['±50', 'g', w.kAcc], ['±4000', '°/s', w.kGyr], ['1', 'kHz', w.kOdr], ['80', 'mW', w.kPow]],
       overview: { h: c.ovH, text: c.ov, key: c.key, apps: c.apps }, diagram: { image: blockEh, alt: c.block },
       sensors: { title: w.sensors, head: w.head, rows: [
-        row(w.range, '±50 g', '±4000 °/s', '±16 G'), row(w.nonlin, '0.2 %FS (&lt; 25 g)', '0.01 %FS', '0.25 %FS'), row(w.bias, '16 µg', '3 °/h', '—'), row(w.walk, '0.03 m/s/√h', '&lt; 0.25 °/√h', '—'),
+        row(w.range, '±50 g', '±4000 °/s', '±16 G'), row(w.nonlin, '0.2 %FS (&lt; 25 g)', '0.01 %FS', '0.25 %FS'), row(w.bias, '16 µg', '3 °/h', '—'),
         row(w.noise, '&lt; 90 µg/√Hz', '0.005 °/s/√Hz', '1.5 mG RMS'), row(w.bw, '500 Hz', '500 Hz', '—'), row(w.sr, '2000 Hz', '2000 Hz', '100 Hz'), row(w.or, w.to('1000 Hz'), w.to('1000 Hz'), '—'),
       ] },
       tables: [
-        { title: w.perf, rows: [row(w.rpS, '0.4°'), row(w.rpD, '0.6°'), row(w.hdg, '1°'), row(w.att, w.to('1000 Hz'))] },
+        { title: w.perf, rows: [row(w.rpS, '0.4°'), row(w.hdg, '1°'), row(w.att, w.to('1000 Hz'))] },
         { title: w.elec, rows: [row('VDDA', '3.3 V'), row('VDDIO', `1.8 V ${w.or2} 3.3 V`), row(w.power, w.typ('80 mW')), row(w.temp, '−40 … +85 °C'), row(w.iface, 'UART, I²C, SPI'), row(w.ext, 'SPI (BMP390)')] },
         { title: w.mech, rows: [row(w.size, '≈ 12.1 × 12.1 × 1.6 mm'), row(w.weight, '≈ 1 g'), row(w.mount, w.socket('PLCC-28')), row(w.cad, 'Altium Designer'), row(w.schem, w.avail)] },
       ],
@@ -315,17 +317,19 @@ export function productPage(id: ProductPageId, lang: Lang): Page {
   const c = C[lang].reh;
   return {
     title: c.title, description: c.desc, og: '/og/og-type-r.jpg', path: '/inertial-sensing/type-r/opus-inertial-r-eh', name: 'OPUS-Inertial-R-EH', short: 'R-EH', family: 'Type-R', sku: 'OP020-016-11-EH', schemaText: c.desc,
-    properties: [['Dimensions', '30 × 30 × 10 mm'], ['Power consumption', '220 mW typ.'], ['Output data rate', 'Up to 1 kHz'], ['Input voltage', '4.5 – 15 V'], ['Enclosure', 'Anodized aluminium']],
+    properties: [['Dimensions', '30 × 30 × 10 mm'], ['Weight', '13 g'], ['Accelerometer range', '±50 g'], ['Gyroscope range', '±4000 °/s'], ['Power consumption', '220 mW typ.'], ['Output data rate', 'Up to 500 Hz'], ['Input voltage', '4.5 – 15 V'], ['Enclosure', 'Anodized aluminium']],
     eyebrow: c.eyebrow, h1: c.h1, lead: c.lead, image: rBlue, imageAlt: c.alt, readout: 'attitude',
-    kpis: [[num('0.5'), '°', w.kRp], ['1', '°', w.kHdg], ['1', 'kHz', w.kOdr], ['220', 'mW', w.kPow]],
-    overview: { h: c.ovH, text: c.ov, key: c.key, apps: c.apps }, diagram: { image: blockR, alt: c.block },
-    sensors: { title: w.sensors, head: w.head, rows: [
-      row(w.range, '±16 g', '±2000 °/s', '±8 G'), row(w.noise, '140 µg/√Hz', '0.005 °/s/√Hz', '1.5 mG RMS'), row(w.sr, '1000 Hz', '2000 Hz', '100 Hz'),
+    kpis: [[num('0.5'), '°', w.kRp], ['1', '°', w.kHdg], ['500', 'Hz', w.kOdr], ['220', 'mW', w.kPow]],
+    overview: { h: c.ovH, text: c.ov, key: c.key, apps: c.apps },
+    sensors: { title: w.sensors, head: [...w.head, w.baro], rows: [
+      row(w.range, '±50 g', '±4000 °/s', '±16 G', '300 – 1200 mbar'), row(w.bias, '&lt; 20 µg', '3 °/h', '—', '—'), row(w.noise, '&lt; 90 µg/√Hz', '0.005 °/s/√Hz', '1.5 mG RMS', '—'),
+      row(w.bw, '500 Hz', '500 Hz', '—', '—'), row(w.sr, '2000 Hz', '2000 Hz', '100 Hz', '—'),
     ] },
     tables: [
-      { title: w.perf, rows: [row(w.rp, '0.5°'), row(w.hdg, '1°'), row(w.meas, w.to('1 kHz')), row(w.att, w.to('1 kHz')), [w.alt, lang === 'en' ? '0 – 10,000 m' : '0 – 10.000 m'], row(w.altAcc, '± 0.05 mbar')] },
-      { title: w.elec, rows: [row(w.vin, '4.5 – 15 V'), row(w.power, w.typ('220 mW')), row(w.iface, 'USB, UART, RS232*, CAN*'), row(w.defaults, 'USB VCOM, 921600 bps'), row('GPIO', 'SYNCIN, Reset')] },
-      { title: w.mech, rows: [row(w.size, '30 × 30 × 10 mm'), row(w.material, w.alu), row(w.conn, 'Harting 15150122601000'), row(w.cad, w.avail)] },
+      { title: w.ahrs, rows: [row(w.rpS, '0.5°'), row(w.hdgM, '1°'), row(w.rate, w.to('500 Hz'))] },
+      { title: w.alt, rows: [[w.altR, lang === 'en' ? '0 – 9,000 m' : '0 – 9.000 m'], row(w.altRes, '0.01 mbar'), row(w.altAcc, '±0.05 mbar')] },
+      { title: w.elec, rows: [row(w.vin, '4.5 – 15 V'), row(w.power, w.typ('220 mW')), row(w.iface, 'USB, UART, RS232*, CAN*')] },
+      { title: w.mech, rows: [row(w.dims, '30 × 30 × 10 mm'), row(w.weight, '13 g'), row(w.encl, w.alu), row(w.conn, w.conns)] },
     ],
     footnote: `* ${c.foot}`,
     firmware: { lead: c.fwLead },

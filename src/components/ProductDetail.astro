@@ -90,7 +90,7 @@ const rfq = l(`/contact?topic=rfq&product=${encodeURIComponent(p.name)}#rfq`);
       <div class="section-head"><h2 id="specs-h" class="eyebrow">{t.specs}</h2></div>
       <h3 class="h3 mb">{p.sensors.title}</h3>
       <SpecTable caption={p.sensors.title} head={p.sensors.head} rows={p.sensors.rows} />
-      <div class="grid grid-3 mt-4">
+      <div class:list={['grid mt-4', p.tables.length === 4 ? 'grid-2' : 'grid-3']}>
         {p.tables.map((x) => <div><h3 class="h3 mb">{x.title}</h3><SpecTable caption={x.title} rows={x.rows} /></div>)}
       </div>
       {p.footnote && <p class="footnote">{p.footnote}</p>}

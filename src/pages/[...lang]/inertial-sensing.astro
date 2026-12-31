@@ -8,7 +8,7 @@ import Icon from '../../components/Icon.astro';
 import { PRODUCTS } from '../../data/products';
 import { getLang, useL, langPaths, localize } from '../../i18n';
 import { ui } from '../../i18n/ui';
-import rBlue from '../../assets/products/r-blue-angle.png';
+import gModule from '../../assets/products/g-module.png';
 
 export function getStaticPaths() { return langPaths(); }
 const lang = getLang(Astro.url);
@@ -21,7 +21,7 @@ const T = {
     desc: 'Compare OPUS Embedded inertial sensors: SMD IMU/AHRS (P20, P28, P28-EH), rugged IMU/VRU (R-L, R-EH) and GNSS-INS (Type-G). Up to 1 kHz, ±4000 °/s, from 50 mW.',
     eyebrow: 'Inertial sensing', h1: "IMU &amp; AHRS &amp; GNSS/INS<br /><em>tailored for challenging environments.</em>",
     lead: "A complete range of calibrated inertial sensors. From surface-mount (SMD) parts to rugged plug & play units and fully integrated GNSS/INS.",
-    imgAlt: 'OPUS-Inertial-R rugged IMU in blue anodized aluminium', selector: 'Open product selector', compareBtn: 'Compare specifications',
+    imgAlt: 'OPUS-Inertial-G rugged GNSS/INS in an anodized-aluminium enclosure', selector: 'Open product selector', compareBtn: 'Compare specifications',
     caps: [
       ['High ODR', 'Compensated inertial measurements & attitude up to 1 kHz.'],
       ['3D attitude (AHRS)', 'High speed 0.5° roll / pitch and 1° heading with proprietary OPUS EKF.'],
@@ -46,7 +46,7 @@ const T = {
     desc: 'OPUS Embedded ataletsel sensörlerini karşılaştırın: SMD IMU/AHRS (P20, P28, P28-EH), dayanıklı IMU/VRU (R-L, R-EH) ve GNSS-INS (Type-G). 1 kHz’e kadar, ±4000 °/s, 50 mW’tan başlayan güç.',
     eyebrow: 'Ataletsel algılama', h1: "IMU &amp; AHRS &amp; GNSS/INS<br /><em>zorlu ortamlar için tasarlandı.</em>",
     lead: "Kalibre edilmiş ataletsel sensörlerin eksiksiz yelpazesi. Yüzey montaj (SMD) parçalardan dayanıklı tak-çalıştır ünitelere ve tam entegre GNSS/INS’e.",
-    imgAlt: 'Mavi eloksallı alüminyum gövdeli OPUS-Inertial-R dayanıklı IMU', selector: 'Ürün seçiciyi açın', compareBtn: 'Özellikleri karşılaştırın',
+    imgAlt: 'Eloksallı alüminyum gövdeli OPUS-Inertial-G dayanıklı GNSS/INS', selector: 'Ürün seçiciyi açın', compareBtn: 'Özellikleri karşılaştırın',
     caps: [
       ['Yüksek ODR', '1 kHz’e kadar kompanze ataletsel ölçüm ve yönelim.'],
       ['3B yönelim (AHRS)', 'Özgün OPUS EKF ile yüksek hızda 0,5° roll / pitch ve 1° heading.'],
@@ -71,7 +71,7 @@ const T = {
     desc: 'OPUS-Embedded-Inertialsensoren im Vergleich: SMD-IMU/AHRS (P20, P28, P28-EH), robuste IMU/VRU (R-L, R-EH) und GNSS-INS (Type-G). Bis zu 1 kHz, ±4000 °/s, ab 50 mW.',
     eyebrow: 'Inertialsensorik', h1: "IMU &amp; AHRS &amp; GNSS/INS<br /><em>für anspruchsvolle Umgebungen.</em>",
     lead: "Ein vollständiges Portfolio kalibrierter Inertialsensoren. Von SMD-Bauteilen über robuste Plug-&-Play-Geräte bis zum voll integrierten GNSS/INS.",
-    imgAlt: 'Robuste IMU OPUS-Inertial-R in blau eloxiertem Aluminium', selector: 'Produktfinder öffnen', compareBtn: 'Technische Daten vergleichen',
+    imgAlt: 'Robustes GNSS/INS OPUS-Inertial-G im eloxierten Aluminiumgehäuse', selector: 'Produktfinder öffnen', compareBtn: 'Technische Daten vergleichen',
     caps: [
       ['Hohe Ausgaberate', 'Kompensierte Inertialmessungen und Lage mit bis zu 1 kHz.'],
       ['3D-Lage (AHRS)', 'Schnelle 0,5° Roll / Pitch und 1° Heading mit dem proprietären OPUS-EKF.'],
@@ -100,14 +100,14 @@ const cols = ['P20', 'P28', 'P28-EH', 'R-L', 'R-EH', 'G'].map((name) => ({ name,
 const vals: string[][] = [
   [F.SMD, F.SMD, F.SMD, F.Rugged, F.Rugged, F.Rugged],
   ['IMU / AHRS', 'IMU / AHRS', 'IMU / AHRS', 'IMU / VRU', 'IMU / AHRS', 'GNSS-INS'],
-  ['10 × 10 × 1.6', '12 × 12', '12 × 12', '30 × 30 × 10', '30 × 30 × 10', '31 × 31 × 10'],
-  ['2000 °/s', '2000 °/s', '4000 °/s', '4000 °/s', '2000 °/s', '4000 °/s'],
-  ['16 g', '16 g', '50 g', '15 g', '16 g', '50 g'],
+  ['10 × 10', '12 × 12', '12 × 12', '30 × 30 × 10', '30 × 30 × 10', '31 × 31 × 10'],
+  ['2000 °/s', '2000 °/s', '4000 °/s', '4000 °/s', '4000 °/s', '4000 °/s'],
+  ['16 g', '16 g', '50 g', '15 g', '50 g', '50 g'],
   ['—', '—', t.yes, t.yes, t.yes, t.yes],
   ['0.5°, 1°', '0.5°, 1°', '0.4°, 1°', `0.5° ${t.static}`, '0.5°, 1°', '0.5°, 1°'],
   [t.yes, t.yes, t.yes, '—', t.yes, t.yes],
   ['—', '—', '—', t.onReq, t.yes, t.yes],
-  ['800 Hz', '1 kHz', '1 kHz', '1 kHz', '1 kHz', '500 Hz'],
+  ['800 Hz', '1 kHz', '1 kHz', '1 kHz', '500 Hz', '500 Hz'],
   ['—', '—', '250 Hz*', '—', '—', '250 Hz'],
   ['1.8 V / 3.3 V', '1.8 V / 3.3 V', '3.3 V (IO 1.8 / 3.3 V)', '4.5 – 5.5 V', '4.5 – 15 V', '4.5 – 30 V'],
   ['UART / SPI / I²C', 'UART / SPI / I²C', 'UART / SPI / I²C', 'UART / USB* / RS422*', 'USB / UART / RS232* / CAN*', 'USB / UART / CAN*'],
@@ -124,7 +124,7 @@ const crumbs = [{ name: u.nav.inertial, href: '/inertial-sensing' }];
     itemListElement: PRODUCTS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: `https://www.opusembedded.com${localize(p.href, lang)}` })),
   }]}
 >
-  <PageHero eyebrow={t.eyebrow} title={t.h1} lead={t.lead} crumbs={crumbs} image={rBlue} imageAlt={t.imgAlt}>
+  <PageHero eyebrow={t.eyebrow} title={t.h1} lead={t.lead} crumbs={crumbs} image={gModule} imageAlt={t.imgAlt}>
     <div class="btn-row mt-1">
       <a href={l('/inertial-sensing/product-selector')} class="btn btn--accent">{t.selector} <Icon name="arrow" /></a>
       <a href="#compare" class="btn btn--ghost-dark">{t.compareBtn}</a>

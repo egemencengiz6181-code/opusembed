@@ -9,7 +9,6 @@ import Icon from '../../../components/Icon.astro';
 import PostCard from '../../../components/blog/PostCard.astro';
 import CatNav from '../../../components/blog/CatNav.astro';
 import { SITE } from '../../../data/site';
-import { faqSchema } from '../../../data/schema';
 import { LOCALES, LANG_META, useL, type Lang } from '../../../i18n';
 import { ui } from '../../../i18n/ui';
 import { BLOG_UI, CATEGORIES, CAT_KEYS, postsFor, postAlternates, catAlternates, readingTime, fmtDate, type Post, type CatKey } from '../../../data/blog';
@@ -67,7 +66,6 @@ if (props.kind === 'post') {
     isPartOf: { '@id': `${abs('/blog')}#blog` },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
   }];
-  if (post.data.faq.length) schema.push(faqSchema(post.data.faq));
   related = all.filter((p) => p.id !== post!.id).sort((a, z) => Number(z.data.category === cat) - Number(a.data.category === cat)).slice(0, 2);
 } else {
   cat = props.cat;
@@ -146,12 +144,6 @@ const catPosts = all.filter((p) => p.data.category === cat);
 
       <article class="prose post-body">
         <Content />
-        {post.data.faq.length > 0 && (
-          <section class="post-faq" aria-labelledby="post-faq-h">
-            <h2 id="post-faq-h">{b.faq}</h2>
-            <div class="faq">{post.data.faq.map((f) => <details><summary>{f.q}<Icon name="chevron" size={18} /></summary><p>{f.a}</p></details>)}</div>
-          </section>
-        )}
         <div class="post-ask">
           <div><strong>{b.share}</strong><p>{b.shareText}</p></div>
           <a class="btn btn--accent" href={l('/contact?topic=technical#rfq')}>{b.ask} <Icon name="arrow" /></a>
@@ -228,8 +220,6 @@ const catPosts = all.filter((p) => p.data.category === cat);
   .post-body :global(td) { color: var(--text-2); }
   .post-body :global(hr) { border: 0; border-top: 1px solid var(--line); margin: 2.5em 0; }
 
-  .post-faq { margin-top: 3rem; }
-  .post-faq .faq { margin-top: 1rem; }
   .post-ask { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; justify-content: space-between; margin-top: 3rem !important; padding: 1.4rem 1.5rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--paper-2); }
   .post-ask p { margin: 0.2rem 0 0; font-size: 0.93rem; }
 </style>

@@ -14,9 +14,9 @@ export const BLOG_UI = {
     eyebrow: 'OPUS Blog', h1: 'Notes from the <em>lab.</em>',
     lead: 'How inertial sensors behave, how to read their datasheets and how to get them working in real systems. Written by the engineers who design and calibrate OPUS devices.',
     all: 'All articles', categories: 'Categories', read: 'Read article', min: 'min read', updated: 'Updated', published: 'Published',
-    author: 'OPUS Embedded Engineering Team', toc: 'In this article', related: 'Related products', more: 'More articles', faq: 'FAQ',
+    author: 'OPUS Embedded Engineering Team', toc: 'In this article', related: 'Related products', more: 'More articles',
     catEyebrow: 'Category', back: 'All articles', share: 'Questions about this topic?', shareText: 'Our engineers answer technical questions by email, usually within a day.', ask: 'Ask an engineer',
-    dateLocale: 'en-GB', empty: 'No articles in this category yet.',
+    dateLocale: 'en-GB', empty: 'No articles in this category yet.', soon: 'New articles are on the way.',
   },
   tr: {
     title: 'Blog: Ataletsel Algılama, Navigasyon ve RTLS',
@@ -24,9 +24,9 @@ export const BLOG_UI = {
     eyebrow: 'OPUS Blog', h1: 'Laboratuvardan <em>notlar.</em>',
     lead: 'Ataletsel sensörler nasıl davranır, datasheet’leri nasıl okunur ve gerçek sistemlerde nasıl çalıştırılır? OPUS cihazlarını tasarlayan ve kalibre eden mühendislerin kaleminden.',
     all: 'Tüm yazılar', categories: 'Kategoriler', read: 'Yazıyı oku', min: 'dk okuma', updated: 'Güncellendi', published: 'Yayın',
-    author: 'OPUS Embedded Mühendislik Ekibi', toc: 'Bu yazıda', related: 'İlgili ürünler', more: 'Diğer yazılar', faq: 'SSS',
+    author: 'OPUS Embedded Mühendislik Ekibi', toc: 'Bu yazıda', related: 'İlgili ürünler', more: 'Diğer yazılar',
     catEyebrow: 'Kategori', back: 'Tüm yazılar', share: 'Bu konuda sorunuz mu var?', shareText: 'Mühendislerimiz teknik soruları e-postayla, genellikle bir gün içinde yanıtlar.', ask: 'Mühendise sorun',
-    dateLocale: 'tr-TR', empty: 'Bu kategoride henüz yazı yok.',
+    dateLocale: 'tr-TR', empty: 'Bu kategoride henüz yazı yok.', soon: 'Yeni yazılar yakında burada.',
   },
   de: {
     title: 'Blog: Inertialsensorik, Navigation & RTLS',
@@ -34,9 +34,9 @@ export const BLOG_UI = {
     eyebrow: 'OPUS Blog', h1: 'Notizen aus dem <em>Labor.</em>',
     lead: 'Wie sich Inertialsensoren verhalten, wie man ihre Datenblätter liest und wie man sie in echten Systemen zum Laufen bringt. Geschrieben von den Ingenieuren, die OPUS-Geräte entwickeln und kalibrieren.',
     all: 'Alle Artikel', categories: 'Kategorien', read: 'Artikel lesen', min: 'Min. Lesezeit', updated: 'Aktualisiert', published: 'Veröffentlicht',
-    author: 'OPUS Embedded Engineering-Team', toc: 'In diesem Artikel', related: 'Passende Produkte', more: 'Weitere Artikel', faq: 'FAQ',
+    author: 'OPUS Embedded Engineering-Team', toc: 'In diesem Artikel', related: 'Passende Produkte', more: 'Weitere Artikel',
     catEyebrow: 'Kategorie', back: 'Alle Artikel', share: 'Fragen zu diesem Thema?', shareText: 'Unsere Ingenieure beantworten technische Fragen per E-Mail, meist innerhalb eines Tages.', ask: 'Ingenieur fragen',
-    dateLocale: 'de-DE', empty: 'In dieser Kategorie gibt es noch keine Artikel.',
+    dateLocale: 'de-DE', empty: 'In dieser Kategorie gibt es noch keine Artikel.', soon: 'Neue Artikel folgen in Kürze.',
   },
 } satisfies Record<Lang, Record<string, string>>;
 

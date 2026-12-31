@@ -13,7 +13,7 @@ cover: ../../../assets/misc/indoor-scene.jpg
 coverAlt: "Lagermitarbeitende mit OPUS-Indoor-Tags, deren Live-Positionen in der Ortungssoftware angezeigt werden"
 links:
   - { title: "OPUS-Indoor RTLS (Type-E, Type-F)", href: "/indoor-positioning" }
-  - { title: "Übersicht Indoor-Ortung (PDF)", href: "/docs/OPUS-Embedded_Solutions-Overview-Indoor_2026.pdf" }
+  - { title: "OPUS-Indoor Produktdatenblatt (PDF)", href: "/docs/EN_PS_OPUS-Indoor-X_REV1.0.pdf" }
   - { title: "Online-Termin vereinbaren", href: "/online-meetings" }
 faq:
   - q: "Wie genau ist BLE-Indoor-Ortung?"
